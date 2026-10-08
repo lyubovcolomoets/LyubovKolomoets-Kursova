@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Site</title>
+    <link rel="preload" as="image" href="images/ModelsMobile.webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital
+    ,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header-full-width">
+            <div class="container">
+                <img src="images/logo.svg" alt="Логотип" class="logo-img">
+                <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="main-nav">
+                    <ul>
+                        <li class="active">
+                        <a href="#" data-hover="you`re here" >collection</a></li>
+                        <li><a href="#">the show</a></li>
+                        <li><a href="#">looks</a></li>
+                        <li><a href="#">details</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <div class="hero container">
+            <div class="hero--info">
+                <h1>Christian</h1>
+                <h1>Dior</h1>
+            </div>
+            <picture class="hero-models">
+                <source media="(max-width: 768px)" srcset="images/ModelsMobile.webp">
+                <img src="images/models1.png" alt="Dior models" fetchpriority="high" loading="eager">
+            </picture>
+             <div class="hero--dopinfo">
+                <p>Spring/summer    1999     haute Couture</p>
+            </div>
+        </div>
+       
+        <div class="page">
+            <div class="main-layout">
+                <div class="left-column">
+                    <img src="images/picture.webp" alt="Картина">
+                    <div class="quote-box reveal">
+                        <div class="quote-line">
+                            <span class="highlight">"IT WAS A TOTAL DREAM..."</span>
+                        </div>
+                        <div class="quote-line align-right">
+                            <span class="transparent-text">WE CREATED A POETIC,</span>
+                        </div>
+                        <div class="quote-line move-surreal">
+                            <span class="highlight">SURREAL THEATRE"</span>
+                        </div>
+                        <div class="quote-author">
+                            John Galliano
+                        </div>
+                    </div>
+                </div> 
+                <div class="right-column">
+                    <div class="article-content">
+                        <img src="images/spinmodel.webp" class="model-shape" id="modelImage" alt="Модель">
+                        <button class="change-photo-btn glow-btn" onclick="nextPhoto()">Spin it</button>
+                        <p>
+                          John Galliano’s Spring/Summer 1999  Haute Couture collection
+                          for Dior remains one of the most theatrical milestonesin modern 
+                          fashion history. Inspired by the romanticism of nineteenth-century 
+                          portraiture, French impressionism, structural surrealism, the runway
+                          transformed into an operatic dreamscape.The collection dissolved the
+                          boundaries between garment and performance,presenting models as dramatic
+                          characters draped in sweeping silk taffeta,heavily embroidered corsetry,
+                          and architectural jackets
+                        </p>
+                    </div>
+                </div> 
+            </div> 
+        </div>
+        <div class="last-page">
+            <div class="left-side">
+                <img src="images/Photos.webp" alt="Модні ескізи" class="sketches-bg">
+                <div class="quote-container">
+                    <h2 class="main-quote">The joy of dressing is an art</h2>
+                </div>
+            </div>
+            <div class="torn-edge">
+                <img src="images/Paper.svg" alt="Рваний папір">
+            </div>
+            <div class="right-side">
+                <div class="mobile-torn-paper">
+                    <img src="images/PaperMobile.png" alt="">
+                </div>
+                <img src="images/Designer.png" alt="Дизайнер" class="designer-photo designer-desktop">
+                <img src="images/DesignerMobile.webp" alt="Дизайнер" class="designer-photo designer-mobile">
+            </div>
+        </div>
+        <footer class="page-footer">
+            <div class="footer-brand">
+                <h3>CHRISTIAN DIOR</h3>
+                <p>Haute Couture Ateliers Paris</p>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-left">Inspired by the S/S 1999 Haute
+                Couture collection by John Galliano. Created for educational purposes only</span>
+                <span class="footer-right">© 2026 DIOR COUTURE. ALL RIGHTS RESERVED.</span>
+            </div>
+        </footer>
+    </div>
+    <script>
+        //spingirl
+        const photos = [
+        "images/spinmodel.png",   
+        "images/spinmodel2.png",     
+        "images/spinmodel3.png",    
+        "images/spinmodel4.png"      
+        ];
+        let currentIndex = 0;
+        function nextPhoto() {
+        currentIndex++;
+        if (currentIndex >= photos.length) {
+        currentIndex = 0; }
+        document.getElementById("modelImage").src = photos[currentIndex]; }
+        //animation
+        function checkScroll() {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach(element => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                element.classList.add("active");}
+            });
+    }
+    //menuMobile
+    window.addEventListener("scroll", checkScroll);
+    checkScroll();
+    const menuButton =
+    document.querySelector(".mobile-menu-toggle");
+    const mainNav =
+    document.querySelector(".main-nav");
+    if (menuButton && mainNav) {
+        menuButton.addEventListener("click", () => {
+        mainNav.classList.toggle("menu-open");
+        menuButton.classList.toggle("active");
+        const isOpen = mainNav.classList.contains("menu-open");
+        menuButton.setAttribute(
+            "aria-expanded",
+            isOpen
+        );
+    });
+}
+    </script>
+</body>
+</html>
+
