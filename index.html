@@ -1,6 +1,7 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,8 +12,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital
     ,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/photo-shape.css">
     <link rel="stylesheet" href="css/phone.css">
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
     <div class="wrapper">
         <header class="header-full-width">
@@ -26,7 +30,8 @@
                 <nav class="main-nav">
                     <ul>
                         <li class="active">
-                        <a href="#" data-hover="you`re here" >collection</a></li>
+                            <a href="#" data-hover="you`re here">collection</a>
+                        </li>
                         <li><a href="#">the show</a></li>
                         <li><a href="#">looks</a></li>
                         <li><a href="#">details</a></li>
@@ -43,11 +48,11 @@
                 <source media="(max-width: 768px)" srcset="images/ModelsMobile.webp">
                 <img src="images/models1.png" alt="Dior models" fetchpriority="high" loading="eager">
             </picture>
-             <div class="hero--dopinfo">
-                <p>Spring/summer    1999     haute Couture</p>
+            <div class="hero--dopinfo">
+                <p>Spring/summer 1999 haute Couture</p>
             </div>
         </div>
-       
+
         <div class="page">
             <div class="main-layout">
                 <div class="left-column">
@@ -66,24 +71,24 @@
                             John Galliano
                         </div>
                     </div>
-                </div> 
+                </div>
                 <div class="right-column">
                     <div class="article-content">
-                        <img src="images/spinmodel.webp" class="model-shape" id="modelImage" alt="Модель">
-                        <button class="change-photo-btn glow-btn" onclick="nextPhoto()">Spin it</button>
+                        <img src="images/spinmodel.webp" class="model-shape photo-shape-0" id="modelImage" alt="Модель">
                         <p>
-                          John Galliano’s Spring/Summer 1999  Haute Couture collection
-                          for Dior remains one of the most theatrical milestonesin modern 
-                          fashion history. Inspired by the romanticism of nineteenth-century 
-                          portraiture, French impressionism, structural surrealism, the runway
-                          transformed into an operatic dreamscape.The collection dissolved the
-                          boundaries between garment and performance,presenting models as dramatic
-                          characters draped in sweeping silk taffeta,heavily embroidered corsetry,
-                          and architectural jackets
+                            John Galliano’s Spring/Summer 1999 Haute Couture collection
+                            for Dior remains one of the most theatrical milestonesin modern
+                            fashion history. Inspired by the romanticism of nineteenth-century
+                            portraiture, French impressionism, structural surrealism, the runway
+                            transformed into an operatic dreamscape.The collection dissolved the
+                            boundaries between garment and performance,presenting models as dramatic
+                            characters draped in sweeping silk taffeta,heavily embroidered corsetry,
+                            and architectural jackets
                         </p>
                     </div>
-                </div> 
-            </div> 
+                    <button class="change-photo-btn glow-btn" onclick="nextPhoto()">Spin it</button>
+                </div>
+            </div>
         </div>
         <div class="last-page">
             <div class="left-side">
@@ -110,55 +115,11 @@
             </div>
             <div class="footer-bottom">
                 <span class="footer-left">Inspired by the S/S 1999 Haute
-                Couture collection by John Galliano. Created for educational purposes only</span>
+                    Couture collection by John Galliano. Created for educational purposes only</span>
                 <span class="footer-right">© 2026 DIOR COUTURE. ALL RIGHTS RESERVED.</span>
             </div>
         </footer>
     </div>
-    <script>
-        //spingirl
-        const photos = [
-        "images/spinmodel.png",   
-        "images/spinmodel2.png",     
-        "images/spinmodel3.png",    
-        "images/spinmodel4.png"      
-        ];
-        let currentIndex = 0;
-        function nextPhoto() {
-        currentIndex++;
-        if (currentIndex >= photos.length) {
-        currentIndex = 0; }
-        document.getElementById("modelImage").src = photos[currentIndex]; }
-        //animation
-        function checkScroll() {
-        const reveals = document.querySelectorAll(".reveal");
-        reveals.forEach(element => {
-            const windowHeight = window.innerHeight;
-            const elementTop = element.getBoundingClientRect().top;
-            const elementVisible = 150;
-            if (elementTop < windowHeight - elementVisible) {
-                element.classList.add("active");}
-            });
-    }
-    //menuMobile
-    window.addEventListener("scroll", checkScroll);
-    checkScroll();
-    const menuButton =
-    document.querySelector(".mobile-menu-toggle");
-    const mainNav =
-    document.querySelector(".main-nav");
-    if (menuButton && mainNav) {
-        menuButton.addEventListener("click", () => {
-        mainNav.classList.toggle("menu-open");
-        menuButton.classList.toggle("active");
-        const isOpen = mainNav.classList.contains("menu-open");
-        menuButton.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-    });
-}
-    </script>
 </body>
-</html>
 
+</html>
