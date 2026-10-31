@@ -1,5 +1,7 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap');
 
+
+* {
 * {
     margin: 0;
     padding: 0;
@@ -40,11 +42,13 @@ img {
 
 body {
     background-color: rgba(248, 248, 248, 1);
+    overflow-x: hidden;
 }
 
 .wrapper {
     background-color: rgba(248, 248, 248, 1);
     width: 100%;
+    overflow-x: hidden;
 }
 
 .container {
@@ -195,16 +199,32 @@ header nav ul li.active a:hover::after {
 }
 
 .page {
+    position: relative;
     width: 100%;
     max-width: 1920px;
     margin: 0 auto;
+    margin-top: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
     transform: scale(0.8);
     transform-origin: center top;
 }
-
+.page::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -20%;      /* Розширюємо ліворуч, щоб компенсувати scale(0.8) */
+    width: 140%;     /* Збільшуємо ширину за межі стиснутого блоку */
+    height: 350px;
+    background: linear-gradient(
+        180deg, 
+        rgba(248, 248, 248, 0.25) 0%,   /* Прозорий зверху */
+        #F2F0FF 100%                 /* Точний колір фону блоку .last-page */
+    );
+    pointer-events: none;
+    z-index: 0;
+}
 .quote-box {
     position: absolute;
     top: 34%;
@@ -268,7 +288,7 @@ header nav ul li.active a:hover::after {
 .left-column {
     flex: 1.3;
     position: relative;
-    max-width: 850px;
+    max-width: 900px;
     min-width: 800px;
     top: -90px;
     left: -20px;
@@ -305,7 +325,7 @@ header nav ul li.active a:hover::after {
 .model-shape {
     float: left;
     /* Прибираємо position: relative і margin-right, щоб прибрати баг Chrome */
-    width: 550px;
+    width: 600px;
 }
 
 
@@ -356,9 +376,8 @@ header nav ul li.active a:hover::after {
 .last-page {
     display: flex;
     width: 100%;
-
     height: 800px;
-
+    margin-top: -170px;
     position: relative;
     background-color: #F2F0FF;
     overflow: hidden;
@@ -432,7 +451,6 @@ header nav ul li.active a:hover::after {
 
 .page-footer {
     width: 100%;
-
     margin: 0 auto;
     background-color: #B2AECC;
     padding: 20px 30px;
@@ -473,4 +491,466 @@ header nav ul li.active a:hover::after {
     font-size: 0.6rem;
     color: #ffffff;
     letter-spacing: 0.5px;
+}
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.Scroll_Page {
+  position: relative;
+  width: 100%;
+  height: 2400px; /* Висота розширена для розміщення трьох блоків */
+  overflow: hidden;
+  background-color: #f7f5f9;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(
+    180deg, 
+    #F2F0FF 0%,    /* Ніжно-бузковий зверху */
+    #F8F8F8 50%,   /* Майже білий/світло-кремовий у центрі */
+    #F2F0FF 100%   /* Трішки насиченіший бузковий знизу */
+  );
+}
+
+/* Фоновий папір */
+.Scroll_Page .back-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 750px;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.Scroll_Page .back-dress {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 900px;
+  z-index: 2;
+}
+
+.Scroll_Page .photo-dress {
+  position: absolute;
+  left: 60px;
+  top: 150px;
+  width: 180px;
+  z-index: 3;
+}
+
+.Scroll_Page .model-scroll-1 {
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  height: 760px;
+  z-index: 4;
+}
+
+/* Права частина з текстом */
+.content-container {
+  position: absolute;
+  right: 0;           /* Притиснуто до правого краю слайда */
+  top: 200px;
+  width: 950px;       /* ЗБІЛЬШЕНО: з 750px до 950px, щоб контейнер простягався аж до самісінької моделі */
+  z-index: 3;         /* Знаходиться нижче моделі (у моделі z-index: 4) */
+}
+.title {
+  font-family: "WindSong", cursive;
+  font-size: 80px;
+  color: rgba(147, 91, 219, 1);
+  text-align: right;
+  font-weight: normal;
+  margin-bottom: 50px;
+  padding-right: 60px; /* Додано правий відступ для заголовка */
+  margin-top: -150px;
+}
+
+.description-card {
+  background: rgba(237, 228, 245, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative; /* Змінено з absolute на relative для точного розрахунку ширини */
+  width: 100%;        /* Займає всі 950px ширини контейнера */
+  padding: 35px 50px 35px 180px; /* 180px лівого паддінгу гарантують, що текст НЕ налізе на модель */
+  border-radius: 28px 0 0 28px; 
+  box-sizing: border-box;
+   margin-top: 150px;
+}
+
+.description-card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.8px;
+  text-transform: capitalize;
+  text-align: right; 
+  color: rgba(95, 50, 155, 1);
+}
+.quote-block {
+  position: absolute;
+  left: 200px;    
+  top: 450px; 
+  width: 550px;
+  text-align: center;
+  z-index: 5;
+}
+
+.quote {
+  font-size: 18px;
+  color: rgba(95, 50, 155, 1);
+  margin-bottom: 15px;
+  white-space: nowrap; /* Щоб цитата залишалася в один рядок */
+}
+
+.author {
+  font-size: 16px;
+  color: rgba(95, 50, 155, 1);
+  text-align: right; /* Автор вирівняний по правому краю цитати, як на макеті */
+  padding-right: 65px;
+}
+.Scroll_Page .back-goddess {
+  position: absolute;
+  right: 400px;
+  top: 650px;
+  height: 900px;
+  opacity: 0.4;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Друга модель у сукні кольору тауп (праворуч) */
+.Scroll_Page .model-scroll-2 {
+  position: absolute;
+  right: 120px;
+  top: 720px;
+  height: 820px;
+  z-index: 5;
+}
+
+/* Чорно-біле маленьке фото ракурсу (знизу праворуч від другої моделі) */
+.Scroll_Page .model-rakurs {
+  position: absolute;
+  right: 130px;
+  top: 1190px;
+  width: 160px;
+  z-index: 5;
+}
+
+/* --- Текстовий блок "The Silent Muse" (ліворуч) --- */
+.goddess-content {
+  position: absolute;
+  left: 100px;
+  top: 800px;
+  width: 620px;
+  z-index: 6;
+  color: #4a3856;
+}
+
+/* Заголовок рукописним шрифтом */
+.title-muse {
+  font-family: "WindSong", cursive;
+  font-size: 85px;
+  color: rgba(147, 91, 219, 1);
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+/* Основний опис */
+.goddess-description {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+  text-align: left;
+  margin-bottom: 40px;
+  color: rgba(95, 50, 155, 1);
+}
+
+/* Нижня цитата / підтекст */
+.subtext-block {
+  background: rgba(250, 240, 255, 0.45); /* Напівпрозорий бузково-білий колір */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 22px 20px 20px 10px;
+  border-radius: 20px;
+  margin-bottom: 50px;
+  display: inline-block; /* Забезпечує обгортання фону навколо тексту */
+}
+
+.subtext-line {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(95, 50, 155, 1);
+}
+
+.subtext-line:last-child {
+  letter-spacing: 1.5px;
+}
+
+/* Напис ліворуч про Madame Yevonde */
+.goddess-caption {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(95, 50, 155, 1);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.Scroll_Page .back-paris {
+  position: absolute;
+  right: 20px;
+  top: 1350px;
+  width: 750px;
+  opacity: 0.6;
+  z-index: 1;
+  pointer-events: none;
+}
+.Scroll_Page .model-scroll-3 {
+  position: absolute;
+  left: 0%;
+  top: 1570px;
+  width: 630px;
+  z-index: 5;
+}
+
+.cocteau-content {
+  position: absolute;
+  right: 0;
+  top: 1550px;
+  width: 1100px; /* Збільшено з 850px до 1100px, щоб плашка простягалася аж під модель */
+  z-index: 6;
+}
+
+.title-cocteau {
+  font-family: "WindSong", cursive;
+  font-size: 80px;
+  color: rgba(147, 91, 219, 1);
+  font-weight: normal;
+  text-align: center;
+  line-height: 0.9;
+  margin-bottom: 40px;
+  margin-right: 220px;
+}
+
+.title-cocteau span {
+  font-size: 90px;
+}
+
+.cocteau-card {
+  background: rgba(237, 228, 245, 0.45); /* Трохи збільшено щільність для кращої читабельності поверх моделі */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  width: 100%;
+  margin-top: 200px;
+  /* Відступи з усіх боків рівномірні */
+  padding: 35px 60px; 
+  border-radius: 28px 0 0 28px;
+  box-sizing: border-box;
+}
+
+.cocteau-card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.8px;
+  text-transform: capitalize;
+  
+  /* Розтягує текст по ширині блоку (по обох краях) */
+  text-align: justify; 
+  color: rgba(95, 50, 155, 1);
+}
+.cocteau-caption {
+  margin-top: 90px;
+  margin-right: 80px;
+  text-align: right;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(95, 50, 155, 1);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.cocteau-sub {
+  font-family: "WindSong", cursive;
+  font-size: 20px;
+  text-transform: none;
+  color: #8c73ab;
+}
+
+.cocteau-author {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #9a8bb0;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* Плавний паралакс-ефект */
+.parallax {
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}
+
+/* Курсор для анімації друкарської машинки */
+.typewriter::after {
+  content: '|';
+  animation: blink 0.8s infinite;
+}
+
+.typewriter.typing-done::after {
+  content: '';
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Початковий стан для блоків, які випливають */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.Scroll_Page .model-scroll-1 {
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  height: 760px;
+  z-index: 4;
+}
+/* --- Позиціонування фонового паперу для другої та третьої секцій --- */
+
+.Scroll_Page .back-paper2 {
+  position: absolute;
+  right: 70px;
+  top: 700px;
+  width: 600px;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.Scroll_Page .back-paper3 {
+  position: absolute;
+  left: 0px;
+  top: 1650px;
+  width: 750px;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* Коригуємо шари для моделей, щоб вони розташовувалися над папером */
+.Scroll_Page .model-scroll-2 {
+  position: absolute;
+  right: 120px;
+  top: 720px;
+  height: 820px;
+  z-index: 5;
+}
+
+.Scroll_Page .model-scroll-3 {
+  position: absolute;
+  left: 0%;
+  top: 1570px;
+  width: 630px;
+  z-index: 5;
+}
+/* 1. Модель пропускає кліки/наведення крізь свої прозорі поля */
+.Scroll_Page .model-scroll-1 {
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  height: 760px;
+  z-index: 4;
+  pointer-events: none; /* Пропускає курсор миші до колажу позаду */
+}
+
+/* 2. Колаж з анімацією та реагуванням на мишку */
+.Scroll_Page .photo-dress {
+  position: absolute;
+  left: 60px;
+  top: 150px;
+  width: 180px;
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto; /* Явно вказуємо, що колаж реагує на мишку */
+  
+  /* Плавне покачування */
+  animation: floatEffect 4s ease-in-out infinite alternate;
+  transition: transform 0.4s ease, filter 0.4s ease, z-index 0s;
+}
+
+/* При наведенні виходить на передній план поверх моделі */
+.Scroll_Page .photo-dress:hover {
+  z-index: 10 !important; /* Піднімаємо над моделлю (10 > 4) */
+  transform: scale(1.15) translateY(-5px);
+  filter: drop-shadow(0 12px 25px rgba(147, 91, 219, 0.6));
+  animation-play-state: paused;
+}
+
+/* Анімація покачування */
+@keyframes floatEffect {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+/* Початковий стан ракурсу (збільшений і прозорий) */
+.Scroll_Page .model-rakurs {
+  position: absolute;
+  right: 130px;
+  top: 1190px;
+  width: 160px;
+  z-index: 5;
+  opacity: 0;
+  transform: scale(1.4) rotate(-3deg);
+  will-change: transform, opacity;
+}
+
+/* Запуск анімації при вході в зону видимості */
+.Scroll_Page .model-rakurs.is-visible {
+  animation: rakursLongAppear 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Пролонгована анімація з плавними покачуваннями */
+@keyframes rakursLongAppear {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-6deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.92) rotate(3deg); /* М'яке падіння і стиснення */
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.08) rotate(-2deg); /* Перше покачування назад */
+  }
+  75% {
+    opacity: 1;
+    transform: scale(0.97) rotate(1deg); /* Друге мікро-покачування */
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg); /* Фіксація у стандартному розмірі */
+  }
 }
