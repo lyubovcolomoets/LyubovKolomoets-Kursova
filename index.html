@@ -104,21 +104,56 @@
                 <div class="mobile-torn-paper">
                     <img src="images/PaperMobile.png" alt="">
                 </div>
-                <img src="images/Designer.png" alt="Дизайнер" class="designer-photo designer-desktop">
+                <!-- 3D Parallax Photo — Desktop -->
+                <div class="designer-3d designer-desktop">
+                    <div class="parallax-layer layer-bg" data-depth="0.15">
+                        <img src="images/Designer_bg.jpg" alt="">
+                    </div>
+                    <div class="parallax-layer layer-subject" data-depth="0.4">
+                        <img src="images/Designer_subject.png" alt="Дизайнер">
+                    </div>
+
+                    <!-- Light Sweep -->
+                    <div class="light-sweep"></div>
+
+                    <!-- Editorial Hint -->
+                    <div class="designer-editorial-hint">
+                        <span class="hint-gem">✦</span>
+                        <span class="hint-text">Hover to reveal 3D</span>
+                        <span class="hint-gem">✦</span>
+                    </div>
+
+                    <!-- Floating Tags -->
+                    <div class="floating-tags">
+                        <div class="ftag" style="top: 20%; left: 45%;" data-depth="0.35">
+                            <span class="ftag-dot"></span>
+                            <span class="ftag-label">John Galliano</span>
+                        </div>
+                        <div class="ftag" style="top: 50%; left: 30%;" data-depth="0.35">
+                            <span class="ftag-dot"></span>
+                            <span class="ftag-label">Creative Director</span>
+                        </div>
+                        <div class="ftag" style="top: 75%; left: 50%;" data-depth="0.35">
+                            <span class="ftag-dot"></span>
+                            <span class="ftag-label">Dior · SS 1999</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mobile fallback -->
                 <img src="images/DesignerMobile.webp" alt="Дизайнер" class="designer-photo designer-mobile">
             </div>
         </div>
 <div class="Scroll_Page" id="scroll-page">
-    <!-- Перша частина слайду -->
+
     <img src="images/Back_dress.png" alt="ФоноваСукня" class="back-dress">
     <img src="images/Back_Paper.png" alt="Фоновий папір" class="back-paper parallax" data-speed="0.06">
     <img src="images/Photo_dress.png" alt="Колаж" class="photo-dress">
     <img src="images/Model_scroll1.png" alt="СкролМодель" class="model-scroll-1 parallax" data-speed="0.14">
     
     <div class="content-container">
-      <h1 class="title">Sculpted Light</h1>
+      <h1 class="title reveal-text">Sculpted Light</h1>
       
-      <div class="description-card">
+      <div class="description-card reveal-text">
         <p>
           A Silhouette Caught Between Sculpture And Movement. 
           Inspired By The Poetic Contradictions Of Surrealism, Galliano 
@@ -131,20 +166,19 @@
         </p>
       </div>
 
-      <div class="quote-block">
+      <div class="quote-block reveal-text">
         <p class="quote">"i'm interested in the gentle side of surrealism."</p>
         <p class="author">— John Galliano</p>
       </div>
     </div>
 
-    <!-- Нові елементи другого блоку -->
+
     <img src="images/Back_goddes.png" alt="ФоноваБогиня" class="back-goddess parallax" data-speed="0.03">
-    <img src="images/Model_scroll2.png" alt="СкролМодель2" class="model-scroll-2 parallax" data-speed="0.12">
+    <img src="images/Model_scroll2.png" alt="СкролМодель2" class="model-scroll-2 parallax" data-speed="0.15">
     <img src="images/Model_rakurs.png" alt="ДодатковеФотоМоделі" class="model-rakurs reveal-on-scroll">
     <img src="images/Back_Paper2.png" alt="Фоновий папір2" class="back-paper2 parallax" data-speed="0.05">
 
-    <!-- Текстова частина для "The Silent Muse" -->
-    <div class="goddess-content">
+    <div class="goddess-content reveal-text">
       <h2 class="title-muse">The Silent Muse</h2>
       
       <p class="goddess-description">
@@ -165,7 +199,7 @@
     <img src="images/Model_scroll3.png" alt="СкролМодель3" class="model-scroll-3 parallax" data-speed="0.15">
     <img src="images/Back_Paper3.png" alt="Фоновий папір3" class="back-paper3 parallax" data-speed="0.08">
 
-    <div class="cocteau-content">
+    <div class="cocteau-content reveal-text">
       <h2 class="title-cocteau">The language<br><span>of Cocteau</span></h2>
       
       <div class="cocteau-card">

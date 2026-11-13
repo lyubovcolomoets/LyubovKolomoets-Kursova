@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap');
 
 
 * {
@@ -425,6 +425,242 @@ header nav ul li.active a:hover::after {
     position: relative;
 }
 
+/* === 3D Parallax Photo === */
+.designer-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-left: 30px;
+    overflow: hidden;
+    cursor: default;
+}
+
+.parallax-layer {
+    position: absolute;
+    top: -8%;
+    left: -8%;
+    width: 116%;
+    height: 116%;
+    will-change: transform;
+    transition: transform 0.25s ease-out;
+}
+
+.parallax-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.layer-bg {
+    z-index: 1;
+}
+
+.layer-subject {
+    z-index: 2;
+}
+
+/* === Light Sweep === */
+.light-sweep {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.15) 45%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0.15) 55%,
+        transparent 60%
+    );
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.designer-3d:hover .light-sweep {
+    opacity: 1;
+    animation: sweepLight 1.5s ease-in-out forwards;
+}
+
+@keyframes sweepLight {
+    0%   { left: -60%; }
+    100% { left: 160%; }
+}
+
+/* === Idle breathing — глибокий плавний 3D рух === */
+.parallax-layer.layer-bg {
+    animation: idleBg 7s ease-in-out infinite;
+}
+
+.parallax-layer.layer-subject {
+    animation: idleSubject 7s ease-in-out infinite;
+}
+
+.designer-3d.is-active .parallax-layer.layer-bg,
+.designer-3d.is-active .parallax-layer.layer-subject {
+    animation: none;
+}
+
+@keyframes idleBg {
+    0%, 100% {
+        transform: translate(0px, 0px) scale(1.02);
+    }
+    33% {
+        transform: translate(-18px, 12px) scale(1.04);
+    }
+    66% {
+        transform: translate(15px, -14px) scale(1.01);
+    }
+}
+
+@keyframes idleSubject {
+    0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(25px, -16px) scale(1.05);
+    }
+    66% {
+        transform: translate(-20px, 18px) scale(0.98);
+    }
+}
+
+/* === Editorial Hint — делікатний натяк на наведення === */
+.designer-editorial-hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 18px;
+    background: rgba(22, 16, 32, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    color: #F2EEFB;
+    font-family: "Aboreto", "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    pointer-events: none;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    animation: hintBreathe 3.6s ease-in-out infinite;
+}
+
+.designer-editorial-hint .hint-gem {
+    font-size: 9px;
+    color: #D3C4F5;
+    animation: gemGlow 2.4s ease-in-out infinite alternate;
+}
+
+.designer-3d:hover .designer-editorial-hint,
+.designer-3d.is-active .designer-editorial-hint {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+}
+
+@keyframes hintBreathe {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translateX(-50%) translateY(-4px);
+        opacity: 1;
+        box-shadow: 0 6px 22px rgba(95, 50, 155, 0.35);
+    }
+}
+
+@keyframes gemGlow {
+    0%   { opacity: 0.5; transform: scale(0.85); }
+    100% { opacity: 1;   transform: scale(1.15); }
+}
+
+/* === Floating Tags === */
+.floating-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.ftag {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 30px;
+    margin: -30px;
+}
+
+.ftag-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* JS додає клас .is-active на контейнер */
+.ftag:hover .ftag-dot {
+    opacity: 1;
+}
+
+.ftag:hover .ftag-dot {
+    background: #fff;
+    box-shadow: 0 0 12px 4px rgba(255, 255, 255, 0.6),
+                0 0 30px 8px rgba(95, 50, 155, 0.35);
+    animation: none;
+}
+
+@keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2); }
+    50%      { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.08); }
+}
+
+.ftag-label {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.ftag:hover .ftag-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 .designer-photo {
     width: 100%;
     height: 100%;
@@ -798,22 +1034,6 @@ html {
   transition: transform 0.1s ease-out;
 }
 
-/* Курсор для анімації друкарської машинки */
-.typewriter::after {
-  content: '|';
-  animation: blink 0.8s infinite;
-}
-
-.typewriter.typing-done::after {
-  content: '';
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Початковий стан для блоків, які випливають */
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(40px);
@@ -853,7 +1073,6 @@ html {
   opacity: 0.85;
 }
 
-/* Коригуємо шари для моделей, щоб вони розташовувалися над папером */
 .Scroll_Page .model-scroll-2 {
   position: absolute;
   right: 120px;
@@ -869,14 +1088,14 @@ html {
   width: 630px;
   z-index: 5;
 }
-/* 1. Модель пропускає кліки/наведення крізь свої прозорі поля */
+
 .Scroll_Page .model-scroll-1 {
   position: absolute;
   left: 30px;
   top: 20px;
   height: 760px;
   z-index: 4;
-  pointer-events: none; /* Пропускає курсор миші до колажу позаду */
+  pointer-events: none; 
 }
 
 /* 2. Колаж з анімацією та реагуванням на мишку */
@@ -953,4 +1172,28 @@ html {
     opacity: 1;
     transform: scale(1) rotate(0deg); /* Фіксація у стандартному розмірі */
   }
+}
+/* --- ПЛАВНА АНІМАЦІЯ ПОЯВИ ТЕКСТУ ПРИ СКРОЛІ --- */
+
+/* Початковий стан: текст прозорий, зміщений униз і розмитий */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(35px);
+  filter: blur(8px);
+  will-change: transform, opacity, filter;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Стан при вході в зону видимості */
+.reveal-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+.description-card p,
+.cocteau-card p, .goddess-description {
+  /* Легка прозора тінь для букв */
+  text-shadow: 0px 1px 2px rgba(95, 50, 155, 0.2);
 }
