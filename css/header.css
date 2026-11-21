@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+header {
+    font-family: 'Montserrat', Arial, sans-serif;
+    padding: 0px 0px 10px 0px;
+    width: 100%;
+    background-color: #FFFFFF;
+}
+
+.logo-img {
+    height: 50px;
+    display: block;
+    z-index: 1;
+    padding: 15px 0px 0px 40px;
+    position: static;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 150px;
+    margin-top: 20px;
+}
+
+.main-nav {
+    z-index: 0;
+    margin-top: -60px;
+    float: none;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    justify-content: center;
+    padding: 0px 10px 10px 0px;
+}
+
+header nav ul li {
+    display: inline-block;
+}
+
+header nav ul li a {
+    padding: 10px 20px;
+    color: #5F329B;
+}
+
+header nav ul li:not(.active) a:hover {
+    border-bottom: 3px solid #5F329B;
+}
+
+header nav ul li.active a {
+    position: relative;
+    background: #D4C8FE;
+    border-radius: 5px;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+header nav ul li.active a:hover {
+    background: #B2AECC;
+    border-radius: 5px;
+    color: transparent;
+}
+
+header nav ul li.active a:hover::after {
+    content: attr(data-hover);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}

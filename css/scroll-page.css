@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Scroll Page / Lookbook Section (Sculpted Light, Muse, Cocteau)
+   ========================================================================== */
+
+.Scroll_Page {
+    position: relative;
+    width: 100%;
+    height: 2400px; /* Висота для розміщення трьох блоків */
+    overflow: hidden;
+    background-color: #f7f5f9;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(
+        180deg, 
+        #F2F0FF 0%,    /* Ніжно-бузковий зверху */
+        #F8F8F8 50%,   /* Майже білий/світло-кремовий у центрі */
+        #F2F0FF 100%   /* Трішки насиченіший бузковий знизу */
+    );
+}
+
+/* ==========================================================================
+   LOOK 1: Sculpted Light
+   ========================================================================== */
+
+.Scroll_Page .back-paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 750px;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.Scroll_Page .back-dress {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 900px;
+    z-index: 2;
+}
+
+.Scroll_Page .model-scroll-1 {
+    position: absolute;
+    left: 30px;
+    top: 20px;
+    height: 760px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Колаж з анімацією та реакцією на наведення */
+.Scroll_Page .photo-dress {
+    position: absolute;
+    left: 60px;
+    top: 150px;
+    width: 180px;
+    z-index: 3;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: floatEffect 4s ease-in-out infinite alternate;
+    transition: transform 0.4s ease, filter 0.4s ease, z-index 0s;
+}
+
+.Scroll_Page .photo-dress:hover {
+    z-index: 10 !important;
+    transform: scale(1.15) translateY(-5px);
+    filter: drop-shadow(0 12px 25px rgba(147, 91, 219, 0.6));
+    animation-play-state: paused;
+}
+
+@keyframes floatEffect {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1.5deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.content-container {
+    position: absolute;
+    right: 0;
+    top: 200px;
+    width: 950px;
+    z-index: 3;
+}
+
+.title {
+    font-family: "WindSong", cursive;
+    font-size: 80px;
+    color: rgba(147, 91, 219, 1);
+    text-align: right;
+    font-weight: normal;
+    margin-bottom: 50px;
+    padding-right: 60px;
+    margin-top: -150px;
+    text-shadow:
+        0 0 20px rgba(212, 200, 254, 0.95),
+        0 0 40px rgba(147, 91, 219, 0.75),
+        2px 3px 6px rgba(95, 50, 155, 0.55);
+    filter: drop-shadow(0 4px 10px rgba(147, 91, 219, 0.42));
+}
+
+.description-card {
+    background: rgba(237, 228, 245, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    width: 100%;
+    padding: 35px 50px 35px 180px;
+    border-radius: 28px 0 0 28px; 
+    box-sizing: border-box;
+    margin-top: 150px;
+}
+
+.description-card p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: 0.8px;
+    text-transform: capitalize;
+    text-align: right; 
+    color: rgba(95, 50, 155, 1);
+}
+
+.quote-block {
+    position: absolute;
+    left: 200px;    
+    top: 450px; 
+    width: 550px;
+    text-align: center;
+    z-index: 5;
+}
+
+.quote {
+    font-size: 18px;
+    color: rgba(95, 50, 155, 1);
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+
+.author {
+    font-size: 16px;
+    color: rgba(95, 50, 155, 1);
+    text-align: right;
+    padding-right: 65px;
+}
+
+/* ==========================================================================
+   LOOK 2: The Silent Muse (Madame Yevonde)
+   ========================================================================== */
+
+.Scroll_Page .back-goddess {
+    position: absolute;
+    right: 400px;
+    top: 650px;
+    height: 900px;
+    opacity: 0.4;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.Scroll_Page .back-paper2 {
+    position: absolute;
+    right: 70px;
+    top: 700px;
+    width: 600px;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+.Scroll_Page .model-scroll-2 {
+    position: absolute;
+    right: 120px;
+    top: 720px;
+    height: 820px;
+    z-index: 5;
+}
+
+.Scroll_Page .model-rakurs {
+    position: absolute;
+    right: 130px;
+    top: 1190px;
+    width: 160px;
+    z-index: 5;
+    opacity: 0;
+    transform: scale(1.4) rotate(-3deg);
+    will-change: transform, opacity;
+}
+
+.Scroll_Page .model-rakurs.is-visible {
+    animation: rakursLongAppear 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes rakursLongAppear {
+    0% {
+        opacity: 0;
+        transform: scale(1.4) rotate(-6deg);
+    }
+    20% {
+        opacity: 1;
+        transform: scale(0.92) rotate(3deg);
+    }
+    55% {
+        opacity: 1;
+        transform: scale(1.08) rotate(-2deg);
+    }
+    75% {
+        opacity: 1;
+        transform: scale(0.97) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.goddess-content {
+    position: absolute;
+    left: 100px;
+    top: 800px;
+    width: 620px;
+    z-index: 6;
+    color: #4a3856;
+}
+
+.title-muse {
+    font-family: "WindSong", cursive;
+    font-size: 85px;
+    color: rgba(147, 91, 219, 1);
+    font-weight: normal;
+    margin-bottom: 25px;
+    text-shadow:
+        0 0 20px rgba(212, 200, 254, 0.95),
+        0 0 40px rgba(147, 91, 219, 0.75),
+        2px 3px 6px rgba(95, 50, 155, 0.55);
+    filter: drop-shadow(0 4px 10px rgba(147, 91, 219, 0.42));
+}
+
+.goddess-description {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: 0.5px;
+    text-transform: capitalize;
+    text-align: left;
+    margin-bottom: 40px;
+    color: rgba(95, 50, 155, 1);
+}
+
+.subtext-block {
+    background: rgba(250, 240, 255, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 22px 20px 20px 10px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    display: inline-block;
+}
+
+.subtext-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(95, 50, 155, 1);
+}
+
+.subtext-line:last-child {
+    letter-spacing: 1.5px;
+}
+
+.goddess-caption {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(95, 50, 155, 1);
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   LOOK 3: The Language of Cocteau
+   ========================================================================== */
+
+.Scroll_Page .back-paris {
+    position: absolute;
+    right: 20px;
+    top: 1350px;
+    width: 750px;
+    opacity: 0.6;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.Scroll_Page .back-paper3 {
+    position: absolute;
+    left: 0px;
+    top: 1650px;
+    width: 750px;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+.Scroll_Page .model-scroll-3 {
+    position: absolute;
+    left: 0%;
+    top: 1570px;
+    width: 630px;
+    z-index: 5;
+}
+
+.cocteau-content {
+    position: absolute;
+    right: 0;
+    top: 1550px;
+    width: 1100px;
+    z-index: 6;
+}
+
+.title-cocteau {
+    font-family: "WindSong", cursive;
+    font-size: 80px;
+    color: rgba(147, 91, 219, 1);
+    font-weight: normal;
+    text-align: center;
+    line-height: 0.9;
+    margin-bottom: 40px;
+    margin-right: 220px;
+    text-shadow:
+        0 0 20px rgba(212, 200, 254, 0.95),
+        0 0 40px rgba(147, 91, 219, 0.75),
+        2px 3px 6px rgba(95, 50, 155, 0.55);
+    filter: drop-shadow(0 4px 10px rgba(147, 91, 219, 0.42));
+}
+
+.title-cocteau span {
+    font-size: 90px;
+}
+
+.cocteau-card {
+    background: rgba(237, 228, 245, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 100%;
+    margin-top: 200px;
+    padding: 35px 60px; 
+    border-radius: 28px 0 0 28px;
+    box-sizing: border-box;
+}
+
+.cocteau-card p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: 0.8px;
+    text-transform: capitalize;
+    text-align: justify; 
+    color: rgba(95, 50, 155, 1);
+}
+
+.cocteau-caption {
+    margin-top: 90px;
+    margin-right: 80px;
+    text-align: right;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(95, 50, 155, 1);
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.cocteau-sub {
+    font-family: "WindSong", cursive;
+    font-size: 20px;
+    text-transform: none;
+    color: #8c73ab;
+}
+
+.cocteau-author {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #9a8bb0;
+}
+
+/* --- Shared Soft Typography Shadow --- */
+.description-card p,
+.cocteau-card p,
+.goddess-description {
+    text-shadow: 0px 1px 2px rgba(95, 50, 155, 0.2);
+}

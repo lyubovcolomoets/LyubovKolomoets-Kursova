@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Base Styles, Reset & Global Utilities
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap');
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgba(248, 248, 248, 1);
+    overflow-x: hidden;
+}
+
+.wrapper {
+    background-color: rgba(248, 248, 248, 1);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.container {
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* --- Font Utility Classes --- */
+.montserrat-text {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.hina-mincho-regular {
+    font-family: "Hina Mincho", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.aboreto-regular {
+    font-family: "Aboreto", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.windsong-regular {
+    font-family: "WindSong", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* --- Global Animations & Reveal Utilities --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(1.2);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1.2);
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+.glow-btn {
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    0% {
+        filter: drop-shadow(0 0 2px rgba(147, 91, 219, 0.4));
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(147, 91, 219, 2));
+    }
+}
+
+/* --- Parallax & Scroll Utilities --- */
+.parallax {
+    will-change: transform;
+    transition: transform 0.1s ease-out;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-text {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+    will-change: transform, opacity, filter;
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-text.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+}

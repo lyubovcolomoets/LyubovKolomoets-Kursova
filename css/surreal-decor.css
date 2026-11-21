@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Surreal Spark Clusters & Scroll-Page Ornaments
+   ========================================================================== */
+
+.hero,
+.page,
+.last-page,
+.Scroll_Page {
+    position: relative;
+}
+
+.surreal-ornament {
+    position: absolute;
+    width: 110px;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 12;
+    fill: none;
+    stroke: rgba(147, 91, 219, 0.72);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter:
+        drop-shadow(0 0 7px rgba(212, 200, 254, 0.95))
+        drop-shadow(0 0 12px rgba(147, 91, 219, 0.38));
+    animation: surreal-ornament-float 5.5s ease-in-out infinite alternate;
+}
+
+.surreal-ornament path:last-of-type,
+.surreal-ornament circle {
+    fill: rgba(212, 200, 254, 0.7);
+    stroke: rgba(147, 91, 219, 0.82);
+}
+
+@keyframes surreal-ornament-float {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(-2deg);
+        opacity: 0.72;
+    }
+    100% {
+        transform: translate3d(5px, -10px, 0) rotate(3deg);
+        opacity: 1;
+    }
+}
+
+.ornament-scroll-1 {
+    left: 42%;
+    top: 430px;
+    width: 78px;
+}
+
+.ornament-scroll-2 {
+    right: 3%;
+    top: 1120px;
+    width: 88px;
+}
+
+.ornament-scroll-3 {
+    left: 52%;
+    top: 2050px;
+    width: 76px;
+}
+
+.surreal-symbol {
+    position: absolute;
+    display: inline-block;
+    color: rgba(147, 91, 219, 0.78);
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 13;
+    text-shadow:
+        0 0 7px rgba(212, 200, 254, 0.9),
+        0 0 12px rgba(147, 91, 219, 0.38);
+    animation: surreal-symbol-drift 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes surreal-symbol-drift {
+    0% {
+        opacity: 0.48;
+        transform: translateY(0) rotate(-4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.hero-symbol-1 { left: 8%; top: 17%; }
+.hero-symbol-2 { left: 19%; top: 64%; font-size: 20px; }
+.hero-symbol-3 { left: 58%; top: 12%; font-size: 9px; }
+.hero-symbol-4 { right: 12%; top: 28%; }
+.hero-symbol-5 { right: 24%; top: 71%; font-size: 20px; }
+.hero-symbol-6 { right: 7%; top: 52%; font-size: 9px; }
+.hero-symbol-7 { left: 46%; top: 82%; }
+.hero-symbol-8 { right: 38%; top: 8%; font-size: 11px; }
+
+.page-symbol-1 { left: 7%; top: 18%; }
+.page-symbol-2 { left: 38%; top: 9%; font-size: 20px; }
+.page-symbol-3 { left: 57%; top: 35%; font-size: 9px; }
+.page-symbol-4 { right: 9%; top: 15%; }
+.page-symbol-5 { right: 22%; top: 61%; font-size: 20px; }
+.page-symbol-6 { right: 5%; top: 78%; font-size: 9px; }
+.page-symbol-7 { left: 17%; bottom: 12%; }
+.page-symbol-8 { left: 71%; top: 82%; font-size: 11px; }
+
+.last-symbol-1 { left: 5%; top: 18%; }
+.last-symbol-2 { left: 42%; top: 9%; font-size: 20px; }
+.last-symbol-3 { left: 68%; top: 24%; font-size: 9px; }
+.last-symbol-4 { right: 8%; top: 37%; }
+.last-symbol-5 { right: 19%; bottom: 14%; font-size: 20px; }
+.last-symbol-6 { left: 24%; bottom: 12%; font-size: 9px; }
+.last-symbol-7 { left: 58%; bottom: 8%; }
+.last-symbol-8 { right: 35%; top: 58%; font-size: 11px; }
+
+@media (max-width: 1024px) {
+    .ornament-scroll-1,
+    .ornament-scroll-2,
+    .ornament-scroll-3 {
+        width: 82px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ornament-scroll-1 {
+        left: 68%;
+        top: 360px;
+        width: 54px;
+    }
+
+    .ornament-scroll-2 {
+        right: 2%;
+        top: 1280px;
+        width: 58px;
+    }
+
+    .ornament-scroll-3 {
+        left: 58%;
+        top: 2050px;
+        width: 54px;
+    }
+
+    .surreal-symbol {
+        font-size: 11px;
+    }
+
+    .hero-symbol-2,
+    .hero-symbol-5,
+    .page-symbol-2,
+    .page-symbol-5,
+    .last-symbol-2,
+    .last-symbol-5 {
+        font-size: 16px;
+    }
+}

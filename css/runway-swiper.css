@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Surreal Editorial Fashion Swiper
+   ========================================================================== */
+
+.runway-cards-container {
+    position: absolute;
+    right: 7%;
+    top: 60%;
+    width: clamp(280px, 23vw, 390px);
+    height: clamp(390px, 35vw, 530px);
+    transform: translateY(-50%);
+    z-index: 8;
+    perspective: 1100px;
+    touch-action: pan-y;
+}
+
+.runway-card {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: clamp(155px, 14vw, 220px);
+    height: clamp(220px, 21vw, 330px);
+    overflow: hidden;
+    cursor: grab;
+    border: 1px solid rgba(232, 220, 255, 0.62);
+    border-radius: 48% 48% 18px 18px / 28% 28% 18px 18px;
+    background: rgba(20, 15, 30, 0.72);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform-origin: 50% 80%;
+    will-change: transform, opacity, filter;
+    transition:
+        transform 0.75s cubic-bezier(0.18, 0.84, 0.24, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease,
+        box-shadow 0.55s ease;
+}
+
+.runway-card:active {
+    cursor: grabbing;
+}
+
+.runway-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.03);
+    transition:
+        transform 1s cubic-bezier(0.18, 0.84, 0.24, 1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+}
+
+.runway-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        linear-gradient(145deg, transparent 55%, rgba(212, 200, 254, 0.16)),
+        linear-gradient(to top, rgba(7, 4, 12, 0.38), transparent 42%);
+    pointer-events: none;
+}
+
+.runway-card.is-active {
+    z-index: 5;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-1deg) scale(1);
+    filter: none;
+    box-shadow:
+        0 28px 55px rgba(0, 0, 0, 0.62),
+        0 0 30px rgba(212, 200, 254, 0.18);
+}
+
+.runway-card.is-active img {
+    transform: scale(1);
+}
+
+.runway-card-label {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translate(-50%, 8px);
+    min-width: max-content;
+    padding: 8px 12px 7px;
+    border: 1px solid rgba(242, 236, 255, 0.72);
+    border-radius: 999px;
+    background: rgba(11, 7, 20, 0.68);
+    color: #f2ecff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    z-index: 4;
+    pointer-events: none;
+    transition:
+        opacity 0.45s ease 0.25s,
+        transform 0.45s ease 0.25s,
+        border-color 0.25s ease;
+}
+
+.runway-card.is-active .runway-card-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.runway-card.is-active:hover .runway-card-label {
+    border-color: #fff;
+    background: rgba(212, 200, 254, 0.18);
+}
+
+.runway-card.is-playing .runway-card-label {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+}
+
+.runway-card-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    opacity: 0;
+    filter: saturate(0.45) brightness(0.35);
+    transform: scale(1.14);
+    pointer-events: none;
+    transition:
+        opacity 0.8s ease,
+        filter 0.8s ease,
+        transform 1.2s cubic-bezier(0.18, 0.84, 0.24, 1);
+}
+
+.runway-card.is-playing {
+    width: min(32vw, 280px);
+    height: min(46vw, 420px);
+    z-index: 12;
+    border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px;
+    box-shadow:
+        0 32px 70px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(212, 200, 254, 0.32);
+}
+
+.runway-card.is-playing img {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(1.18);
+}
+
+.runway-card.is-playing .runway-card-video {
+    opacity: 1;
+    filter: saturate(0.85) brightness(0.92);
+    transform: scale(1);
+}
+
+
+.runway-card.is-prev {
+    z-index: 3;
+    opacity: 0.62;
+    transform: translate(-112%, -43%) rotate(-10deg) scale(0.78);
+    filter: saturate(0.72) brightness(0.72);
+}
+
+.runway-card.is-next {
+    z-index: 3;
+    opacity: 0.62;
+    transform: translate(12%, -43%) rotate(10deg) scale(0.78);
+    filter: saturate(0.72) brightness(0.72);
+}
+
+.runway-card.is-dragging {
+    transition: none;
+}
+
+.runway-swiper-prev,
+.runway-swiper-next {
+    position: absolute;
+    bottom: 2%;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(232, 220, 255, 0.58);
+    border-radius: 50%;
+    background: rgba(11, 7, 20, 0.58);
+    color: #f2ecff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.runway-swiper-prev {
+    left: 7%;
+}
+
+.runway-swiper-next {
+    right: 7%;
+}
+
+.runway-swiper-prev:hover,
+.runway-swiper-next:hover {
+    background: rgba(212, 200, 254, 0.22);
+    border-color: #f2ecff;
+    transform: scale(1.08);
+}
+
+.runway-swiper-count {
+    position: absolute;
+    left: 50%;
+    bottom: 5.2%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+    color: #f2ecff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    z-index: 9;
+}
+
+.runway-swiper-line {
+    width: 28px;
+    height: 1px;
+    background: rgba(242, 236, 255, 0.72);
+}
+
+@media (max-width: 1024px) {
+    .runway-cards-container {
+        right: 1.5%;
+        width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .runway-cards-container {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin: 20px auto 35px;
+        width: min(340px, 92%);
+        height: 390px;
+    }
+
+    .runway-card {
+        width: 150px;
+        height: 225px;
+        opacity: 0;
+    }
+
+    .runway-card.is-active {
+        opacity: 1;
+    }
+
+    .runway-card.is-prev {
+        opacity: 0.55;
+        transform: translate(-108%, -43%) rotate(-9deg) scale(0.75);
+    }
+
+    .runway-card.is-next {
+        opacity: 0.55;
+        transform: translate(8%, -43%) rotate(9deg) scale(0.75);
+    }
+
+    .runway-card.is-playing {
+        width: 220px;
+        height: 330px;
+    }
+
+    .runway-swiper-prev {
+        left: 22%;
+    }
+
+    .runway-swiper-next {
+        right: 22%;
+    }
+
+    .runway-swiper-count {
+        bottom: 7%;
+    }
+
+}

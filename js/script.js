@@ -141,15 +141,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       layers.forEach(layer => {
         const depth = parseFloat(layer.dataset.depth) || 0.1;
-        const moveX = x * depth * 40;
-        const moveY = y * depth * 40;
+        const moveX = x * depth * 20;
+        const moveY = y * depth * 20;
         layer.style.transform = `translate(${moveX}px, ${moveY}px)`;
       });
 
       tags.forEach(tag => {
         const depth = parseFloat(tag.dataset.depth) || 0.3;
-        const moveX = x * depth * 40;
-        const moveY = y * depth * 40;
+        const moveX = x * depth * 20;
+        const moveY = y * depth * 20;
         tag.style.marginLeft = `${moveX}px`;
         tag.style.marginTop = `${moveY}px`;
       });
@@ -166,4 +166,125 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+});
+
+
+// === Beyond The Runway: Scroll Animation & Floating Parallax for Model Cards ===
+document.addEventListener('DOMContentLoaded', () => {
+  const runwayCards = document.querySelectorAll('.runway-card');
+  const runwaySection = document.querySelector('.beyond-runway');
+  if (!runwayCards.length || !runwaySection) return;
+
+  let activeIndex = 0;
+  let dragStartX = null;
+
+  const setActiveCard = (index) => {
+    activeIndex = (index + runwayCards.length) % runwayCards.length;
+
+    runwayCards.forEach((card, cardIndex) => {
+      card.classList.remove('is-active', 'is-prev', 'is-next');
+      card.classList.remove('is-playing');
+      card.querySelector('.runway-card-video')?.pause();
+
+      if (cardIndex === activeIndex) {
+        card.classList.add('is-active');
+      } else if (cardIndex === (activeIndex - 1 + runwayCards.length) % runwayCards.length) {
+        card.classList.add('is-prev');
+      } else if (cardIndex === (activeIndex + 1) % runwayCards.length) {
+        card.classList.add('is-next');
+      }
+    });
+
+    const currentCount = document.querySelector('.runway-swiper-current');
+    if (currentCount) {
+      currentCount.textContent = String(activeIndex + 1).padStart(2, '0');
+    }
+  };
+
+  const prevButton = document.querySelector('.runway-swiper-prev');
+  const nextButton = document.querySelector('.runway-swiper-next');
+  const swiper = document.querySelector('.runway-cards-container');
+  let dragMoved = false;
+
+  const closeCardVideo = (card) => {
+    const video = card.querySelector('.runway-card-video');
+    const label = card.querySelector('.runway-card-label');
+    card.classList.remove('is-playing');
+    if (label) label.textContent = 'TAP TO PLAY';
+    video?.pause();
+  };
+
+  const openCardVideo = (card) => {
+    const video = card.querySelector('.runway-card-video');
+    const label = card.querySelector('.runway-card-label');
+    if (!video) return;
+    card.classList.add('is-playing');
+    if (label) label.textContent = 'TAP TO CLOSE';
+    video.play().catch(() => {});
+  };
+
+  prevButton?.addEventListener('click', () => setActiveCard(activeIndex - 1));
+  nextButton?.addEventListener('click', () => setActiveCard(activeIndex + 1));
+
+  runwayCards.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      if (index !== activeIndex) {
+        setActiveCard(index);
+        return;
+      }
+      if (card.dataset.video) {
+        if (card.classList.contains('is-playing')) {
+          closeCardVideo(card);
+        } else {
+          openCardVideo(card);
+        }
+      }
+    });
+
+    card.addEventListener('pointerdown', (event) => {
+      dragStartX = event.clientX;
+      dragMoved = false;
+      card.classList.add('is-dragging');
+      card.setPointerCapture(event.pointerId);
+    });
+
+    card.addEventListener('pointerup', (event) => {
+      if (dragStartX === null) return;
+      const distance = event.clientX - dragStartX;
+      card.classList.remove('is-dragging');
+      dragStartX = null;
+      dragMoved = Math.abs(distance) > 45;
+
+      if (Math.abs(distance) > 45) {
+        setActiveCard(activeIndex + (distance < 0 ? 1 : -1));
+      }
+    });
+
+    card.addEventListener('pointercancel', () => {
+      dragStartX = null;
+      card.classList.remove('is-dragging');
+    });
+  });
+
+  swiper?.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaY) < 15) return;
+    event.preventDefault();
+    setActiveCard(activeIndex + (event.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // Reveal the completed swiper on entering the viewport
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  runwayCards.forEach(card => cardObserver.observe(card));
+  setActiveCard(0);
 });
