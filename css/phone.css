@@ -421,6 +421,37 @@
         object-fit: contain;
     }
 
+    .sketches-stage {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    .sketch-pin {
+        font-size: 9px;
+        padding: 2px 7px;
+        bottom: 4%;
+    }
+
+    .sketches-hint {
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        padding: 4px 10px;
+    }
+
+    .sketch-info-card,
+    .sketch-info-card[data-side="left"] {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 24px);
+        margin: 12px auto 16px;
+        padding: 16px 16px 12px;
+    }
+
     .torn-edge {
         display: none;
     }

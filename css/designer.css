@@ -30,6 +30,450 @@
     z-index: 30;
 }
 
+/* === Interactive Sketches Collage === */
+.sketches-stage {
+    position: relative;
+    width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1367 / 1080;
+    margin-left: 60px;
+    transform: scale(1.15);
+    transform-origin: center center;
+    z-index: 30;
+}
+
+.sketches-threads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    transition: opacity 0.35s ease;
+}
+
+.sketches-stage.has-active .sketches-threads {
+    opacity: 0.45;
+}
+
+/* === Animated SVG Threads & Buttons === */
+.sketches-threads-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+}
+
+.thread-line {
+    fill: none;
+    stroke: #7a42c4;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    opacity: 0;
+    filter: url(#threadGlow);
+    transition:
+        stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+}
+
+.thread-node {
+    fill: #b88cf2;
+    stroke: #5F329B;
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.4);
+    transition:
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thread-route.is-highlighted .thread-line {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+}
+
+.thread-route.is-highlighted .thread-node {
+    opacity: 1;
+    transform: scale(1);
+    animation: threadNodePulse 2s ease-in-out infinite;
+}
+
+@keyframes threadNodePulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 0 rgba(122, 66, 196, 0));
+    }
+    50% {
+        filter: drop-shadow(0 0 8px rgba(122, 66, 196, 0.75));
+    }
+}
+
+/* === Living Tulip & Falling Petals === */
+.sketch-piece--flower img {
+    transform-origin: 72% 10%;
+    animation: tulipSway 6.5s ease-in-out infinite;
+}
+
+.sketch-piece--flower:hover img,
+.sketch-piece--flower.is-active img {
+    animation-duration: 3.5s;
+}
+
+@keyframes tulipSway {
+    0%, 100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-1.6deg) translateY(3px);
+    }
+}
+
+.petal-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 12;
+}
+
+.falling-petal {
+    position: absolute;
+    width: 18px;
+    height: 26px;
+    border-radius: 65% 35% 70% 30% / 55% 40% 60% 45%;
+    background: linear-gradient(150deg, rgba(167, 134, 214, 0.78), rgba(95, 50, 155, 0.35));
+    box-shadow: 0 4px 10px rgba(95, 50, 155, 0.16);
+    opacity: 0;
+    animation: petalFall var(--petal-duration, 3.2s) cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+    }
+    15% {
+        opacity: 0.9;
+    }
+    70% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--petal-drift, -36px), var(--petal-drop, 210px), 0) rotate(var(--petal-spin, 145deg)) scale(0.95);
+    }
+}
+
+/* === Twinkling Surreal Symbols on Last Page === */
+.last-page .surreal-symbol {
+    animation: symbolTwinkle 4.8s ease-in-out infinite;
+}
+
+.last-page .last-symbol-2,
+.last-page .last-symbol-5,
+.last-page .last-symbol-8 {
+    animation-delay: 1.4s;
+}
+
+.last-page .last-symbol-3,
+.last-page .last-symbol-6 {
+    animation-delay: 2.7s;
+}
+
+@keyframes symbolTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.12);
+    }
+}
+
+.sketch-piece {
+    position: absolute;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease,
+        opacity 0.4s ease;
+    outline: none;
+}
+
+.sketch-piece img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.4s ease;
+}
+
+.sketch-pin {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translate(-50%, 6px) scale(0.92);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(95, 50, 155, 0.88);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(95, 50, 155, 0.32);
+    opacity: 0.86;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.sketch-piece--flower .sketch-pin {
+    bottom: 8%;
+    left: 22%;
+}
+
+.sketch-piece[data-sketch="look-crimson"] .sketch-pin {
+    bottom: 12%;
+}
+
+.sketch-piece:hover,
+.sketch-piece:focus-visible {
+    z-index: 8;
+    transform: translateY(-8px) scale(1.04);
+}
+
+.sketch-piece:hover img,
+.sketch-piece:focus-visible img {
+    filter: drop-shadow(0 14px 24px rgba(95, 50, 155, 0.28));
+}
+
+.sketch-piece:hover .sketch-pin,
+.sketch-piece:focus-visible .sketch-pin {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    background: #471d7c;
+}
+
+.sketches-stage.has-active .sketch-piece:not(.is-active) {
+    opacity: 0.52;
+    filter: saturate(0.8);
+}
+
+.sketch-piece.is-active {
+    z-index: 10;
+    transform: translateY(-12px) scale(1.07);
+}
+
+.sketch-piece.is-active img {
+    filter: drop-shadow(0 18px 30px rgba(95, 50, 155, 0.38));
+}
+
+.sketch-piece.is-active .sketch-pin {
+    opacity: 1;
+    background: #3d1670;
+    transform: translate(-50%, 0) scale(1.04);
+}
+
+.sketches-hint {
+    position: absolute;
+    top: 22px;
+    left: 28px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(95, 50, 155, 0.22);
+    color: #5F329B;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.left-side:has(.sketch-info-card.is-visible) .sketches-hint {
+    opacity: 0;
+}
+
+/* === Sketch Editorial Info Card === */
+.sketch-info-card {
+    position: absolute;
+    bottom: 72px;
+    right: 24px;
+    width: min(360px, calc(100% - 48px));
+    padding: 20px 22px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(95, 50, 155, 0.2);
+    box-shadow: 0 22px 48px rgba(56, 25, 97, 0.18);
+    color: #2b1847;
+    text-align: left;
+    z-index: 45;
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sketch-info-card[data-side="left"] {
+    right: auto;
+    left: 24px;
+}
+
+.sketch-info-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.sketch-info-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sketch-info-close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(95, 50, 155, 0.22);
+    background: rgba(242, 240, 255, 0.9);
+    color: #5F329B;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sketch-info-close:hover {
+    background: #5F329B;
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.sketch-info-badge {
+    font-family: "Montserrat", sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    color: #7d4cc0;
+    padding-top: 3px;
+}
+
+.sketch-info-title {
+    margin: 0 0 10px;
+    font-family: "Cormorant Garamond", "Montserrat", serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.18;
+    color: #3f1c70;
+}
+
+.sketch-info-desc {
+    margin: 0 0 16px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.6;
+    color: #3d2e54;
+}
+
+.sketch-info-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(95, 50, 155, 0.14);
+}
+
+.sketch-info-swatches {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sketch-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sketch-info-tag {
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #5F329B;
+    background: #F2F0FF;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.sketch-info-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sketch-nav-btn {
+    border: none;
+    background: transparent;
+    color: #5F329B;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sketch-nav-btn:hover {
+    background: rgba(95, 50, 155, 0.1);
+}
+
+.sketch-info-counter {
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    color: #7c6799;
+}
+
 .torn-edge {
     position: absolute;
     top: 0;
@@ -307,4 +751,38 @@
     font-size: 3em;
     font-weight: normal;
     margin: 80px 10px -5px 300px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        text-shadow 0.6s ease;
+}
+
+.main-quote.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    animation: quoteShimmer 5.5s ease-in-out infinite 1s;
+}
+
+@keyframes quoteShimmer {
+    0%, 100% {
+        text-shadow: 0 0 0 rgba(95, 50, 155, 0);
+    }
+    50% {
+        text-shadow: 0 2px 18px rgba(122, 66, 196, 0.32);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sketch-piece--flower img,
+    .last-page .surreal-symbol,
+    .main-quote.is-revealed,
+    .thread-route.is-highlighted .thread-node {
+        animation: none;
+    }
+    .main-quote {
+        opacity: 1;
+        transform: none;
+    }
 }

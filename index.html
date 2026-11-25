@@ -12,8 +12,7 @@
     <link rel="preload" as="image" href="images/MainModel7.png" media="(min-width: 769px)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital
-    ,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@500;600;700&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/hero.css">
@@ -179,7 +178,118 @@
             <span class="surreal-symbol last-symbol-7" aria-hidden="true">✦</span>
             <span class="surreal-symbol last-symbol-8" aria-hidden="true">✦</span>
             <div class="left-side">
-                <img src="images/Photos.webp" alt="Модні ескізи" class="sketches-bg">
+                <div class="sketches-stage" aria-label="Інтерактивний колаж модних ескізів">
+                    <img src="images/sketch-threads.webp" alt="" class="sketches-threads" aria-hidden="true">
+
+                    <svg class="sketches-threads-svg" viewBox="0 0 1367 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                            <filter id="threadGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="4" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <g class="thread-route" data-connects="look-37,look-25">
+                            <path class="thread-line" d="M 216 250 Q 200 436 194 624" pathLength="100" />
+                            <circle class="thread-node" cx="216" cy="250" r="7" />
+                            <circle class="thread-node" cx="194" cy="624" r="7" />
+                        </g>
+                        <g class="thread-route" data-connects="look-37,look-pink">
+                            <path class="thread-line" d="M 504 198 Q 558 244 605 310" pathLength="100" />
+                            <circle class="thread-node" cx="504" cy="198" r="7" />
+                            <circle class="thread-node" cx="605" cy="310" r="6" />
+                        </g>
+                        <g class="thread-route" data-connects="look-pink,look-crimson">
+                            <path class="thread-line" d="M 912 92 Q 954 248 988 405" pathLength="100" />
+                            <circle class="thread-node" cx="912" cy="92" r="7" />
+                            <circle class="thread-node" cx="988" cy="405" r="7" />
+                        </g>
+                        <g class="thread-route" data-connects="look-25,atelier-notes">
+                            <path class="thread-line" d="M 376 986 Q 406 952 430 916" pathLength="100" />
+                            <circle class="thread-node" cx="376" cy="986" r="7" />
+                            <circle class="thread-node" cx="430" cy="916" r="6" />
+                        </g>
+                        <g class="thread-route" data-connects="atelier-notes,look-crimson">
+                            <path class="thread-line" d="M 878 880 Q 966 860 1054 838" pathLength="100" />
+                            <circle class="thread-node" cx="878" cy="880" r="7" />
+                            <circle class="thread-node" cx="1054" cy="838" r="7" />
+                        </g>
+                        <g class="thread-route" data-connects="look-crimson,botanical">
+                            <path class="thread-line" d="M 1065 420 Q 1122 336 1165 255" pathLength="100" />
+                            <circle class="thread-node" cx="1065" cy="420" r="6" />
+                            <circle class="thread-node" cx="1165" cy="255" r="6" />
+                        </g>
+                    </svg>
+
+                    <div class="petal-layer" aria-hidden="true"></div>
+
+                    <button type="button" class="sketch-piece" data-sketch="look-37" data-side="right"
+                        style="left: 12.87%; top: 3.06%; width: 25.75%; height: 47.78%;"
+                        aria-label="Ескіз 37 — Драпірована сукня">
+                        <img src="images/sketch-1.webp" alt="Ескіз сукні №37">
+                        <span class="sketch-pin" aria-hidden="true">✦ 37</span>
+                    </button>
+
+                    <button type="button" class="sketch-piece" data-sketch="look-pink" data-side="left"
+                        style="left: 41.04%; top: 2.13%; width: 23.85%; height: 41.57%;"
+                        aria-label="Ескіз — Контрастний ансамбль">
+                        <img src="images/sketch-2.webp" alt="Ескіз рожевого топу та чорної спідниці">
+                        <span class="sketch-pin" aria-hidden="true">✦ 19</span>
+                    </button>
+
+                    <button type="button" class="sketch-piece" data-sketch="look-25" data-side="right"
+                        style="left: 3.22%; top: 54.35%; width: 24.95%; height: 45.65%;"
+                        aria-label="Ескіз 25 — Бордовий оксамит">
+                        <img src="images/sketch-3.webp" alt="Ескіз бордової сукні №25">
+                        <span class="sketch-pin" aria-hidden="true">✦ 25</span>
+                    </button>
+
+                    <button type="button" class="sketch-piece" data-sketch="atelier-notes" data-side="right"
+                        style="left: 27.58%; top: 47.50%; width: 34.53%; height: 33.98%;"
+                        aria-label="Робочий аркуш ательє">
+                        <img src="images/sketch-4.webp" alt="Аркуш із робочими начерками ательє">
+                        <span class="sketch-pin" aria-hidden="true">✦ Ательє</span>
+                    </button>
+
+                    <button type="button" class="sketch-piece" data-sketch="look-crimson" data-side="left"
+                        style="left: 61.08%; top: 35.83%; width: 22.53%; height: 39.72%;"
+                        aria-label="Ескіз — Кармінова сукня з болеро">
+                        <img src="images/sketch-5.webp" alt="Ескіз кармінової сукні з болеро">
+                        <span class="sketch-pin" aria-hidden="true">✦ 41</span>
+                    </button>
+
+                    <button type="button" class="sketch-piece sketch-piece--flower" data-sketch="botanical" data-side="left"
+                        style="left: 71.32%; top: 0.00%; width: 22.75%; height: 32.13%;"
+                        aria-label="Ботанічний акцент — Засушений тюльпан">
+                        <img src="images/sketch-flower.webp" alt="Засушений тюльпан">
+                        <span class="sketch-pin" aria-hidden="true">✧</span>
+                    </button>
+                </div>
+
+                <div class="sketches-hint" aria-hidden="true">
+                    <span>✦</span> Натисніть на ескіз для деталей
+                </div>
+
+                <aside class="sketch-info-card" id="sketchInfoCard" aria-live="polite" hidden>
+                    <div class="sketch-info-header">
+                        <div class="sketch-info-badge" id="sketchInfoBadge"></div>
+                        <button type="button" class="sketch-info-close" aria-label="Закрити опис">✕</button>
+                    </div>
+                    <h3 class="sketch-info-title" id="sketchInfoTitle"></h3>
+                    <p class="sketch-info-desc" id="sketchInfoDesc"></p>
+                    <div class="sketch-info-meta">
+                        <div class="sketch-info-swatches" id="sketchInfoSwatches"></div>
+                        <span class="sketch-info-tag" id="sketchInfoTag"></span>
+                    </div>
+                    <div class="sketch-info-nav">
+                        <button type="button" class="sketch-nav-btn" data-dir="-1" aria-label="Попередній ескіз">← Попередній</button>
+                        <span class="sketch-info-counter" id="sketchInfoCounter"></span>
+                        <button type="button" class="sketch-nav-btn" data-dir="1" aria-label="Наступний ескіз">Наступний →</button>
+                    </div>
+                </aside>
+
                 <div class="quote-container">
                     <h2 class="main-quote">The joy of dressing is an art</h2>
                 </div>
