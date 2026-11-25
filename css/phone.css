@@ -241,11 +241,15 @@
         margin: 15px 0 0;
     }
 
-    .hero-models img {
+    .hero-models-composite {
         display: block;
         width: 100%;
         height: auto;
         transform: none !important;
+    }
+
+    .hero-models-stage {
+        display: none !important;
     }
 
     .hero--dopinfo {

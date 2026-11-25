@@ -19,13 +19,331 @@
     margin: 0 auto;
 }
 
-.hero-models img {
-    display: block;
+.hero-models-composite {
+    display: none;
     width: 100%;
     height: auto;
     margin: 0 auto;
     transform: translate(0px, -80px);
 }
+
+.hero-models-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1640 / 587;
+    margin: 0 auto;
+    transform: translate(0px, -80px);
+    overflow: visible;
+    isolation: isolate;
+}
+
+.hero-models-stage .hero-look {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+    margin: 0;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    opacity: 0;
+    cursor: pointer;
+    outline: none;
+    animation:
+        var(--hero-enter, hero-enter-fade) 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0s) forwards,
+        var(--hero-float, hero-float-a) var(--float-duration, 7s) ease-in-out calc(var(--enter-delay, 0s) + 1.35s) infinite;
+}
+
+.hero-models-stage .hero-look-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    pointer-events: none;
+}
+
+.hero-models-stage .hero-look-card {
+    position: absolute;
+    left: var(--card-left, 50%);
+    top: var(--card-top, auto);
+    right: var(--card-right, auto);
+    bottom: var(--card-bottom, 8%);
+    width: min(240px, 34vw);
+    padding: 12px 14px 12px 16px;
+    border: 1px solid rgba(95, 50, 155, 0.16);
+    border-left: 3px solid #5F329B;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 12px 30px rgba(38, 16, 64, 0.14);
+    color: #2f1a4d;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(var(--card-tx, -50%), var(--card-ty, 8px)) rotate(var(--card-rot, 0deg));
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.hero-models-stage .hero-look-card::before,
+.hero-models-stage .hero-look-card::after {
+    content: none;
+}
+
+.hero-look-title {
+    margin: 0 0 4px;
+    font-family: "Aboreto", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #5F329B;
+}
+
+.hero-look-text {
+    margin: 0;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #3a245a;
+}
+
+.hero-models-stage .hero-look:hover,
+.hero-models-stage .hero-look:focus-visible,
+.hero-models-stage .hero-look:focus-within {
+    z-index: 12;
+    animation-play-state: paused, paused;
+}
+
+.hero-models-stage .hero-look:hover .hero-look-image,
+.hero-models-stage .hero-look:focus-visible .hero-look-image,
+.hero-models-stage .hero-look:focus-within .hero-look-image {
+    filter: saturate(1.02);
+}
+
+.hero-models-stage .hero-look:hover .hero-look-card,
+.hero-models-stage .hero-look:focus-visible .hero-look-card,
+.hero-models-stage .hero-look:focus-within .hero-look-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(var(--card-tx, -50%), var(--card-ty-hover, 0px)) rotate(var(--card-rot, 0deg));
+}
+
+.hero-models-stage .hero-model--1 {
+    left: 0%;
+    width: 22.26%;
+    z-index: 2;
+    --enter-delay: 0.05s;
+    --hero-enter: hero-enter-left;
+    --hero-float: hero-float-a;
+    --float-duration: 7.2s;
+    --card-left: 88%;
+    --card-bottom: 42%;
+    --card-tx: 0%;
+    --card-ty: 10px;
+    --card-ty-hover: 0px;
+    --card-rot: -2deg;
+}
+
+.hero-models-stage .hero-model--2 {
+    left: 11.8%;
+    width: 23.48%;
+    z-index: 4;
+    --enter-delay: 0.18s;
+    --hero-enter: hero-enter-rise;
+    --hero-float: hero-float-b;
+    --float-duration: 8.4s;
+    --card-left: 18%;
+    --card-top: 6%;
+    --card-bottom: auto;
+    --card-tx: 0%;
+    --card-ty: -10px;
+    --card-ty-hover: 0px;
+    --card-rot: 1.5deg;
+}
+
+.hero-models-stage .hero-model--3 {
+    left: 28%;
+    width: 21.34%;
+    z-index: 3;
+    --enter-delay: 0.32s;
+    --hero-enter: hero-enter-blur;
+    --hero-float: hero-float-c;
+    --float-duration: 6.8s;
+    --card-left: 84%;
+    --card-bottom: 20%;
+    --card-tx: 0%;
+    --card-ty: 10px;
+    --card-ty-hover: 0px;
+    --card-rot: 2deg;
+}
+
+.hero-models-stage .hero-model--4 {
+    left: 40%;
+    width: 24.15%;
+    z-index: 3;
+    --enter-delay: 0.12s;
+    --hero-enter: hero-enter-veil;
+    --hero-float: hero-float-b;
+    --float-duration: 9.1s;
+    --card-left: 50%;
+    --card-top: 0%;
+    --card-bottom: auto;
+    --card-tx: -50%;
+    --card-ty: -10px;
+    --card-ty-hover: 0px;
+    --card-rot: -1deg;
+}
+
+.hero-models-stage .hero-model--5 {
+    left: 54%;
+    width: 21.46%;
+    z-index: 5;
+    --enter-delay: 0.4s;
+    --hero-enter: hero-enter-right;
+    --hero-float: hero-float-a;
+    --float-duration: 7.6s;
+    --card-left: -8%;
+    --card-bottom: 34%;
+    --card-tx: 0%;
+    --card-ty: 10px;
+    --card-ty-hover: 0px;
+    --card-rot: -1.5deg;
+}
+
+.hero-models-stage .hero-model--6 {
+    left: 65%;
+    width: 20.73%;
+    z-index: 4;
+    --enter-delay: 0.26s;
+    --hero-enter: hero-enter-rise;
+    --hero-float: hero-float-c;
+    --float-duration: 8s;
+    --card-left: 72%;
+    --card-top: 8%;
+    --card-bottom: auto;
+    --card-tx: 0%;
+    --card-ty: -10px;
+    --card-ty-hover: 0px;
+    --card-rot: 2deg;
+}
+
+.hero-models-stage .hero-model--7 {
+    left: 75%;
+    width: 23.9%;
+    z-index: 3;
+    --enter-delay: 0.48s;
+    --hero-enter: hero-enter-blur;
+    --hero-float: hero-float-b;
+    --float-duration: 7.4s;
+    --card-left: -12%;
+    --card-bottom: 28%;
+    --card-tx: 0%;
+    --card-ty: 10px;
+    --card-ty-hover: 0px;
+    --card-rot: 1deg;
+}
+
+@keyframes hero-enter-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(55px) scale(0.94);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes hero-enter-left {
+    0% {
+        opacity: 0;
+        transform: translateX(-45px) translateY(18px) rotate(-2deg);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+@keyframes hero-enter-right {
+    0% {
+        opacity: 0;
+        transform: translateX(45px) translateY(18px) rotate(2deg);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+@keyframes hero-enter-blur {
+    0% {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: blur(14px) saturate(0.7);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0) saturate(1);
+    }
+}
+
+@keyframes hero-enter-veil {
+    0% {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.97);
+        clip-path: inset(0 0 100% 0);
+        filter: blur(4px);
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: inset(0 0 0 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes hero-enter-fade {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes hero-float-a {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-0.35deg);
+    }
+}
+
+@keyframes hero-float-b {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-6px) rotate(0.45deg) scale(1.005);
+    }
+}
+
+@keyframes hero-float-c {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(0.25deg);
+    }
+}
+
 
 .hero--dopinfo p {
     margin: 0;
@@ -63,9 +381,13 @@
     margin-top: 40px;
 }
 
-.hero img {
-    width: 100%;
-    max-width: 1300px;
-    height: auto;
-    transform: translate(0px, -80px);
+@media (prefers-reduced-motion: reduce) {
+    .hero-models-stage .hero-look {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hero-models-stage .hero-look-card {
+        transition: none;
+    }
 }
