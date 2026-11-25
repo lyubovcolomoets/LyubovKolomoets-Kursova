@@ -174,7 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = document.getElementById('sketchInfoCard');
   if (!stage || !card) return;
 
-  const pieces = Array.from(stage.querySelectorAll('.sketch-piece'));
+  const flowerPiece = stage.querySelector('.sketch-piece--flower');
+  const pieces = Array.from(stage.querySelectorAll('.sketch-piece:not(.sketch-piece--flower)'));
   const badgeEl = document.getElementById('sketchInfoBadge');
   const titleEl = document.getElementById('sketchInfoTitle');
   const descEl = document.getElementById('sketchInfoDesc');
@@ -187,45 +188,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const SKETCH_DATA = {
     'look-37': {
       badge: 'Christian Dior · Haute Couture SS 1999 · № 37',
-      title: 'Драпірована вечірня сукня',
-      desc: 'Скульптурний образ у лавандово-сірих тонах з асиметричним драпіруванням на одному плечі. Струмливий шовковий шифон підкреслює витончену вертикаль силуету.',
+      title: 'Draped Evening Gown',
+      desc: 'A sculptural silhouette in lavender-grey tones with asymmetric one-shoulder draping. Flowing silk chiffon accentuates the elongated vertical line.',
       colors: ['#CFC6D8', '#8F829D', '#5F329B'],
-      tag: 'Шовковий шифон'
+      tag: 'Silk Chiffon'
     },
     'look-pink': {
-      badge: 'Christian Dior · Haute Couture SS 1999 · № 19',
-      title: 'Контрастний дует: фуксія та графіт',
-      desc: 'Приталений корсетний топ пастельно-рожевого відтінку зі складним коміром-стійкою поєднано з витягнутою чорною спідницею-колоною. Етюд пропорцій і графічності.',
+      badge: 'Christian Dior · Haute Couture SS 1999 · № 21',
+      title: 'Fuchsia & Graphite Contrast',
+      desc: 'A tailored pastel-rose corset bodice with a folded collar paired with a sleek black column skirt. A study in proportion and graphic contrast.',
       colors: ['#E3A4D0', '#5F329B', '#1E1A24'],
-      tag: 'Корсетний крій'
+      tag: 'Corset Tailoring'
     },
     'look-25': {
       badge: 'Christian Dior · Haute Couture SS 1999 · № 25',
-      title: 'Глибокий бордо без бретелей',
-      desc: 'Драматична вечірня сукня винного відтінку з відкритою лінією декольте та плавно розкльошеним подолом. Акварельний ореол на фоні підсилює театральність образу.',
+      title: 'Strapless Deep Bordeaux',
+      desc: 'A dramatic wine-toned evening gown with a bare neckline and gently flared hem. The watercolor wash behind it heightens the theatrical mood.',
       colors: ['#6A1A2D', '#431222', '#B99FD4'],
-      tag: 'Вечірній оксамит'
+      tag: 'Evening Velvet'
     },
     'atelier-notes': {
-      badge: 'Ательє Christian Dior · Робочий аркуш',
-      title: 'Технічні начерки та пошук ліній',
-      desc: 'Робочий розворот із чорнильними ескізами жакетів, спідниць-тюльпанів і вузьких силуетів. Рукописні примітки фіксують деталі крою та об’єм перед першою приміркою.',
+      badge: 'Christian Dior Atelier · Working Sheet',
+      title: 'Technical Sketches & Line Studies',
+      desc: 'A working spread of ink studies featuring jackets, tulip skirts, and narrow silhouettes. Handwritten atelier notes capture cut and volume before the first fitting.',
       colors: ['#2C2A2E', '#8E8894', '#D9CFC4'],
-      tag: 'Ручна графіка'
+      tag: 'Hand-Drawn Ink'
     },
     'look-crimson': {
-      badge: 'Christian Dior · Haute Couture SS 1999 · № 41',
-      title: 'Кармінова сукня з фактурним болеро',
-      desc: 'Виразний вечірній силует у багряних тонах, доповнений об’ємним укороченим болеро з текстурованої тканини. Поєднання м’якої фактури та чіткої лінії талії.',
+      badge: 'Christian Dior · Haute Couture SS 1999 · № 30',
+      title: 'Crimson Gown with Textured Bolero',
+      desc: 'A striking crimson evening silhouette layered with a cropped, sculpted bolero. Balances rich tactile volume with a sharply defined waist.',
       colors: ['#8E1C36', '#5F162A', '#9A88C9'],
-      tag: 'Фактурне болеро'
-    },
-    'botanical': {
-      badge: 'Натхнення колажу · Ботанічна деталь',
-      title: 'Засушений тюльпан',
-      desc: 'Крихка квітка в прохолодних бузкових відтінках поєднує матеріальність паперу та ручну працю ательє, додаючи композиції настрою поетичної меланхолії.',
-      colors: ['#9B8CA8', '#6B5C7B', '#EAE4F5'],
-      tag: 'Деталь мудборду'
+      tag: 'Sculpted Bolero'
     }
   };
 
@@ -233,34 +227,112 @@ document.addEventListener('DOMContentLoaded', () => {
   let hideTimer = null;
 
   const threadRoutes = Array.from(stage.querySelectorAll('.thread-route'));
+  const sketchButtons = Array.from(stage.querySelectorAll('.sketch-button'));
   const petalLayer = stage.querySelector('.petal-layer');
+  const leftSide = stage.closest('.left-side');
 
   function updateThreads(highlightKey) {
     threadRoutes.forEach(route => {
       const pair = (route.dataset.connects || '').split(',');
       route.classList.toggle('is-highlighted', Boolean(highlightKey && pair.includes(highlightKey)));
     });
+    sketchButtons.forEach(btn => {
+      const pair = (btn.dataset.connects || '').split(',');
+      btn.classList.toggle('is-highlighted', Boolean(highlightKey && pair.includes(highlightKey)));
+    });
   }
 
-  function spawnPetals(count = 5) {
+  function positionCardNearPiece(piece) {
+    if (!leftSide || window.innerWidth <= 900) {
+      card.style.left = '';
+      card.style.top = '';
+      return;
+    }
+
+    const containerRect = leftSide.getBoundingClientRect();
+    const pieceRect = piece.getBoundingClientRect();
+    const cardWidth = Math.min(350, containerRect.width - 32);
+    const cardHeight = card.offsetHeight || 270;
+    const pad = 16;
+
+    const pieceCenterX = pieceRect.left + pieceRect.width / 2 - containerRect.left;
+    let targetLeft;
+    if (pieceCenterX > containerRect.width * 0.5) {
+      targetLeft = (pieceRect.left - containerRect.left) - cardWidth - 14;
+    } else {
+      targetLeft = (pieceRect.right - containerRect.left) + 14;
+    }
+    targetLeft = Math.max(pad, Math.min(targetLeft, containerRect.width - cardWidth - pad));
+
+    let targetTop = (pieceRect.top - containerRect.top) + (pieceRect.height - cardHeight) * 0.35;
+    targetTop = Math.max(pad, Math.min(targetTop, containerRect.height - cardHeight - pad));
+
+    card.style.left = `${Math.round(targetLeft)}px`;
+    card.style.top = `${Math.round(targetTop)}px`;
+  }
+
+  const PETAL_SHAPES = [
+    // Curled dried tulip petal with fine veins
+    `<svg viewBox="0 0 48 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="pg1" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#ded6ea" stop-opacity="0.92"/>
+          <stop offset="55%" stop-color="#a594b8" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#5d4c6e" stop-opacity="0.88"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 3 C34 11 43 27 38 44 C35 54 28 60 21 61 C15 58 9 48 9 35 C9 21 15 10 24 3 Z" fill="url(#pg1)" stroke="#6c5a7e" stroke-opacity="0.35" stroke-width="0.9"/>
+      <path d="M24 6 C25 22 24 41 21 59 M24 14 C29 25 32 37 29 52 M23 18 C17 28 15 39 17 53" fill="none" stroke="#4f3e60" stroke-opacity="0.28" stroke-width="0.7" stroke-linecap="round"/>
+    </svg>`,
+    // Narrow twisted petal
+    `<svg viewBox="0 0 42 66" aria-hidden="true">
+      <defs>
+        <linearGradient id="pg2" x1="0%" y1="10%" x2="100%" y2="95%">
+          <stop offset="0%" stop-color="#e8e1f2" stop-opacity="0.9"/>
+          <stop offset="50%" stop-color="#b2a1c4" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#69567b" stop-opacity="0.86"/>
+        </linearGradient>
+      </defs>
+      <path d="M22 2 C31 14 36 30 30 47 C27 56 22 62 17 64 C13 57 11 45 14 32 C16 20 17 10 22 2 Z" fill="url(#pg2)" stroke="#5f4e70" stroke-opacity="0.32" stroke-width="0.9"/>
+      <path d="M22 5 C23 23 21 43 18 61 M22 18 C27 29 27 42 23 54" fill="none" stroke="#4c3c5c" stroke-opacity="0.26" stroke-width="0.65" stroke-linecap="round"/>
+    </svg>`,
+    // Wide cupped petal with folded edge
+    `<svg viewBox="0 0 56 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="pg3" x1="10%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stop-color="#d7cde5" stop-opacity="0.92"/>
+          <stop offset="60%" stop-color="#9b89ae" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#534263" stop-opacity="0.88"/>
+        </linearGradient>
+      </defs>
+      <path d="M27 3 C41 8 51 22 48 37 C45 48 35 55 24 54 C12 52 5 41 7 28 C9 16 17 7 27 3 Z" fill="url(#pg3)" stroke="#5e4d6f" stroke-opacity="0.34" stroke-width="0.9"/>
+      <path d="M27 6 C29 21 28 38 24 52 M27 14 C36 22 41 32 37 45 M26 16 C17 24 14 35 16 47" fill="none" stroke="#473756" stroke-opacity="0.26" stroke-width="0.7" stroke-linecap="round"/>
+    </svg>`
+  ];
+
+  function spawnPetals(count = 6) {
     if (!petalLayer) return;
     for (let i = 0; i < count; i++) {
       const petal = document.createElement('span');
       petal.className = 'falling-petal';
-      const startLeft = 77 + Math.random() * 12;
-      const startTop = 18 + Math.random() * 10;
-      const drift = (-55 + Math.random() * 45).toFixed(1) + 'px';
-      const drop = (160 + Math.random() * 120).toFixed(1) + 'px';
-      const spin = (90 + Math.random() * 180).toFixed(0) + 'deg';
-      const duration = (2.6 + Math.random() * 1.4).toFixed(2) + 's';
+      petal.innerHTML = PETAL_SHAPES[i % PETAL_SHAPES.length];
+
+      const startLeft = 74 + Math.random() * 14;
+      const startTop = 18 + Math.random() * 11;
+      const size = (24 + Math.random() * 14).toFixed(0) + 'px';
+      const drift = (-70 + Math.random() * 65).toFixed(1) + 'px';
+      const drop = (180 + Math.random() * 130).toFixed(1) + 'px';
+      const spin = (-110 + Math.random() * 240).toFixed(0) + 'deg';
+      const duration = (3.1 + Math.random() * 1.5).toFixed(2) + 's';
 
       petal.style.left = `${startLeft}%`;
       petal.style.top = `${startTop}%`;
+      petal.style.setProperty('--petal-size', size);
       petal.style.setProperty('--petal-drift', drift);
       petal.style.setProperty('--petal-drop', drop);
       petal.style.setProperty('--petal-spin', spin);
       petal.style.setProperty('--petal-duration', duration);
-      petal.style.animationDelay = `${(i * 0.14).toFixed(2)}s`;
+      petal.style.animationDelay = `${(i * 0.16).toFixed(2)}s`;
 
       petalLayer.appendChild(petal);
       petal.addEventListener('animationend', () => petal.remove(), { once: true });
@@ -285,6 +357,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  if (flowerPiece) {
+    flowerPiece.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spawnPetals(6);
+    });
+  }
+
   function openSketch(index) {
     const piece = pieces[index];
     if (!piece) return;
@@ -296,9 +375,6 @@ document.addEventListener('DOMContentLoaded', () => {
     stage.classList.add('has-active');
     pieces.forEach((p, idx) => p.classList.toggle('is-active', idx === index));
     updateThreads(key);
-    if (key === 'botanical') {
-      spawnPetals(5);
-    }
 
     badgeEl.textContent = data.badge;
     titleEl.textContent = data.title;
@@ -314,9 +390,9 @@ document.addEventListener('DOMContentLoaded', () => {
       swatchesEl.appendChild(dot);
     });
 
-    card.dataset.side = piece.dataset.side || 'right';
     clearTimeout(hideTimer);
     card.hidden = false;
+    positionCardNearPiece(piece);
     requestAnimationFrame(() => {
       card.classList.add('is-visible');
     });
