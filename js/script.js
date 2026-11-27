@@ -9,6 +9,30 @@ const photos = [
 const photo_style = [
     ""
 ];
+
+const themeStorageKey = "dior-couture-theme";
+function readThemePreference() {
+    try {
+        return window.localStorage.getItem(themeStorageKey);
+    } catch (error) {
+        console.warn("Could not read the saved theme preference.", error);
+        return null;
+    }
+}
+
+function saveThemePreference(theme) {
+    try {
+        window.localStorage.setItem(themeStorageKey, theme);
+    } catch (error) {
+        console.warn("Could not save the theme preference.", error);
+    }
+}
+
+const savedThemePreference = readThemePreference();
+if (savedThemePreference === "dark") {
+    document.documentElement.dataset.theme = "dark";
+}
+
 let currentIndex = 0;
 function nextPhoto() {
     const modelImg = document.getElementById("modelImage");
@@ -42,6 +66,73 @@ function checkScroll() {
 function init() {
     window.addEventListener("scroll", checkScroll);
     checkScroll();
+
+    const themeToggle = document.querySelector(".theme-toggle");
+    if (themeToggle) {
+        const themeIcon = themeToggle.querySelector(".theme-toggle-icon");
+        const setDarkTheme = (isDark) => {
+            if (isDark) {
+                document.documentElement.dataset.theme = "dark";
+            } else {
+                delete document.documentElement.dataset.theme;
+            }
+
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+            themeToggle.title = isDark ? "Switch to light theme" : "Switch to dark theme";
+            if (themeIcon) {
+                themeIcon.textContent = isDark ? "☀" : "☾";
+            }
+        };
+
+        setDarkTheme(savedThemePreference === "dark");
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.dataset.theme !== "dark";
+            setDarkTheme(isDark);
+            saveThemePreference(isDark ? "dark" : "light");
+        });
+    }
+
+    const header = document.querySelector(".header-full-width");
+    const updateHeaderState = () => {
+        if (header) {
+            header.classList.toggle("is-scrolled", window.scrollY > 16);
+        }
+    };
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    updateHeaderState();
+
+    const navLinks = header ? Array.from(header.querySelectorAll(".main-nav a")) : [];
+    const navSections = navLinks.map(link => {
+        const href = link.getAttribute("href");
+        return href && href.length > 1 ? document.querySelector(href) : null;
+    });
+    const updateActiveNavItem = () => {
+        if (!navLinks.length) return;
+
+        const activationPoint = (header ? header.getBoundingClientRect().height : 0) + 96;
+        let activeIndex = 0;
+        for (let index = 1; index < navLinks.length; index += 1) {
+            const section = navSections[index];
+            if (section && section.getBoundingClientRect().top <= activationPoint) {
+                activeIndex = index;
+            }
+        }
+
+        navLinks.forEach((link, index) => {
+            const isActive = index === activeIndex;
+            link.parentElement.classList.toggle("active", isActive);
+            if (isActive) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    };
+    window.addEventListener("scroll", updateActiveNavItem, { passive: true });
+    window.addEventListener("resize", updateActiveNavItem);
+    window.addEventListener("hashchange", updateActiveNavItem);
+    updateActiveNavItem();
 
     const menuButton = document.querySelector(".mobile-menu-toggle");
     const mainNav = document.querySelector(".main-nav");
@@ -358,8 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (flowerPiece) {
-    flowerPiece.addEventListener('click', (e) => {
-      e.stopPropagation();
+    flowerPiece.addEventListener('mouseenter', () => {
       spawnPetals(6);
     });
   }

@@ -25,8 +25,11 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/photo-shape.css">
     <link rel="stylesheet" href="css/phone.css">
+    <link rel="stylesheet" href="css/details.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
     <script src="js/script.js" defer></script>
     <script src="js/runway-swiper.js" defer></script>
+    <script src="js/details.js" defer></script>
 </head>
 
 <body>
@@ -34,6 +37,9 @@
         <header class="header-full-width">
             <div class="container">
                 <img src="images/logo.svg" alt="Логотип" class="logo-img">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                </button>
                 <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -42,11 +48,11 @@
                 <nav class="main-nav">
                     <ul>
                         <li class="active">
-                            <a href="#" data-hover="you`re here">collection</a>
+                            <a href="#" data-hover="you`re here" aria-current="location">collection</a>
                         </li>
-                        <li><a href="#scroll-page">looks</a></li>
-                        <li><a href="#the-show">the show</a></li>
-                        <li><a href="#">details</a></li>
+                        <li><a href="#scroll-page" data-hover="you`re here">looks</a></li>
+                        <li><a href="#the-show" data-hover="you`re here">the show</a></li>
+                        <li><a href="#details" data-hover="you`re here">details</a></li>
                     </ul>
                 </nav>
             </div>
@@ -261,7 +267,7 @@
 
                     <button type="button" class="sketch-piece sketch-piece--flower" data-sketch="botanical" data-side="left"
                         style="left: 59.00%; top: 0.00%; width: 40.00%; height: 40.00%;"
-                        aria-label="Dried Tulip — click for falling petals">
+                        aria-label="Dried Tulip — hover for falling petals">
                         <img src="images/Flower1.png" alt="Dried tulip">
                     </button>
                 </div>
@@ -531,6 +537,51 @@
                     </div>
                 </div>
 
+            </div>
+        </section>
+
+        <section class="details-section" id="details" aria-label="Couture details">
+            <div class="details-main">
+                <div class="atelier-board">
+                    <div class="look-showcase" role="group" aria-label="Interactive couture look photographs">
+                        <div class="look-visual">
+                            <div class="look-stage" data-look-stage>
+                                <img class="look-image" data-look-image src="images/black_model.png" alt="" aria-hidden="true">
+                                <span class="look-mosaic" data-look-mosaic aria-hidden="true"></span>
+                                <span class="atelier-particles" data-atelier-particles aria-hidden="true"></span>
+                                <span class="mobile-material-pins" data-mobile-material-pins aria-hidden="true"></span>
+                                <button class="look-image-button" type="button" data-look-next aria-label="Show the next couture look"></button>
+                                <div class="look-lens" data-look-lens aria-hidden="true"></div>
+                                <div class="look-instruction" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false">
+                                        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                                        <path d="m15.5 15.5 5 5"></path>
+                                    </svg>
+                                    <span class="look-instruction-desktop">Hover to inspect · Click to change</span>
+                                    <span class="look-instruction-touch">Tap photo or a look below to change</span>
+                                </div>
+                            </div>
+                            <div class="material-callouts" data-material-callouts role="group" aria-label="Materials and construction" aria-hidden="true">
+                                <svg class="material-lines" data-material-lines viewBox="0 0 1000 1136" preserveAspectRatio="none" aria-hidden="true"></svg>
+                                <div class="material-note-layer" data-material-notes></div>
+                            </div>
+                        </div>
+                        <div class="look-selector" role="group" aria-label="Choose a couture look">
+                            <button class="look-choice" type="button" data-look-choice="0" aria-label="Show the black velvet gown" aria-pressed="true">
+                                <img src="images/black_model.png" alt="">
+                                <span>01</span>
+                            </button>
+                            <button class="look-choice" type="button" data-look-choice="1" aria-label="Show the halter-neck evening gown" aria-pressed="false">
+                                <img src="images/2modells_removebg.png" alt="">
+                                <span>02</span>
+                            </button>
+                            <button class="look-choice" type="button" data-look-choice="2" aria-label="Show the red velvet suit" aria-pressed="false">
+                                <img src="images/red_model.png" alt="">
+                                <span>03</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 

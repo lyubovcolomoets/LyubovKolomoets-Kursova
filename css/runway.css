@@ -215,7 +215,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .runway-stage {
         aspect-ratio: auto;
         min-height: 720px;
@@ -231,16 +231,37 @@
 
     .runway-title-group {
         transform: none;
+        gap: 4px;
+        align-items: baseline;
+    }
+
+    .runway-title-beyond {
+        margin-bottom: 0;
+        font-size: clamp(42px, 8vw, 72px);
+    }
+
+    .runway-title-the {
+        font-size: clamp(36px, 6vw, 60px);
+    }
+
+    .runway-title-runway {
+        font-size: clamp(40px, 7vw, 64px);
     }
 
     .runway-content {
         position: relative;
         left: auto;
         top: auto;
-        margin-top: 130px;
+        margin-top: clamp(140px, 18vw, 190px);
         padding: 0 24px;
         width: 100%;
         max-width: 100%;
+    }
+
+    .runway-text {
+        font-size: clamp(10px, 1.3vw, 13px);
+        line-height: 1.5;
+        letter-spacing: 1.2px;
     }
 
     .runway-cutout-img {

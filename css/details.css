@@ -1,0 +1,793 @@
+.details-section {
+    color: #5f329b;
+    background: linear-gradient(180deg, #f2f0ff 0%, #f8f8f8 50%, #f2f0ff 100%);
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+.details-main {
+    width: min(100% - 64px, 1360px);
+    margin: 0 auto;
+    padding: 18px 0 90px;
+}
+
+.atelier-board {
+    display: block;
+}
+
+.look-showcase {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+}
+
+.look-visual {
+    position: relative;
+}
+
+.look-stage {
+    --model-left: 27%;
+    --model-width: 46%;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.88;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.86) 0%, rgba(248, 246, 255, 0.35) 34%, transparent 68%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(208, 190, 235, 0.08));
+}
+
+.look-stage::before {
+    position: absolute;
+    z-index: 0;
+    top: 48%;
+    left: 50%;
+    width: 48%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(95, 50, 155, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 0 0 18px rgba(95, 50, 155, 0.025), 0 0 38px rgba(95, 50, 155, 0.07);
+    content: "";
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: atelier-halo 7s ease-in-out infinite;
+}
+
+.look-image {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: var(--model-left);
+    width: var(--model-width);
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 22px rgba(95, 50, 155, 0.12));
+    transition: filter 0.45s ease;
+}
+
+.look-stage.is-exploring .look-image {
+    filter: drop-shadow(0 12px 26px rgba(95, 50, 155, 0.17));
+}
+
+.look-stage.is-transitioning .look-image {
+    opacity: 0;
+}
+
+.look-image-button {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.look-image-button:focus-visible,
+.look-choice:focus-visible {
+    outline: 2px solid #935bdb;
+    outline-offset: 3px;
+}
+
+.look-lens {
+    position: absolute;
+    z-index: 4;
+    width: clamp(100px, 12vw, 142px);
+    aspect-ratio: 1;
+    border: 3px solid rgba(255, 255, 255, 0.94);
+    border-radius: 50%;
+    background-color: rgba(248, 246, 255, 0.32);
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 1px rgba(95, 50, 155, 0.5), 0 10px 28px rgba(58, 38, 84, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.78);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.look-lens::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 46%, rgba(95, 50, 155, 0.08));
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.32);
+    content: "";
+}
+
+.look-lens.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.look-instruction {
+    position: absolute;
+    z-index: 6;
+    top: 2%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid rgba(95, 50, 155, 0.18);
+    border-radius: 999px;
+    background: rgba(248, 246, 255, 0.82);
+    box-shadow: 0 5px 20px rgba(66, 47, 91, 0.08);
+    color: #5f329b;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+    transform: translateX(-50%);
+}
+
+.look-instruction svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.5;
+}
+
+.look-instruction-touch {
+    display: none;
+}
+
+.look-mosaic {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+}
+
+.mobile-material-pins {
+    display: none;
+}
+
+.atelier-particles {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.95;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.look-stage.is-transitioning .atelier-particles {
+    opacity: 0;
+}
+
+.atelier-particle {
+    position: absolute;
+    width: var(--particle-size);
+    height: var(--particle-size);
+    border-radius: 50%;
+    background: #D4C8FE;
+    box-shadow: 0 0 9px rgba(212, 200, 254, 0.95);
+    opacity: 0;
+    animation: particle-float var(--particle-duration) ease-in-out var(--particle-delay) infinite;
+}
+
+.mosaic-tile {
+    position: absolute;
+    overflow: hidden;
+}
+
+.mosaic-image {
+    position: absolute;
+    top: var(--image-top);
+    left: var(--image-left);
+    width: var(--image-width);
+    height: var(--image-height);
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+    transition: opacity var(--tile-duration, 480ms) cubic-bezier(0.4, 0, 0.2, 1) var(--tile-delay, 0ms);
+    user-select: none;
+    pointer-events: none;
+}
+
+.mosaic-current {
+    opacity: 1;
+}
+
+.mosaic-next {
+    opacity: 0;
+}
+
+.mosaic-tile.is-changing .mosaic-current {
+    opacity: 0;
+}
+
+.mosaic-tile.is-changing .mosaic-next {
+    opacity: 1;
+}
+
+.look-selector {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.look-choice {
+    position: relative;
+    display: flex;
+    width: clamp(74px, 10vw, 104px);
+    aspect-ratio: 0.78;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 6px 20px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.look-choice:hover {
+    transform: translateY(-3px);
+}
+
+.look-choice[aria-pressed="true"] {
+    border-bottom-color: #935bdb;
+}
+
+.look-choice img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.look-choice span {
+    position: absolute;
+    bottom: 5px;
+    color: #5f329b;
+    font-family: "Aboreto", Georgia, serif;
+    font-size: 9px;
+}
+
+.material-callouts {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.material-callouts.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.material-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.material-connector {
+    fill: none;
+    stroke: #6843a2;
+    stroke-width: 1.6;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0;
+    vector-effect: non-scaling-stroke;
+}
+
+.material-callouts.is-visible .material-connector {
+    animation: connector-draw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.material-callouts.is-visible .material-connector--2 {
+    animation-delay: 100ms;
+}
+
+.material-callouts.is-visible .material-connector--3 {
+    animation-delay: 200ms;
+}
+
+.material-pin {
+    fill: #6843a2;
+    stroke: #f8f8f8;
+    stroke-width: 2;
+    opacity: 0;
+    transform: scale(0.25);
+    transform-box: fill-box;
+    transform-origin: center;
+    vector-effect: non-scaling-stroke;
+}
+
+.material-callouts.is-visible .material-pin {
+    animation: pin-mark 0.34s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+.material-callouts.is-visible .material-pin--1 {
+    animation-delay: 600ms;
+}
+
+.material-callouts.is-visible .material-pin--2 {
+    animation-delay: 700ms;
+}
+
+.material-callouts.is-visible .material-pin--3 {
+    animation-delay: 800ms;
+}
+
+.material-note-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.material-note {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+}
+
+.material-note.is-highlighted .material-title {
+    box-shadow: 0 0 0 3px rgba(212, 200, 254, 0.82), 0 0 18px rgba(147, 91, 219, 0.32);
+}
+
+.material-note--1 {
+    top: 7%;
+    left: 4%;
+    width: 19%;
+}
+
+.material-note--2 {
+    top: 33%;
+    right: 5%;
+    width: 18%;
+    --note-delay: 90ms;
+}
+
+.material-note--3 {
+    top: 63%;
+    left: 9%;
+    width: 22%;
+    --note-delay: 180ms;
+}
+
+.material-callouts.is-visible .material-note {
+    animation: material-note-arrive 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.2s + var(--note-delay, 0ms));
+}
+
+.material-sample {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: 1.5px solid #6843a2;
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 5px 16px rgba(67, 45, 99, 0.06);
+    object-fit: cover;
+}
+
+.material-note--1 .material-sample {
+    aspect-ratio: 1.05;
+}
+
+.material-note--2 .material-sample {
+    aspect-ratio: 1.32;
+}
+
+.material-note--3 .material-sample {
+    aspect-ratio: 0.86;
+}
+
+.material-title {
+    margin-top: 7px;
+    padding: 4px 8px 3px;
+    background: #6843a2;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(14px, 1.4vw, 19px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.material-title-index {
+    display: none;
+}
+
+.material-copy {
+    max-width: 29ch;
+    margin-top: 6px;
+    color: #4a3856;
+    font-family: "Courier New", monospace;
+    font-size: clamp(9px, 0.78vw, 11px);
+    line-height: 1.45;
+}
+
+@media (max-width: 1000px) {
+    .details-main {
+        width: calc(100% - 48px);
+    }
+
+    .look-showcase {
+        width: 100%;
+    }
+
+    .material-title {
+        font-size: 15px;
+    }
+
+    .material-copy {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 820px) {
+    .details-main {
+        width: calc(100% - 32px);
+        padding-top: 12px;
+    }
+
+    .look-stage {
+        --model-left: 18%;
+        --model-width: 64%;
+    }
+
+    .look-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .mobile-material-pins {
+        position: absolute;
+        z-index: 5;
+        inset: 0;
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .mobile-material-pins.is-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobile-material-pin {
+        position: absolute;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        padding: 0;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #6843a2;
+        box-shadow: 0 0 0 3px rgba(212, 200, 254, 0.86), 0 3px 14px rgba(58, 38, 84, 0.3);
+        color: #fff;
+        font-family: "Montserrat", Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+    .mobile-material-pin::after {
+        position: absolute;
+        inset: -8px;
+        border: 1px solid rgba(104, 67, 162, 0.52);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+        animation: mobile-pin-pulse 2s ease-out infinite;
+    }
+
+    .mobile-material-pins.is-visible .mobile-material-pin {
+        animation: mobile-pin-pop 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+        animation-delay: var(--pin-delay, 0ms);
+    }
+
+    .mobile-material-pin:focus-visible {
+        outline: 2px solid #471d7c;
+        outline-offset: 5px;
+    }
+
+    .material-title-index {
+        display: inline-grid;
+        width: 17px;
+        height: 17px;
+        margin-right: 6px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 50%;
+        font-family: "Montserrat", Arial, sans-serif;
+        font-size: 9px;
+        vertical-align: middle;
+    }
+
+    .material-callouts {
+        position: relative;
+        inset: auto;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .material-callouts.is-visible {
+        display: block;
+        animation: callouts-arrive 0.32s ease both;
+    }
+
+    .material-lines {
+        display: none;
+    }
+
+    .material-note-layer {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .material-note {
+        position: static;
+        width: auto;
+    }
+
+    .material-note--3 {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 7px);
+    }
+
+    .material-sample {
+        aspect-ratio: 1.15;
+    }
+
+    .material-title {
+        font-size: 17px;
+    }
+
+    .material-copy {
+        max-width: 38ch;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .look-selector {
+        gap: 8px;
+    }
+
+    .look-choice {
+        width: 82px;
+    }
+
+    .look-instruction {
+        top: 10px;
+        right: auto;
+        bottom: auto;
+        gap: 6px;
+        padding: 7px 10px;
+        font-size: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .material-note-layer {
+        gap: 16px 10px;
+    }
+
+    .material-title {
+        padding: 4px 6px 3px;
+        font-size: 14px;
+    }
+
+    .material-copy {
+        font-size: 10px;
+    }
+}
+
+@media (hover: none) {
+    .look-instruction-desktop {
+        display: none;
+    }
+
+    .look-instruction-touch {
+        display: inline;
+    }
+
+    .look-lens {
+        display: none;
+    }
+}
+
+@keyframes atelier-halo {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(0.88);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+@keyframes connector-draw {
+    from {
+        stroke-dashoffset: 1000;
+        opacity: 0;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes pin-mark {
+    from {
+        opacity: 0;
+        transform: scale(0.25);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.18);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes mobile-pin-pop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes mobile-pin-pulse {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.72);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.28);
+    }
+}
+
+@keyframes material-note-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes particle-float {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.65);
+    }
+
+    25%,
+    75% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--particle-drift), var(--particle-rise), 0) scale(1.15);
+    }
+}
+
+@keyframes callouts-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .details-section *,
+    .details-section *::before,
+    .details-section *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .details-section .mosaic-image {
+        transition-duration: 100ms !important;
+    }
+
+    .details-section .atelier-particle {
+        animation: none !important;
+        opacity: 0.45;
+    }
+
+    .details-section .mobile-material-pin,
+    .details-section .mobile-material-pin::after {
+        animation: none !important;
+    }
+
+    .details-section .mobile-material-pin {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+
+    .details-section .mobile-material-pin::after {
+        opacity: 0.35;
+    }
+}

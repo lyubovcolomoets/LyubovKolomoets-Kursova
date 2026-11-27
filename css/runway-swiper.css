@@ -215,20 +215,20 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .runway-cards-container {
         position: relative;
         right: auto;
         top: auto;
         transform: none;
         margin: 20px auto 35px;
-        width: min(340px, 92%);
-        height: 390px;
+        width: min(420px, 92%);
+        height: clamp(390px, 42vw, 460px);
     }
 
     .runway-card {
-        width: 150px;
-        height: 225px;
+        width: clamp(150px, 18vw, 190px);
+        height: clamp(225px, 23vw, 280px);
         opacity: 0;
     }
 
@@ -247,8 +247,8 @@
     }
 
     .runway-card.is-playing {
-        width: 220px;
-        height: 330px;
+        width: clamp(220px, 25vw, 270px);
+        height: clamp(330px, 34vw, 370px);
     }
 
     .runway-swiper-prev {

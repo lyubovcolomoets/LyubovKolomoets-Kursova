@@ -4,6 +4,19 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap');
 
+:root {
+    --palette-dark-background: #15111C;
+    --palette-dark-surface: #211A2B;
+    --palette-dark-surface-raised: #2C233A;
+    --palette-dark-border: #51425F;
+    --palette-dark-text: #F6F1FC;
+    --palette-dark-text-muted: #C7BCD7;
+    --palette-dark-lavender: #D4C8FE;
+    --palette-dark-violet: #B78AE8;
+    --palette-dark-rose: #DDB0C9;
+    --palette-dark-glow: rgba(183, 138, 232, 0.24);
+}
+
 *,
 *::before,
 *::after {
@@ -18,13 +31,13 @@ html {
 
 body {
     background-color: rgba(248, 248, 248, 1);
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .wrapper {
     background-color: rgba(248, 248, 248, 1);
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .container {

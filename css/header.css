@@ -3,10 +3,62 @@
    ========================================================================== */
 
 header {
+    position: sticky;
+    top: 0;
+    z-index: 2000;
     font-family: 'Montserrat', Arial, sans-serif;
     padding: 0px 0px 10px 0px;
     width: 100%;
     background-color: #FFFFFF;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+header .container {
+    position: relative;
+}
+
+header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 4px 18px rgba(48, 29, 75, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 10px;
+    right: 24px;
+    z-index: 1250;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(95, 50, 155, 0.24);
+    border-radius: 50%;
+    background: #F2F0FF;
+    color: #5F329B;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(95, 50, 155, 0.12);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #935BDB;
+    outline-offset: 3px;
+}
+
+#scroll-page,
+#the-show,
+#details {
+    scroll-margin-top: 82px;
 }
 
 .logo-img {

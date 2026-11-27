@@ -1,0 +1,398 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const stage = document.querySelector('[data-look-stage]');
+  if (!stage) return;
+
+  const looks = [
+    {
+      src: 'images/black_model.png',
+      alt: 'Black velvet gown with a sculpted collar',
+      visibleBounds: [117, 32, 277, 519],
+      details: [
+        {
+          title: 'Sculpted collar',
+          image: 'images/sculpted collar.jpg',
+          copy: 'The high standing collar is shaped by hand on the mannequin.',
+          anchor: [558, 355]
+        },
+        {
+          title: 'Lesage embroidery',
+          image: 'images/lesage embroidery.jpg',
+          copy: 'Lacquered ribbons, jet beads and glass bugle beads accent the shoulder.',
+          anchor: [592, 382]
+        },
+        {
+          title: 'Bias-cut silk velvet',
+          image: 'images/Bias-cut silk velvet.jpg',
+          copy: 'A 45-degree cut lets the heavy velvet fall fluidly into a soft train.',
+          anchor: [478, 700]
+        }
+      ]
+    },
+    {
+      src: 'images/2modells_removebg.png',
+      alt: 'Halter-neck gown with a jeweled collar',
+      visibleBounds: [0, 47, 374, 599],
+      details: [
+        {
+          title: 'Jeweled collar',
+          image: 'images/jewelled collar.jpg',
+          copy: 'Crystals and silver sequins turn the collar into both clasp and strap.',
+          anchor: [583, 368],
+          route: [[340, 145], [720, 145], [720, 340]]
+        },
+        {
+          title: 'Crepe-satin & chiffon',
+          image: 'images/Bias-cut silk velvet.jpg',
+          imageAlt: 'Silk velvet texture detail',
+          copy: 'Heavy matte silk crepe-satin, lined in sheer chiffon, forms the long column.',
+          anchor: [582, 480]
+        },
+        {
+          title: 'Hidden structure',
+          image: 'images/hidden structure.jpg',
+          copy: 'Flexible side-seam boning and a concealed waist stay support the bodice.',
+          anchor: [580, 600]
+        }
+      ]
+    },
+    {
+      src: 'images/red_model.png',
+      alt: 'Red velvet suit with a sculptural hat',
+      visibleBounds: [35, 96, 307, 615],
+      details: [
+        {
+          title: 'Stephen Jones hat',
+          image: 'images/Johns hat.jpg',
+          copy: 'A miniature velvet beret is finished with black veiling and lacquered feathers.',
+          anchor: [548, 360]
+        },
+        {
+          title: 'Carmine velvet & beads',
+          image: 'images/carmin velvet.jpg',
+          copy: 'Embossed red silk velvet is hand-worked with red and black glass beads.',
+          anchor: [578, 475]
+        },
+        {
+          title: 'Tailleur construction',
+          image: 'images/tailleur construction.jpg',
+          copy: 'Quilted horsehair canvas sculpts the peplum; Chantilly plumetis lace falls from the shoulder.',
+          anchor: [566, 594]
+        }
+      ]
+    }
+  ];
+
+  const mosaic = stage.querySelector('[data-look-mosaic]');
+  const lookImage = stage.querySelector('[data-look-image]');
+  const nextLookButton = stage.querySelector('[data-look-next]');
+  const lookLens = stage.querySelector('[data-look-lens]');
+  const particleLayer = stage.querySelector('[data-atelier-particles]');
+  const mobilePins = stage.querySelector('[data-mobile-material-pins]');
+  const callouts = document.querySelector('[data-material-callouts]');
+  const noteLayer = document.querySelector('[data-material-notes]');
+  const lineSvg = document.querySelector('[data-material-lines]');
+  const choiceButtons = [...document.querySelectorAll('[data-look-choice]')];
+  const columns = 12;
+  const rows = 14;
+  const gap = 1;
+  const tileFadeDuration = 160;
+  const tileStaggerDuration = 650;
+  const connectorOrigins = [
+    [230, 190],
+    [770, 430],
+    [330, 870]
+  ];
+  const tiles = [];
+  let activeIndex = 0;
+  let isTransitioning = false;
+
+  const createImage = (src, className) => {
+    const image = document.createElement('img');
+    image.className = `mosaic-image ${className}`;
+    image.src = src;
+    image.alt = '';
+    image.draggable = false;
+    return image;
+  };
+
+  const layoutMosaic = () => {
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+    const cellWidth = stageWidth / columns;
+    const cellHeight = stageHeight / rows;
+    const modelLeft = stageWidth * parseFloat(getComputedStyle(stage).getPropertyValue('--model-left')) / 100;
+    const modelWidth = stageWidth * parseFloat(getComputedStyle(stage).getPropertyValue('--model-width')) / 100;
+
+    tiles.forEach((tile, index) => {
+      const row = Math.floor(index / columns);
+      const column = index % columns;
+      tile.style.left = `${column * cellWidth}px`;
+      tile.style.top = `${row * cellHeight}px`;
+      tile.style.width = `${cellWidth - gap}px`;
+      tile.style.height = `${cellHeight - gap}px`;
+      tile.style.setProperty('--image-left', `${modelLeft - column * cellWidth}px`);
+      tile.style.setProperty('--image-top', `${-row * cellHeight}px`);
+      tile.style.setProperty('--image-width', `${modelWidth}px`);
+      tile.style.setProperty('--image-height', `${stageHeight}px`);
+    });
+  };
+
+  for (let row = 0; row < rows; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const tile = document.createElement('span');
+      tile.className = 'mosaic-tile';
+      mosaic.append(tile);
+      tiles.push(tile);
+    }
+  }
+
+  layoutMosaic();
+  window.addEventListener('resize', layoutMosaic);
+
+  const particlePositions = [
+    [12, 21], [25, 43], [33, 71], [41, 17], [48, 84], [58, 29],
+    [67, 61], [77, 39], [88, 73], [93, 24], [19, 82], [73, 14],
+    [30, 52], [38, 89], [62, 12], [70, 81], [7, 48], [16, 63],
+    [22, 12], [28, 91], [36, 31], [44, 58], [52, 10], [56, 70],
+    [64, 43], [72, 92], [81, 19], [85, 55], [91, 87], [96, 42],
+    [10, 90], [47, 42], [60, 91], [79, 78], [3, 29], [97, 66]
+  ];
+
+  particlePositions.forEach(([left, top], index) => {
+    const particle = document.createElement('span');
+    particle.className = 'atelier-particle';
+    particle.style.left = `${left}%`;
+    particle.style.top = `${top}%`;
+    particle.style.setProperty('--particle-size', `${3 + index % 3}px`);
+    particle.style.setProperty('--particle-delay', `${-(index * 0.73)}s`);
+    particle.style.setProperty('--particle-duration', `${8 + index % 5}s`);
+    particle.style.setProperty('--particle-drift', `${index % 2 ? 18 : -16}px`);
+    particle.style.setProperty('--particle-rise', `${-(90 + (index * 37) % 120)}px`);
+    particleLayer.append(particle);
+  });
+
+  const renderMaterialCallouts = () => {
+    noteLayer.replaceChildren();
+    lineSvg.replaceChildren();
+    mobilePins.replaceChildren();
+
+    looks[activeIndex].details.forEach((detail, index) => {
+      const note = document.createElement('article');
+      note.className = `material-note material-note--${index + 1}`;
+
+      const [x2, y2] = detail.anchor;
+      const pinOffset = index === 0 ? [-4.5, -1] : index === 1 ? [4.5, 1] : [0, 0];
+      const mobilePin = document.createElement('button');
+      mobilePin.className = 'mobile-material-pin';
+      mobilePin.type = 'button';
+      mobilePin.textContent = String(index + 1);
+      mobilePin.setAttribute('aria-label', `${detail.title}: view material description`);
+      mobilePin.style.left = `${x2 / 10 + pinOffset[0]}%`;
+      mobilePin.style.top = `${y2 / 11.36 + pinOffset[1]}%`;
+      mobilePin.style.setProperty('--pin-delay', `${index * 100}ms`);
+      mobilePin.addEventListener('click', () => {
+        const matchingNote = noteLayer.children[index];
+        if (!matchingNote) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        matchingNote.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        matchingNote.classList.add('is-highlighted');
+        window.setTimeout(() => matchingNote.classList.remove('is-highlighted'), 1400);
+      });
+      mobilePins.append(mobilePin);
+
+      const sample = document.createElement('img');
+      sample.className = 'material-sample';
+      sample.src = detail.image;
+      sample.alt = detail.imageAlt || `${detail.title} detail`;
+
+      const title = document.createElement('h3');
+      title.className = 'material-title';
+      const titleIndex = document.createElement('span');
+      titleIndex.className = 'material-title-index';
+      titleIndex.textContent = String(index + 1);
+      title.append(titleIndex, document.createTextNode(` ${detail.title}`));
+
+      const copy = document.createElement('p');
+      copy.className = 'material-copy';
+      copy.textContent = detail.copy;
+
+      note.append(sample, title, copy);
+      noteLayer.append(note);
+
+      const [x1, y1] = connectorOrigins[index];
+      const connector = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      const points = [[x1, y1], ...(detail.route || []), [x2, y2]];
+      connector.setAttribute('points', points.map(([x, y]) => `${x},${y}`).join(' '));
+      connector.classList.add('material-connector', `material-connector--${index + 1}`);
+      lineSvg.append(connector);
+
+      const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      pin.setAttribute('cx', String(x2));
+      pin.setAttribute('cy', String(y2));
+      pin.setAttribute('r', '4');
+      pin.classList.add('material-pin', `material-pin--${index + 1}`);
+      lineSvg.append(pin);
+    });
+  };
+
+  const showMaterialCallouts = () => {
+    renderMaterialCallouts();
+    callouts.classList.add('is-visible');
+    callouts.setAttribute('aria-hidden', 'false');
+    mobilePins.classList.add('is-visible');
+    mobilePins.setAttribute('aria-hidden', 'false');
+  };
+
+  const hideMaterialCallouts = () => {
+    callouts.classList.remove('is-visible');
+    callouts.setAttribute('aria-hidden', 'true');
+    mobilePins.classList.remove('is-visible');
+    mobilePins.setAttribute('aria-hidden', 'true');
+  };
+
+  const hideLookLens = () => {
+    lookLens.classList.remove('is-visible');
+    stage.classList.remove('is-exploring');
+  };
+
+  const updateLookLens = (event) => {
+    if (event.pointerType !== 'mouse' || isTransitioning || !lookImage.complete || !lookImage.naturalWidth) {
+      hideLookLens();
+      return;
+    }
+
+    const stageRect = stage.getBoundingClientRect();
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+    const modelLeftPercent = parseFloat(getComputedStyle(stage).getPropertyValue('--model-left')) / 100;
+    const modelWidthPercent = parseFloat(getComputedStyle(stage).getPropertyValue('--model-width')) / 100;
+    const imageBoxWidth = stageWidth * modelWidthPercent;
+    const imageScale = Math.min(imageBoxWidth / lookImage.naturalWidth, stageHeight / lookImage.naturalHeight);
+    const renderedWidth = lookImage.naturalWidth * imageScale;
+    const renderedHeight = lookImage.naturalHeight * imageScale;
+    const imageLeft = stageRect.left + stageWidth * modelLeftPercent + (imageBoxWidth - renderedWidth) / 2;
+    const imageTop = stageRect.top + (stageHeight - renderedHeight) / 2;
+    const [minX, minY, maxX, maxY] = looks[activeIndex].visibleBounds;
+    const visibleLeft = imageLeft + minX * imageScale;
+    const visibleTop = imageTop + minY * imageScale;
+    const visibleRight = imageLeft + maxX * imageScale;
+    const visibleBottom = imageTop + maxY * imageScale;
+
+    if (
+      event.clientX < visibleLeft
+      || event.clientX > visibleRight
+      || event.clientY < visibleTop
+      || event.clientY > visibleBottom
+    ) {
+      hideLookLens();
+      return;
+    }
+
+    const zoom = 2.2;
+    const lensSize = lookLens.offsetWidth;
+    const localX = event.clientX - stageRect.left;
+    const localY = event.clientY - stageRect.top;
+    lookLens.style.left = `${localX - lensSize / 2}px`;
+    lookLens.style.top = `${localY - lensSize / 2}px`;
+    lookLens.style.backgroundImage = `url("${looks[activeIndex].src}")`;
+    lookLens.style.backgroundSize = `${renderedWidth * zoom}px ${renderedHeight * zoom}px`;
+    lookLens.style.backgroundPosition = `${lensSize / 2 - (event.clientX - imageLeft) * zoom}px ${lensSize / 2 - (event.clientY - imageTop) * zoom}px`;
+    lookLens.classList.add('is-visible');
+    stage.classList.add('is-exploring');
+  };
+
+  const updateControls = () => {
+    const currentLook = looks[activeIndex];
+    const nextIndex = (activeIndex + 1) % looks.length;
+    nextLookButton.setAttribute(
+      'aria-label',
+      `Currently showing ${currentLook.alt}. Show ${looks[nextIndex].alt} next`
+    );
+    choiceButtons.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === activeIndex));
+    });
+  };
+
+  const changeLook = (nextIndex) => {
+    if (isTransitioning || nextIndex === activeIndex || !looks[nextIndex]) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fadeDuration = reduceMotion ? 100 : tileFadeDuration;
+    const staggerDuration = reduceMotion ? 260 : tileStaggerDuration;
+    isTransitioning = true;
+    hideLookLens();
+    stage.setAttribute('aria-busy', 'true');
+    hideMaterialCallouts();
+    let longestDelay = 0;
+    const shuffledTiles = [...tiles];
+
+    for (let index = shuffledTiles.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffledTiles[index], shuffledTiles[swapIndex]] = [shuffledTiles[swapIndex], shuffledTiles[index]];
+    }
+
+    shuffledTiles.forEach((tile, index) => {
+      const progress = index / (shuffledTiles.length - 1);
+      const delay = Math.round(progress * staggerDuration);
+      longestDelay = Math.max(longestDelay, delay);
+      tile.style.setProperty('--tile-delay', `${delay}ms`);
+      tile.style.setProperty('--tile-duration', `${fadeDuration}ms`);
+      if (!tile.querySelector('.mosaic-current')) {
+        tile.append(createImage(looks[activeIndex].src, 'mosaic-current'));
+      }
+      tile.append(createImage(looks[nextIndex].src, 'mosaic-next'));
+    });
+
+    stage.classList.add('is-transitioning');
+    requestAnimationFrame(() => {
+      tiles.forEach((tile) => tile.classList.add('is-changing'));
+    });
+
+    window.setTimeout(() => {
+      tiles.forEach((tile) => {
+        tile.querySelectorAll('.mosaic-image').forEach((image) => image.remove());
+        tile.classList.remove('is-changing');
+        tile.style.removeProperty('--tile-delay');
+        tile.style.removeProperty('--tile-duration');
+      });
+
+      lookImage.src = looks[nextIndex].src;
+      stage.classList.remove('is-transitioning');
+
+      activeIndex = nextIndex;
+      isTransitioning = false;
+      stage.removeAttribute('aria-busy');
+      updateControls();
+      showMaterialCallouts();
+    }, longestDelay + fadeDuration * 2 + 100);
+  };
+
+  stage.addEventListener('focusin', () => {
+    if (!isTransitioning && !callouts.classList.contains('is-visible')) showMaterialCallouts();
+  });
+
+  nextLookButton.addEventListener('pointerenter', updateLookLens);
+  nextLookButton.addEventListener('pointermove', updateLookLens);
+  nextLookButton.addEventListener('pointerleave', hideLookLens);
+  nextLookButton.addEventListener('focus', () => stage.classList.add('is-exploring'));
+  nextLookButton.addEventListener('blur', hideLookLens);
+
+  nextLookButton.addEventListener('click', () => {
+    changeLook((activeIndex + 1) % looks.length);
+  });
+
+  choiceButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedIndex = Number(button.dataset.lookChoice);
+      if (selectedIndex === activeIndex) {
+        showMaterialCallouts();
+      } else {
+        changeLook(selectedIndex);
+      }
+    });
+  });
+
+  updateControls();
+  showMaterialCallouts();
+});
