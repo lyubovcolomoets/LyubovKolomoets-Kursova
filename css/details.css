@@ -72,6 +72,7 @@
 
 .look-stage.is-transitioning .look-image {
     opacity: 0;
+    transition: opacity 0.12s ease;
 }
 
 .look-image-button {
@@ -168,6 +169,7 @@
     z-index: 2;
     inset: 0;
     pointer-events: none;
+    perspective: 1100px;
 }
 
 .mobile-material-pins {
@@ -201,7 +203,34 @@
 
 .mosaic-tile {
     position: absolute;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.mosaic-tile::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(212, 200, 254, 0.42) 55%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.mosaic-tile.is-changing::after {
+    animation: mosaic-sheen var(--tile-duration, 340ms) ease-out var(--tile-delay, 0ms) both;
+}
+
+.mosaic-face {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
+    backface-visibility: hidden;
+    transform-origin: center;
+    transition:
+        opacity var(--tile-duration, 340ms) cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms),
+        transform var(--tile-duration, 340ms) cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms);
 }
 
 .mosaic-image {
@@ -213,25 +242,29 @@
     max-width: none;
     object-fit: contain;
     object-position: center;
-    transition: opacity var(--tile-duration, 480ms) cubic-bezier(0.4, 0, 0.2, 1) var(--tile-delay, 0ms);
     user-select: none;
     pointer-events: none;
 }
 
-.mosaic-current {
+.mosaic-face--current {
     opacity: 1;
+    transform: rotateY(0deg) scale(1);
 }
 
-.mosaic-next {
+.mosaic-face--next {
     opacity: 0;
+    transform: rotateY(-90deg) scale(0.86);
+    transition-delay: calc(var(--tile-delay, 0ms) + 80ms);
 }
 
-.mosaic-tile.is-changing .mosaic-current {
+.mosaic-tile.is-changing .mosaic-face--current {
     opacity: 0;
+    transform: rotateY(90deg) scale(0.86);
 }
 
-.mosaic-tile.is-changing .mosaic-next {
+.mosaic-tile.is-changing .mosaic-face--next {
     opacity: 1;
+    transform: rotateY(0deg) scale(1);
 }
 
 .look-selector {
@@ -440,6 +473,73 @@
     font-family: "Courier New", monospace;
     font-size: clamp(9px, 0.78vw, 11px);
     line-height: 1.45;
+}
+
+@media (min-width: 1001px) {
+    .details-section {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+    }
+
+    .details-main,
+    .atelier-board,
+    .look-showcase {
+        width: 100%;
+        height: 100%;
+    }
+
+    .details-main {
+        max-width: 1920px;
+        padding: 0;
+    }
+
+    .look-showcase {
+        position: relative;
+        max-width: none;
+    }
+
+    .look-visual {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(84vw, 48.8vw);
+        aspect-ratio: 0.88;
+        transform: translate(-50%, -50%);
+    }
+
+    .look-stage {
+        --model-left: 15%;
+        --model-width: 70%;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 0.88;
+    }
+
+    .look-selector {
+        position: absolute;
+        z-index: 7;
+        top: 50%;
+        right: clamp(18px, 4vw, 76px);
+        left: auto;
+        flex-direction: column;
+        gap: clamp(8px, 1.2vw, 20px);
+        margin: 0;
+        transform: translateY(-50%);
+    }
+
+    .look-choice {
+        width: clamp(50px, 4.2vw, 100px);
+        padding-bottom: 16px;
+    }
+
+    .material-note--3 {
+        top: 54%;
+        left: 6%;
+        width: 16%;
+    }
 }
 
 @media (max-width: 1000px) {
@@ -758,6 +858,23 @@
     }
 }
 
+@keyframes mosaic-sheen {
+    0% {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    45% {
+        opacity: 0.75;
+        transform: scale(1.03);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .details-section *,
     .details-section *::before,
@@ -768,8 +885,10 @@
         transition-duration: 0.01ms !important;
     }
 
+    .details-section .mosaic-face,
     .details-section .mosaic-image {
         transition-duration: 100ms !important;
+        transform: none !important;
     }
 
     .details-section .atelier-particle {

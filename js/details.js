@@ -6,77 +6,80 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       src: 'images/black_model.png',
       alt: 'Black velvet gown with a sculpted collar',
+      naturalSize: [368, 552],
       visibleBounds: [117, 32, 277, 519],
       details: [
         {
           title: 'Sculpted collar',
           image: 'images/sculpted collar.jpg',
           copy: 'The high standing collar is shaped by hand on the mannequin.',
-          anchor: [558, 355]
+          imageAnchor: [212, 102]
         },
         {
           title: 'Lesage embroidery',
           image: 'images/lesage embroidery.jpg',
           copy: 'Lacquered ribbons, jet beads and glass bugle beads accent the shoulder.',
-          anchor: [592, 382]
+          imageAnchor: [230, 122]
         },
         {
           title: 'Bias-cut silk velvet',
           image: 'images/Bias-cut silk velvet.jpg',
           copy: 'A 45-degree cut lets the heavy velvet fall fluidly into a soft train.',
-          anchor: [478, 700]
+          imageAnchor: [185, 380]
         }
       ]
     },
     {
       src: 'images/2modells_removebg.png',
       alt: 'Halter-neck gown with a jeweled collar',
+      naturalSize: [405, 616],
       visibleBounds: [0, 47, 374, 599],
       details: [
         {
           title: 'Jeweled collar',
           image: 'images/jewelled collar.jpg',
           copy: 'Crystals and silver sequins turn the collar into both clasp and strap.',
-          anchor: [583, 368],
-          route: [[340, 145], [720, 145], [720, 340]]
+          imageAnchor: [242, 164],
+          overHeadRoute: true
         },
         {
           title: 'Crepe-satin & chiffon',
           image: 'images/Bias-cut silk velvet.jpg',
           imageAlt: 'Silk velvet texture detail',
           copy: 'Heavy matte silk crepe-satin, lined in sheer chiffon, forms the long column.',
-          anchor: [582, 480]
+          imageAnchor: [250, 260]
         },
         {
           title: 'Hidden structure',
           image: 'images/hidden structure.jpg',
           copy: 'Flexible side-seam boning and a concealed waist stay support the bodice.',
-          anchor: [580, 600]
+          imageAnchor: [242, 325]
         }
       ]
     },
     {
       src: 'images/red_model.png',
       alt: 'Red velvet suit with a sculptural hat',
+      naturalSize: [405, 616],
       visibleBounds: [35, 96, 307, 615],
       details: [
         {
           title: 'Stephen Jones hat',
           image: 'images/Johns hat.jpg',
           copy: 'A miniature velvet beret is finished with black veiling and lacquered feathers.',
-          anchor: [548, 360]
+          imageAnchor: [222, 145]
         },
         {
           title: 'Carmine velvet & beads',
           image: 'images/carmin velvet.jpg',
           copy: 'Embossed red silk velvet is hand-worked with red and black glass beads.',
-          anchor: [578, 475]
+          imageAnchor: [248, 250]
         },
         {
           title: 'Tailleur construction',
           image: 'images/tailleur construction.jpg',
           copy: 'Quilted horsehair canvas sculpts the peplum; Chantilly plumetis lace falls from the shoulder.',
-          anchor: [566, 594]
+          imageAnchor: [238, 325]
         }
       ]
     }
@@ -95,24 +98,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const columns = 12;
   const rows = 14;
   const gap = 1;
-  const tileFadeDuration = 160;
-  const tileStaggerDuration = 650;
-  const connectorOrigins = [
-    [230, 190],
-    [770, 430],
-    [330, 870]
-  ];
+  const tileFadeDuration = 340;
+  const tileStaggerDuration = 680;
   const tiles = [];
   let activeIndex = 0;
   let isTransitioning = false;
 
-  const createImage = (src, className) => {
+  const createFace = (src, className) => {
+    const face = document.createElement('span');
+    face.className = `mosaic-face ${className}`;
     const image = document.createElement('img');
-    image.className = `mosaic-image ${className}`;
+    image.className = 'mosaic-image';
     image.src = src;
     image.alt = '';
     image.draggable = false;
-    return image;
+    face.append(image);
+    return face;
   };
 
   const layoutMosaic = () => {
@@ -171,6 +172,73 @@ document.addEventListener('DOMContentLoaded', () => {
     particleLayer.append(particle);
   });
 
+  const getImageAnchorInStage = (look, [px, py]) => {
+    const stageWidth = stage.clientWidth || 1000;
+    const stageHeight = stage.clientHeight || 1136;
+    const styles = getComputedStyle(stage);
+    const modelLeftPercent = (parseFloat(styles.getPropertyValue('--model-left')) || 15) / 100;
+    const modelWidthPercent = (parseFloat(styles.getPropertyValue('--model-width')) || 70) / 100;
+    const imageBoxWidth = stageWidth * modelWidthPercent;
+    const [natW, natH] = look.naturalSize;
+    const imageScale = Math.min(imageBoxWidth / natW, stageHeight / natH);
+    const renderedWidth = natW * imageScale;
+    const renderedHeight = natH * imageScale;
+    const imgLeftPx = stageWidth * modelLeftPercent + (imageBoxWidth - renderedWidth) / 2;
+    const imgTopPx = (stageHeight - renderedHeight) / 2;
+    const stageX = imgLeftPx + px * imageScale;
+    const stageY = imgTopPx + py * imageScale;
+
+    return {
+      vx: Math.round((stageX / stageWidth) * 1000),
+      vy: Math.round((stageY / stageHeight) * 1136),
+      leftPct: (stageX / stageWidth) * 100,
+      topPct: (stageY / stageHeight) * 100
+    };
+  };
+
+  const getSampleOrigin = (note, sample, index) => {
+    const layerWidth = noteLayer.clientWidth || 1000;
+    const layerHeight = noteLayer.clientHeight || 1136;
+    const isRightNote = index === 1;
+    const originX = isRightNote ? note.offsetLeft : note.offsetLeft + sample.offsetWidth;
+    const originY = note.offsetTop + sample.offsetHeight / 2;
+    return [
+      Math.round((originX / layerWidth) * 1000),
+      Math.round((originY / layerHeight) * 1136)
+    ];
+  };
+
+  const updateCalloutGeometry = () => {
+    const look = looks[activeIndex];
+    const notes = [...noteLayer.children];
+    const connectors = [...lineSvg.querySelectorAll('.material-connector')];
+    const pins = [...lineSvg.querySelectorAll('.material-pin')];
+    const mobilePinButtons = [...mobilePins.children];
+
+    look.details.forEach((detail, index) => {
+      const note = notes[index];
+      const sample = note?.querySelector('.material-sample');
+      const connector = connectors[index];
+      const pin = pins[index];
+      const mobilePin = mobilePinButtons[index];
+      if (!note || !sample || !connector || !pin) return;
+
+      const { vx: x2, vy: y2, leftPct, topPct } = getImageAnchorInStage(look, detail.imageAnchor);
+      const [x1, y1] = getSampleOrigin(note, sample, index);
+      const route = detail.overHeadRoute ? [[340, 145], [720, 145], [720, y2]] : [];
+      const points = [[x1, y1], ...route, [x2, y2]];
+
+      connector.setAttribute('points', points.map(([x, y]) => `${x},${y}`).join(' '));
+      pin.setAttribute('cx', String(x2));
+      pin.setAttribute('cy', String(y2));
+
+      if (mobilePin) {
+        mobilePin.style.left = `${leftPct}%`;
+        mobilePin.style.top = `${topPct}%`;
+      }
+    });
+  };
+
   const renderMaterialCallouts = () => {
     noteLayer.replaceChildren();
     lineSvg.replaceChildren();
@@ -180,15 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const note = document.createElement('article');
       note.className = `material-note material-note--${index + 1}`;
 
-      const [x2, y2] = detail.anchor;
-      const pinOffset = index === 0 ? [-4.5, -1] : index === 1 ? [4.5, 1] : [0, 0];
       const mobilePin = document.createElement('button');
       mobilePin.className = 'mobile-material-pin';
       mobilePin.type = 'button';
       mobilePin.textContent = String(index + 1);
       mobilePin.setAttribute('aria-label', `${detail.title}: view material description`);
-      mobilePin.style.left = `${x2 / 10 + pinOffset[0]}%`;
-      mobilePin.style.top = `${y2 / 11.36 + pinOffset[1]}%`;
       mobilePin.style.setProperty('--pin-delay', `${index * 100}ms`);
       mobilePin.addEventListener('click', () => {
         const matchingNote = noteLayer.children[index];
@@ -220,21 +284,20 @@ document.addEventListener('DOMContentLoaded', () => {
       note.append(sample, title, copy);
       noteLayer.append(note);
 
-      const [x1, y1] = connectorOrigins[index];
       const connector = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-      const points = [[x1, y1], ...(detail.route || []), [x2, y2]];
-      connector.setAttribute('points', points.map(([x, y]) => `${x},${y}`).join(' '));
       connector.classList.add('material-connector', `material-connector--${index + 1}`);
       lineSvg.append(connector);
 
       const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      pin.setAttribute('cx', String(x2));
-      pin.setAttribute('cy', String(y2));
-      pin.setAttribute('r', '4');
+      pin.setAttribute('r', '4.5');
       pin.classList.add('material-pin', `material-pin--${index + 1}`);
       lineSvg.append(pin);
     });
+
+    updateCalloutGeometry();
   };
+
+  window.addEventListener('resize', updateCalloutGeometry);
 
   const showMaterialCallouts = () => {
     renderMaterialCallouts();
@@ -325,23 +388,21 @@ document.addEventListener('DOMContentLoaded', () => {
     stage.setAttribute('aria-busy', 'true');
     hideMaterialCallouts();
     let longestDelay = 0;
-    const shuffledTiles = [...tiles];
 
-    for (let index = shuffledTiles.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [shuffledTiles[index], shuffledTiles[swapIndex]] = [shuffledTiles[swapIndex], shuffledTiles[index]];
-    }
-
-    shuffledTiles.forEach((tile, index) => {
-      const progress = index / (shuffledTiles.length - 1);
+    tiles.forEach((tile, index) => {
+      const row = Math.floor(index / columns);
+      const column = index % columns;
+      const wave = (row / (rows - 1) + column / (columns - 1)) * 0.5;
+      const jitter = reduceMotion ? 0 : (Math.random() - 0.5) * 0.22;
+      const progress = Math.min(1, Math.max(0, wave + jitter));
       const delay = Math.round(progress * staggerDuration);
       longestDelay = Math.max(longestDelay, delay);
       tile.style.setProperty('--tile-delay', `${delay}ms`);
       tile.style.setProperty('--tile-duration', `${fadeDuration}ms`);
-      if (!tile.querySelector('.mosaic-current')) {
-        tile.append(createImage(looks[activeIndex].src, 'mosaic-current'));
-      }
-      tile.append(createImage(looks[nextIndex].src, 'mosaic-next'));
+      tile.replaceChildren(
+        createFace(looks[activeIndex].src, 'mosaic-face--current'),
+        createFace(looks[nextIndex].src, 'mosaic-face--next')
+      );
     });
 
     stage.classList.add('is-transitioning');
@@ -351,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.setTimeout(() => {
       tiles.forEach((tile) => {
-        tile.querySelectorAll('.mosaic-image').forEach((image) => image.remove());
+        tile.replaceChildren();
         tile.classList.remove('is-changing');
         tile.style.removeProperty('--tile-delay');
         tile.style.removeProperty('--tile-duration');
@@ -365,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stage.removeAttribute('aria-busy');
       updateControls();
       showMaterialCallouts();
-    }, longestDelay + fadeDuration * 2 + 100);
+    }, longestDelay + fadeDuration + 140);
   };
 
   stage.addEventListener('focusin', () => {
