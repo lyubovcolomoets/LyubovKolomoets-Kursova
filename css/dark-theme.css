@@ -177,46 +177,156 @@ html[data-theme="dark"] .details-section {
     color: var(--palette-dark-text);
 }
 
-html[data-theme="dark"] .look-stage {
-    background:
-        radial-gradient(ellipse at 50% 46%, rgba(183, 138, 232, 0.16) 0%, rgba(44, 35, 58, 0.24) 38%, transparent 70%),
-        linear-gradient(145deg, rgba(44, 35, 58, 0.7), rgba(21, 17, 28, 0.15));
+html[data-theme="dark"] .couture-stage-frame {
+    border-color: var(--palette-dark-border);
+    background: var(--palette-dark-surface-raised);
+    box-shadow: 0 26px 64px rgba(8, 5, 14, 0.52);
 }
 
-html[data-theme="dark"] .look-stage::before {
-    border-color: rgba(212, 200, 254, 0.2);
-    box-shadow: 0 0 0 18px rgba(212, 200, 254, 0.035), 0 0 38px rgba(183, 138, 232, 0.12);
+html[data-theme="dark"] .couture-curtain {
+    border-color: rgba(212, 200, 254, 0.16);
+    background-image:
+        linear-gradient(180deg, rgba(10, 6, 18, 0.36) 0%, rgba(212, 200, 254, 0.05) 30%, rgba(10, 6, 18, 0.42) 100%),
+        linear-gradient(
+            90deg,
+            #1e152e 0%,
+            #32234a 11%,
+            #1a1228 22%,
+            #3a2956 34%,
+            #221735 46%,
+            #33244b 59%,
+            #191127 71%,
+            #382853 84%,
+            #211734 94%,
+            #150e22 100%
+        );
 }
 
-html[data-theme="dark"] .look-instruction {
+html[data-theme="dark"] .couture-valance {
+    border-top-color: rgba(212, 200, 254, 0.35);
+    background: linear-gradient(180deg, rgba(8, 4, 15, 0.55) 0%, rgba(8, 4, 15, 0) 100%);
+}
+
+html[data-theme="dark"] .couture-curtain-crest {
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-control-btn {
+    border-color: var(--palette-dark-border);
+    background: rgba(33, 26, 43, 0.88);
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-control-btn:hover {
+    border-color: var(--palette-dark-lavender);
+    background: rgba(44, 35, 58, 0.96);
+}
+
+html[data-theme="dark"] .couture-control-btn[aria-pressed="true"] {
+    border-color: var(--palette-dark-violet);
+    background: var(--palette-dark-violet);
+    color: #15111c;
+}
+
+html[data-theme="dark"] .couture-swatch-dialog {
+    border-color: var(--palette-dark-border);
+    background: var(--palette-dark-surface);
+}
+
+html[data-theme="dark"] .couture-swatch-close {
     border-color: var(--palette-dark-border);
     background: rgba(33, 26, 43, 0.92);
-    color: var(--palette-dark-lavender);
-}
-
-html[data-theme="dark"] .look-choice span {
-    color: var(--palette-dark-lavender);
-}
-
-html[data-theme="dark"] .look-choice[aria-pressed="true"] {
-    border-bottom-color: var(--palette-dark-lavender);
-}
-
-html[data-theme="dark"] .material-connector {
-    stroke: var(--palette-dark-lavender);
-}
-
-html[data-theme="dark"] .material-pin {
-    fill: var(--palette-dark-violet);
-}
-
-html[data-theme="dark"] .material-title {
-    background: #6843A2;
     color: var(--palette-dark-text);
 }
 
-html[data-theme="dark"] .material-copy {
+html[data-theme="dark"] .couture-swatch-title {
+    color: var(--palette-dark-text);
+}
+
+html[data-theme="dark"] .couture-swatch-copy {
     color: var(--palette-dark-text-muted);
+}
+
+html[data-theme="dark"] .couture-metrics {
+    border-color: var(--palette-dark-border);
+}
+
+html[data-theme="dark"] .couture-metric dt {
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-metric dd {
+    color: var(--palette-dark-text);
+}
+
+html[data-theme="dark"] .couture-stage-nav {
+    border-color: var(--palette-dark-border);
+    background: rgba(33, 26, 43, 0.86);
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-stage-nav:hover {
+    background: rgba(44, 35, 58, 0.96);
+}
+
+html[data-theme="dark"] .couture-live-badge {
+    border-color: var(--palette-dark-lavender);
+    background: rgba(58, 37, 89, 0.92);
+    color: var(--palette-dark-text);
+}
+
+html[data-theme="dark"] .couture-pin-tooltip {
+    border-color: var(--palette-dark-border);
+    background: rgba(21, 17, 28, 0.92);
+    color: var(--palette-dark-text);
+}
+
+html[data-theme="dark"] .couture-stage-hint {
+    border-color: var(--palette-dark-border);
+    background: rgba(33, 26, 43, 0.9);
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-eyebrow {
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-look-title,
+html[data-theme="dark"] .savoir-card-heading,
+html[data-theme="dark"] .couture-choice-name {
+    color: var(--palette-dark-text);
+}
+
+html[data-theme="dark"] .couture-look-subtitle,
+html[data-theme="dark"] .savoir-card-copy {
+    color: var(--palette-dark-text-muted);
+}
+
+html[data-theme="dark"] .savoir-card {
+    border-color: var(--palette-dark-border);
+    background: rgba(33, 26, 43, 0.72);
+}
+
+html[data-theme="dark"] .savoir-card:hover,
+html[data-theme="dark"] .savoir-card:focus-visible,
+html[data-theme="dark"] .savoir-card.is-active {
+    border-color: var(--palette-dark-lavender);
+    background: rgba(44, 35, 58, 0.94);
+}
+
+html[data-theme="dark"] .couture-choice {
+    border-color: var(--palette-dark-border);
+    background: rgba(33, 26, 43, 0.72);
+    color: var(--palette-dark-lavender);
+}
+
+html[data-theme="dark"] .couture-choice[aria-pressed="true"] {
+    border-color: var(--palette-dark-lavender);
+    background: rgba(44, 35, 58, 0.96);
+}
+
+html[data-theme="dark"] .couture-choice-num {
+    color: var(--palette-dark-lavender);
 }
 
 html[data-theme="dark"] .page-footer {
