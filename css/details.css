@@ -1,330 +1,256 @@
+/* ==================== DETAILS SECTION — FULL-SLIDE COUTURE STAGE ==================== */
 .details-section {
     position: relative;
-    color: #5f329b;
-    background: linear-gradient(180deg, #f2f0ff 0%, #f7f4ff 50%, #f2f0ff 100%);
-    padding: clamp(56px, 6vw, 96px) clamp(20px, 4vw, 56px);
-    font-family: "Montserrat", Arial, sans-serif;
-}
-
-.details-main {
-    width: min(100%, 1280px);
-    margin: 0 auto;
-}
-
-.couture-grid {
-    display: grid;
-    grid-template-columns: minmax(320px, 0.96fr) minmax(320px, 1.04fr);
-    gap: clamp(28px, 4.5vw, 68px);
-    align-items: center;
-}
-
-.couture-stage-column {
     width: 100%;
-    perspective: 1200px;
-}
-
-.couture-stage-frame {
-    --spot-x: 50%;
-    --spot-y: 35%;
-    --zoom-x: 50%;
-    --zoom-y: 35%;
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
+    min-height: 100svh;
+    padding: clamp(22px, 3.2vh, 40px) clamp(18px, 4vw, 48px) clamp(18px, 2.8vh, 30px);
+    background: linear-gradient(180deg, #faf7ff 0%, #f3ecff 52%, #ece2ff 100%);
     overflow: hidden;
-    border-radius: 6px;
-    border: 1px solid rgba(95, 50, 155, 0.16);
-    background: #ebe5f8;
-    box-shadow: 0 26px 64px rgba(68, 36, 114, 0.14);
-    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transform-style: preserve-3d;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.couture-stage-frame.is-zoomed,
-.couture-stage-frame.is-curtains-closed {
-    transform: rotateX(0deg) rotateY(0deg);
-}
-
-.couture-stage-frame.is-curtains-closed {
-    cursor: pointer;
-}
-
-.couture-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: center top;
-    transform-origin: var(--zoom-x) var(--zoom-y);
-    user-select: none;
-    pointer-events: none;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.45s ease;
-}
-
-.couture-stage-frame[data-lighting="spotlight"] .couture-photo {
-    filter: contrast(1.08) brightness(0.92) saturate(1.06);
-}
-
-.couture-stage-frame[data-lighting="noir"] .couture-photo {
-    filter: grayscale(1) contrast(1.16) brightness(0.98);
-}
-
-.couture-stage-frame.is-switching .couture-photo {
-    opacity: 0.2;
-    transform: scale(1.025);
-}
-
-.couture-stage-frame.is-zoomed .couture-photo {
-    transform: scale(1.68);
-}
-
-/* --- Spotlight, Flash & Ambient Motes --- */
-.couture-spotlight {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    background: radial-gradient(
-        circle 260px at var(--spot-x) var(--spot-y),
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.04) 45%,
-        rgba(38, 18, 68, 0.14) 100%
-    );
-    opacity: 0.55;
-    pointer-events: none;
-    transition: opacity 0.3s ease, background 0.4s ease;
-}
-
-.couture-stage-frame:hover .couture-spotlight {
-    opacity: 0.9;
-}
-
-.couture-stage-frame[data-lighting="spotlight"] .couture-spotlight {
-    background: radial-gradient(
-        circle 220px at var(--spot-x) var(--spot-y),
-        rgba(255, 248, 255, 0.28) 0%,
-        rgba(147, 91, 219, 0.08) 42%,
-        rgba(18, 8, 34, 0.62) 100%
-    );
-    opacity: 0.95;
-}
-
-.couture-stage-frame[data-lighting="noir"] .couture-spotlight {
-    background: radial-gradient(
-        circle 240px at var(--spot-x) var(--spot-y),
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(18, 16, 24, 0.42) 100%
-    );
-    opacity: 0.85;
-}
-
-.couture-stage-frame.is-zoomed .couture-spotlight {
-    background: radial-gradient(
-        circle 190px at var(--zoom-x) var(--zoom-y),
-        rgba(255, 255, 255, 0.06) 0%,
-        rgba(32, 16, 56, 0.34) 75%,
-        rgba(24, 12, 44, 0.46) 100%
-    );
-    opacity: 1;
-}
-
-.couture-stage-flash {
-    position: absolute;
-    z-index: 5;
-    inset: 0;
-    background: radial-gradient(circle at 50% 30%, rgba(255, 252, 255, 0.85), rgba(235, 224, 255, 0.15) 60%, transparent 100%);
-    opacity: 0;
-    pointer-events: none;
-}
-
-.couture-stage-flash.is-flashing {
-    animation: couture-flash 0.52s ease-out forwards;
-}
-
-.couture-motes {
-    position: absolute;
-    z-index: 3;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.couture-mote {
-    position: absolute;
-    bottom: -8px;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: rgba(255, 252, 255, 0.85);
-    box-shadow: 0 0 8px rgba(212, 200, 254, 0.9);
-    opacity: 0;
-    animation: couture-mote-float 9s linear infinite;
-}
-
-.couture-stage-frame[data-lighting="spotlight"] .couture-mote {
-    box-shadow: 0 0 12px rgba(255, 240, 255, 0.95);
-}
-
-.couture-mote:nth-child(1) { left: 18%; animation-duration: 8.5s; animation-delay: 0s; }
-.couture-mote:nth-child(2) { left: 32%; width: 2px; height: 2px; animation-duration: 11s; animation-delay: 1.6s; }
-.couture-mote:nth-child(3) { left: 48%; animation-duration: 9.5s; animation-delay: 3.1s; }
-.couture-mote:nth-child(4) { left: 64%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: 0.9s; }
-.couture-mote:nth-child(5) { left: 77%; width: 2px; height: 2px; animation-duration: 10s; animation-delay: 4.2s; }
-.couture-mote:nth-child(6) { left: 86%; animation-duration: 8.8s; animation-delay: 2.3s; }
-
-/* --- Theatrical Silk Curtains --- */
-.couture-valance {
-    position: absolute;
-    z-index: 7;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 18px;
-    border-top: 2px solid rgba(218, 198, 245, 0.9);
-    background: linear-gradient(180deg, rgba(64, 34, 108, 0.24) 0%, rgba(64, 34, 108, 0) 100%);
-    pointer-events: none;
-}
-
-.couture-curtain {
-    position: absolute;
-    z-index: 6;
-    top: 0;
-    bottom: 0;
-    width: 51%;
-    pointer-events: none;
-    background-image:
-        linear-gradient(180deg, rgba(58, 30, 98, 0.24) 0%, rgba(255, 255, 255, 0.1) 28%, rgba(74, 42, 118, 0.2) 100%),
-        linear-gradient(
-            90deg,
-            #d2bfef 0%,
-            #efe8fd 11%,
-            #cab3eb 22%,
-            #f6f1fe 34%,
-            #d4c1f1 46%,
-            #ede3fc 59%,
-            #c6aee9 71%,
-            #f4effe 84%,
-            #d7c6f2 94%,
-            #bda5e5 100%
-        );
-    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.95s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-
-.couture-curtain--left {
-    left: 0;
-    border-right: 1.5px solid rgba(212, 184, 134, 0.55);
-    box-shadow: 16px 0 38px rgba(45, 22, 78, 0.26);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    transform: translateX(0);
-}
-
-.couture-curtain--right {
-    right: 0;
-    border-left: 1.5px solid rgba(212, 184, 134, 0.55);
-    box-shadow: -16px 0 38px rgba(45, 22, 78, 0.26);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    transform: translateX(0);
-}
-
-.couture-stage-frame.is-revealed:not(.is-switching):not(.is-curtains-closed) .couture-curtain--left {
-    transform: translateX(-92%);
-    border-bottom-right-radius: 70% 42%;
-    clip-path: polygon(0 0, 100% 0, 82% 52%, 94% 100%, 0 100%);
-}
-
-.couture-stage-frame.is-revealed:not(.is-switching):not(.is-curtains-closed) .couture-curtain--right {
-    transform: translateX(92%);
-    border-bottom-left-radius: 70% 42%;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 18% 52%);
-}
-
-.couture-stage-frame.is-revealed.is-switching .couture-curtain {
-    transition-duration: 0.36s;
-}
-
-.couture-curtain-crest {
-    position: absolute;
-    z-index: 7;
-    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    color: #4b2380;
-    text-align: center;
-    letter-spacing: 0.22em;
-    pointer-events: none;
-    opacity: 1;
-    transition: opacity 0.35s ease;
-    overflow: hidden;
+    transition: background 0.55s ease;
 }
 
-.couture-curtain-crest::after {
+.details-section[data-lighting="candlelight"] {
+    background: linear-gradient(180deg, #f9f3ff 0%, #efe2fb 55%, #e6d5f7 100%);
+}
+
+.details-section[data-lighting="runway"] {
+    background: linear-gradient(180deg, #f3eeff 0%, #e5dafd 55%, #d9caf9 100%);
+}
+
+/* ==================== SIDE BACKDROP DRAPERY ==================== */
+.details-section::before,
+.details-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(96px, 14vw, 240px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.92;
+    transition: opacity 0.55s ease, filter 0.55s ease;
+}
+
+.details-section::before {
+    left: 0;
+    background:
+        radial-gradient(ellipse 140% 24% at 0% 0%, rgba(146, 114, 204, 0.24), transparent 72%),
+        linear-gradient(180deg, rgba(255, 252, 255, 0.34) 0%, rgba(226, 212, 252, 0.1) 46%, rgba(154, 124, 212, 0.28) 100%),
+        linear-gradient(
+            90deg,
+            rgba(154, 122, 210, 0.4) 0%,
+            rgba(248, 242, 255, 0.78) 11%,
+            rgba(176, 148, 224, 0.34) 22%,
+            rgba(252, 249, 255, 0.84) 34%,
+            rgba(164, 134, 216, 0.38) 47%,
+            rgba(244, 236, 255, 0.74) 59%,
+            rgba(174, 144, 222, 0.3) 72%,
+            rgba(250, 246, 255, 0.78) 85%,
+            rgba(188, 160, 234, 0.2) 100%
+        );
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.74) 52%, rgba(0, 0, 0, 0.22) 82%, transparent 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.74) 52%, rgba(0, 0, 0, 0.22) 82%, transparent 100%);
+}
+
+.details-section::after {
+    right: 0;
+    background:
+        radial-gradient(ellipse 140% 24% at 100% 0%, rgba(146, 114, 204, 0.24), transparent 72%),
+        linear-gradient(180deg, rgba(255, 252, 255, 0.34) 0%, rgba(226, 212, 252, 0.1) 46%, rgba(154, 124, 212, 0.28) 100%),
+        linear-gradient(
+            270deg,
+            rgba(154, 122, 210, 0.4) 0%,
+            rgba(248, 242, 255, 0.78) 11%,
+            rgba(176, 148, 224, 0.34) 22%,
+            rgba(252, 249, 255, 0.84) 34%,
+            rgba(164, 134, 216, 0.38) 47%,
+            rgba(244, 236, 255, 0.74) 59%,
+            rgba(174, 144, 222, 0.3) 72%,
+            rgba(250, 246, 255, 0.78) 85%,
+            rgba(188, 160, 234, 0.2) 100%
+        );
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.74) 52%, rgba(0, 0, 0, 0.22) 82%, transparent 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.74) 52%, rgba(0, 0, 0, 0.22) 82%, transparent 100%);
+}
+
+.details-section[data-lighting="candlelight"]::before,
+.details-section[data-lighting="candlelight"]::after {
+    filter: sepia(0.08) saturate(1.06);
+}
+
+.details-section[data-lighting="runway"]::before,
+.details-section[data-lighting="runway"]::after {
+    filter: saturate(1.12) brightness(0.97);
+}
+
+/* ==================== EDITORIAL SPOTLIGHT & LIGHT-SWEEP REVEAL ==================== */
+.couture-stage-flash {
     position: absolute;
     inset: 0;
-    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.34) 50%, transparent 65%);
-    transform: translateX(-100%);
-    animation: couture-curtain-shimmer 4.5s ease-in-out infinite;
-    content: "";
+    background:
+        radial-gradient(ellipse 46% 58% at 50% 48%, rgba(255, 255, 255, 0.72), rgba(226, 212, 252, 0.24) 52%, transparent 78%),
+        linear-gradient(112deg, transparent 24%, rgba(255, 255, 255, 0.42) 50%, transparent 76%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 22;
 }
 
-.couture-curtain-crest span {
-    font-family: "Aboreto", Georgia, serif;
-    font-size: clamp(18px, 2vw, 24px);
+.details-section.is-flashing .couture-stage-flash {
+    animation: coutureFlash 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.couture-curtain-crest small {
-    font-size: 10px;
-    font-weight: 600;
-    opacity: 0.78;
+@keyframes coutureFlash {
+    0% { opacity: 0; transform: translateX(-6%) scale(0.96); }
+    32% { opacity: 0.68; transform: translateX(0) scale(1); }
+    100% { opacity: 0; transform: translateX(6%) scale(1.04); }
 }
 
-.couture-curtain-cta {
-    margin-top: 10px;
-    padding: 6px 14px;
-    border: 1px solid rgba(95, 50, 155, 0.26);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.65);
-    font-style: normal;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+.details-section:not(.is-revealed) .couture-photo {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(4px) drop-shadow(0 18px 26px rgba(42, 26, 72, 0.12));
 }
 
-.couture-stage-frame.is-revealed:not(.is-switching):not(.is-curtains-closed) .couture-curtain-crest {
+.details-section:not(.is-revealed) .couture-leader-svg {
     opacity: 0;
 }
 
-/* --- Stage Controls, Live Badge, Nav & Progress --- */
-.couture-stage-controls {
-    position: absolute;
-    z-index: 8;
-    top: 12px;
-    left: 12px;
-    right: 12px;
+.details-section:not(.is-revealed) .couture-callout-card,
+.details-section:not(.is-revealed) .couture-flank-card {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+/* ==================== MAIN SLIDE CONTAINER ==================== */
+.details-main {
+    width: 100%;
+    max-width: 1320px;
+    position: relative;
+    z-index: 5;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: clamp(12px, 1.8vh, 22px);
+}
+
+/* ==================== TOP EDITORIAL BAR ==================== */
+.couture-topbar {
+    display: flex;
+    align-items: flex-end;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    pointer-events: none;
+    gap: 20px;
+    padding: 0 clamp(28px, 4.5vw, 68px);
 }
 
-.couture-stage-status,
+.couture-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 540px;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.couture-header.is-updating {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.couture-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6B4FBB;
+}
+
+.couture-look-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.08;
+    color: #2c2142;
+}
+
+.couture-look-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #5e5078;
+}
+
+.couture-topbar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.couture-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.couture-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+}
+
+.couture-metric dt {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7c6b9c;
+}
+
+.couture-metric dd {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2f2347;
+}
+
 .couture-stage-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    flex-wrap: wrap;
 }
 
-.couture-stage-actions {
-    margin-left: auto;
+.couture-control-btn {
+    border: 1px solid rgba(107, 79, 187, 0.22);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    color: #2e2246;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(59, 46, 90, 0.08);
+    transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.couture-control-btn:hover,
+.couture-control-btn:focus-visible {
+    background: #ffffff;
+    border-color: rgba(107, 79, 187, 0.48);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.couture-control-btn[aria-pressed="true"] {
+    background: #6B4FBB;
+    color: #ffffff;
+    border-color: #6B4FBB;
 }
 
 .couture-live-badge {
@@ -332,679 +258,771 @@
     align-items: center;
     gap: 6px;
     padding: 6px 11px;
-    border: 1px solid rgba(95, 50, 155, 0.28);
     border-radius: 999px;
-    background: rgba(71, 29, 124, 0.88);
-    color: #fff;
-    font-size: 10px;
+    background: rgba(42, 30, 68, 0.88);
+    color: #ffffff;
+    font-size: 0.64rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    backdrop-filter: blur(10px);
-}
-
-.couture-live-badge i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #e6d2ff;
-    animation: couture-live-dot 1.2s ease-in-out infinite;
 }
 
 .couture-live-badge[hidden] {
     display: none;
 }
 
-.couture-control-btn {
+.couture-live-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d7beff;
+    box-shadow: 0 0 8px #d7beff;
+    animation: livePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 0.45; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ==================== DESKTOP CALLOUT STAGE & LEADER LINES ==================== */
+.couture-callout-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(500px, 68vh, 720px);
+    padding: 0 clamp(32px, 4.5vw, 68px) 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.couture-callout-stage::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    width: clamp(360px, 38vw, 560px);
+    height: clamp(360px, 52vh, 560px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(235, 224, 255, 0.28) 54%, transparent 74%);
+    pointer-events: none;
+    z-index: 0;
+    transition: background 0.45s ease;
+}
+
+.details-section[data-lighting="candlelight"] .couture-callout-stage::before {
+    background: radial-gradient(circle, rgba(255, 236, 206, 0.78) 0%, rgba(235, 210, 245, 0.26) 54%, transparent 74%);
+}
+
+.details-section[data-lighting="runway"] .couture-callout-stage::before {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(196, 174, 246, 0.32) 54%, transparent 74%);
+}
+
+.couture-podium {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    width: clamp(290px, 30vw, 440px);
+    height: clamp(56px, 7vh, 80px);
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff 0%, #efe6ff 56%, #d5c3f5 100%);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.96),
+        0 18px 38px rgba(59, 46, 90, 0.22),
+        0 5px 0 #c6b2ea;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.couture-podium::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 32%;
+    transform: translate(-50%, -50%);
+    width: 58%;
+    height: 36%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(44, 28, 74, 0.26) 0%, transparent 72%);
+}
+
+.couture-podium::after {
+    content: "";
+    position: absolute;
+    inset: 6px 14px 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(107, 79, 187, 0.22);
+}
+
+.couture-photo-frame {
+    position: relative;
+    height: clamp(470px, 65vh, 690px);
+    width: clamp(240px, 26vw, 370px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: transparent;
+    overflow: visible;
+    z-index: 2;
+    margin-bottom: clamp(18px, 2.2vh, 28px);
+}
+
+.couture-photo {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 18px 26px rgba(42, 26, 72, 0.22));
+    transition: opacity 0.44s ease, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.44s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.couture-photo.is-switching {
+    opacity: 0.14;
+    transform: scale(0.975) translateY(8px);
+    filter: blur(4px) drop-shadow(0 18px 26px rgba(42, 26, 72, 0.12));
+}
+
+.couture-mote {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 10px rgba(228, 210, 255, 0.9);
+    opacity: 0;
+    animation: moteFloat 9s ease-in-out infinite;
+}
+
+.couture-mote:nth-child(1) { left: 18%; top: 72%; animation-delay: 0s; }
+.couture-mote:nth-child(2) { left: 76%; top: 64%; animation-delay: 1.6s; }
+.couture-mote:nth-child(3) { left: 32%; top: 44%; animation-delay: 3.1s; }
+.couture-mote:nth-child(4) { left: 66%; top: 32%; animation-delay: 4.5s; }
+.couture-mote:nth-child(5) { left: 48%; top: 82%; animation-delay: 6.2s; }
+.couture-mote:nth-child(6) { left: 24%; top: 24%; animation-delay: 7.4s; }
+
+@keyframes moteFloat {
+    0%, 100% { opacity: 0; transform: translateY(10px) scale(0.7); }
+    40% { opacity: 0.72; transform: translateY(-16px) scale(1.05); }
+    75% { opacity: 0.32; transform: translateY(-34px) scale(0.85); }
+}
+
+/* ==================== SVG LEADER LINES (DESKTOP) ==================== */
+.couture-leader-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+    transition: opacity 0.32s ease;
+}
+
+.details-section.is-switching .couture-leader-svg {
+    opacity: 0;
+}
+
+.couture-leader-line {
+    fill: none;
+    stroke: rgba(107, 79, 187, 0.56);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: stroke 0.24s ease, stroke-width 0.24s ease, opacity 0.24s ease;
+}
+
+.couture-leader-line.is-active {
+    stroke: #5b3bb0;
+    stroke-width: 2.3;
+    filter: drop-shadow(0 0 6px rgba(107, 79, 187, 0.38));
+}
+
+.couture-leader-halo {
+    fill: rgba(107, 79, 187, 0.16);
+    stroke: rgba(255, 255, 255, 0.88);
+    stroke-width: 1.5;
+    transition: transform 0.24s ease, fill 0.24s ease;
+}
+
+.couture-leader-halo.is-active {
+    fill: rgba(107, 79, 187, 0.34);
+}
+
+.couture-leader-dot {
+    fill: #ffffff;
+    stroke: #6B4FBB;
+    stroke-width: 2.2;
+    transition: fill 0.24s ease, stroke 0.24s ease;
+}
+
+.couture-leader-dot.is-active {
+    fill: #6B4FBB;
+    stroke: #ffffff;
+}
+
+/* ==================== FLOATING EDITORIAL CALLOUT CARDS (DESKTOP) ==================== */
+.couture-callouts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.couture-callout-card {
+    position: absolute;
+    pointer-events: auto;
+    width: clamp(235px, 23vw, 295px);
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px 13px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(107, 79, 187, 0.18);
+    box-shadow: 0 14px 32px rgba(59, 46, 90, 0.11);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, box-shadow 0.26s ease, border-color 0.26s ease, background 0.26s ease;
+}
+
+.details-section.is-switching .couture-callout-card {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.couture-callout-card[data-side="left"] {
+    left: clamp(32px, 4.5vw, 68px);
+}
+
+.couture-callout-card[data-side="right"] {
+    right: clamp(32px, 4.5vw, 68px);
+}
+
+.couture-callout-card[data-slot="0"] { top: 8%; transition-delay: 0.04s; }
+.couture-callout-card[data-slot="1"] { top: 37%; transition-delay: 0.11s; }
+.couture-callout-card[data-slot="2"] { top: 63%; transition-delay: 0.18s; }
+
+.details-section.is-switching .couture-callout-card[data-slot] {
+    transition-delay: 0s;
+}
+
+.couture-callout-card:hover,
+.couture-callout-card:focus-visible,
+.couture-callout-card.is-active {
+    background: #ffffff;
+    border-color: rgba(107, 79, 187, 0.56);
+    box-shadow: 0 18px 38px rgba(107, 79, 187, 0.18);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.couture-callout-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 11px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 4px 12px rgba(59, 46, 90, 0.14);
+}
+
+.couture-callout-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.couture-callout-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #6B4FBB;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.couture-callout-copy {
+    font-size: 0.77rem;
+    line-height: 1.4;
+    color: #5b4d76;
+}
+
+/* ==================== EDITORIAL DOSSIER FLANKS ==================== */
+.couture-editorial-flanks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.couture-flank-card {
+    position: absolute;
+    pointer-events: auto;
+    width: clamp(235px, 23vw, 295px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(107, 79, 187, 0.16);
+    box-shadow: 0 12px 28px rgba(59, 46, 90, 0.08);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.couture-flank-card:hover {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(107, 79, 187, 0.38);
+}
+
+.details-section.is-switching .couture-flank-card {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.couture-flank-card[data-flank="left-mid"] {
+    left: clamp(32px, 4.5vw, 68px);
+    top: 37%;
+    transition-delay: 0.08s;
+}
+
+.couture-flank-card[data-flank="right-top"] {
+    right: clamp(32px, 4.5vw, 68px);
+    top: 8%;
+    transition-delay: 0.06s;
+}
+
+.couture-flank-card[data-flank="right-bottom"] {
+    right: clamp(32px, 4.5vw, 68px);
+    top: 63%;
+    transition-delay: 0.14s;
+}
+
+.couture-flank-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.couture-flank-eyebrow {
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6B4FBB;
+}
+
+.couture-flank-tag,
+.couture-flank-hours {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #342454;
+    background: rgba(107, 79, 187, 0.1);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.couture-flank-quote {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.32;
+    color: #2c2142;
+}
+
+.couture-flank-meta {
+    font-size: 0.67rem;
+    letter-spacing: 0.05em;
+    color: #6e5f8c;
+}
+
+.couture-flank-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.couture-flank-chip {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #3d2d5c;
+    background: rgba(243, 236, 255, 0.92);
+    border: 1px solid rgba(107, 79, 187, 0.18);
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+
+.couture-flank-meter {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(107, 79, 187, 0.14);
+    overflow: hidden;
+}
+
+.couture-flank-meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #6B4FBB 0%, #9b7fe6 100%);
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.couture-flank-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.couture-swatch-item {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 6px 11px;
-    border: 1px solid rgba(95, 50, 155, 0.22);
-    border-radius: 999px;
-    background: rgba(248, 246, 255, 0.86);
-    box-shadow: 0 4px 14px rgba(45, 22, 78, 0.12);
-    color: #4b2380;
-    font-family: "Montserrat", Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    pointer-events: auto;
-    backdrop-filter: blur(10px);
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #4f416c;
 }
 
-.couture-control-btn:hover {
-    border-color: #6843a2;
-    background: #fff;
-    transform: translateY(-1px);
-}
-
-.couture-control-btn[aria-pressed="true"] {
-    border-color: #5f329b;
-    background: #5f329b;
-    color: #fff;
-}
-
-.couture-control-btn:focus-visible {
-    outline: 2px solid #935bdb;
-    outline-offset: 2px;
-}
-
-.couture-control-btn[hidden] {
-    display: none;
-}
-
-.couture-stage-nav {
-    position: absolute;
-    z-index: 7;
-    top: 50%;
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(95, 50, 155, 0.2);
+.couture-swatch-item i {
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: rgba(248, 246, 255, 0.78);
-    box-shadow: 0 4px 16px rgba(45, 22, 78, 0.14);
-    color: #4b2380;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    opacity: 0.78;
-    backdrop-filter: blur(8px);
-    transform: translateY(-50%);
-    transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    border: 1px solid rgba(52, 36, 84, 0.22);
+    flex-shrink: 0;
 }
 
-.couture-stage-nav--prev { left: 12px; }
-.couture-stage-nav--next { right: 12px; }
-
-.couture-stage-nav:hover {
-    opacity: 1;
-    background: #fff;
-    transform: translateY(-50%) scale(1.06);
-}
-
-.couture-stage-frame.is-zoomed .couture-stage-nav,
-.couture-stage-frame.is-curtains-closed .couture-stage-nav {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.couture-progress {
-    position: absolute;
-    z-index: 8;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 4px;
-    background: rgba(95, 50, 155, 0.12);
-    pointer-events: none;
-}
-
-.couture-progress-bar {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, #b88cff, #5f329b, #d4b886);
-    box-shadow: 0 0 12px rgba(147, 91, 219, 0.65);
-    transform: scaleX(0);
-    transform-origin: left center;
-}
-
-.couture-progress-bar.is-running {
-    animation: couture-progress-fill 5.4s linear forwards;
-}
-
-/* --- Pins, Tooltip Callout & Loupe --- */
-.couture-pin-tooltip {
-    position: absolute;
-    z-index: 6;
-    padding: 5px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
-    background: rgba(45, 22, 78, 0.88);
-    box-shadow: 0 8px 20px rgba(24, 12, 44, 0.28);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    backdrop-filter: blur(8px);
-    transform: translate(-50%, -145%);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.couture-pin-tooltip.is-visible {
-    opacity: 1;
-    transform: translate(-50%, -160%);
-}
-
+/* ==================== PINS (HIDDEN ON DESKTOP, NUMBERED ON MOBILE) ==================== */
 .couture-pins {
     position: absolute;
-    z-index: 5;
     inset: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease;
-}
-
-.couture-stage-frame.is-curtains-closed .couture-pins,
-.couture-stage-frame.is-curtains-closed .couture-stage-hint,
-.couture-stage-frame.is-curtains-closed .couture-pin-tooltip {
-    opacity: 0;
-    pointer-events: none;
+    z-index: 6;
 }
 
 .couture-pin {
-    position: absolute;
-    display: grid;
-    width: 28px;
-    height: 28px;
-    place-items: center;
-    padding: 0;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: rgba(95, 50, 155, 0.92);
-    box-shadow: 0 4px 14px rgba(45, 22, 78, 0.35);
-    color: #fff;
-    font-family: "Montserrat", Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1;
+    display: none;
     pointer-events: auto;
-    cursor: pointer;
-    transform: translate(-50%, -50%);
-    transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-.couture-pin::after {
     position: absolute;
-    inset: -7px;
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
     border-radius: 50%;
-    content: "";
-    pointer-events: none;
-    animation: couture-pin-pulse 2.2s ease-out infinite;
+    border: 2px solid #ffffff;
+    background: rgba(52, 34, 92, 0.9);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(32, 18, 58, 0.34);
+    transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
-.couture-pin:hover,
-.couture-pin:focus-visible,
-.couture-pin.is-active {
-    background: #471d7c;
-    box-shadow: 0 0 0 4px rgba(212, 200, 254, 0.85), 0 6px 18px rgba(45, 22, 78, 0.4);
-    transform: translate(-50%, -50%) scale(1.16);
+.couture-pin[aria-pressed="true"] {
+    background: #6B4FBB;
+    transform: scale(1.14);
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.72), 0 6px 18px rgba(107, 79, 187, 0.42);
 }
 
-.couture-pin:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
+/* ==================== PREV / NEXT ARROWS ==================== */
+.couture-stage-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(107, 79, 187, 0.24);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    color: #342454;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 8;
+    box-shadow: 0 8px 20px rgba(59, 46, 90, 0.12);
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
 }
 
+.couture-stage-nav--prev { left: clamp(4px, 1vw, 18px); }
+.couture-stage-nav--next { right: clamp(4px, 1vw, 18px); }
+
+.couture-stage-nav:hover,
+.couture-stage-nav:focus-visible {
+    background: #6B4FBB;
+    color: #ffffff;
+    border-color: #6B4FBB;
+    transform: translateY(-50%) scale(1.06);
+    outline: none;
+}
+
+/* ==================== LOUPE & STAGE HINT ==================== */
 .look-lens {
     position: absolute;
-    z-index: 6;
-    width: 136px;
-    aspect-ratio: 1;
-    border: 2.5px solid rgba(255, 255, 255, 0.96);
+    width: 128px;
+    height: 128px;
     border-radius: 50%;
-    background-color: #ebe5f8;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 30px rgba(34, 21, 61, 0.34);
+    background-color: #f4eeff;
     background-repeat: no-repeat;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(95, 50, 155, 0.45), 0 12px 30px rgba(45, 22, 78, 0.28);
-    opacity: 0;
-    visibility: hidden;
     pointer-events: none;
-    transform: scale(0.8);
-    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    opacity: 0;
+    transform: scale(0.86);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    z-index: 9;
 }
 
 .look-lens.is-visible {
     opacity: 1;
-    visibility: visible;
     transform: scale(1);
 }
 
 .couture-stage-hint {
     position: absolute;
-    z-index: 4;
-    bottom: 14px;
     left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border: 1px solid rgba(95, 50, 155, 0.16);
+    gap: 6px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(248, 246, 255, 0.86);
-    box-shadow: 0 6px 20px rgba(66, 47, 91, 0.1);
-    color: #5f329b;
-    font-size: 10px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(8px);
+    color: #3c2b5e;
+    font-size: 0.64rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
     pointer-events: none;
-    backdrop-filter: blur(8px);
-    transform: translateX(-50%);
-    transition: opacity 0.25s ease;
+    z-index: 7;
 }
 
 .couture-stage-hint svg {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 auto;
-    fill: none;
+    width: 12px;
+    height: 12px;
     stroke: currentColor;
-    stroke-linecap: round;
-    stroke-width: 1.6;
+    stroke-width: 1.8;
+    fill: none;
 }
 
 .couture-hint-touch {
     display: none;
 }
 
-/* --- Info Panel, Metrics & Staggered Cards --- */
-.couture-info-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/* ==================== MOBILE DETAIL STRIP (DESKTOP HIDDEN) ==================== */
+.couture-mobile-detail {
+    display: none;
 }
 
-.couture-header {
-    background: transparent;
-}
-
-.couture-header.is-animating {
-    animation: couture-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.couture-eyebrow {
-    margin: 0 0 8px;
-    color: #7c56b5;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.couture-look-title {
-    margin: 0;
-    color: #3f1c70;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(30px, 3.2vw, 44px);
-    font-weight: 600;
-    line-height: 1.06;
-}
-
-.couture-look-subtitle {
-    margin: 10px 0 0;
-    max-width: 52ch;
-    color: #5c4875;
-    font-size: 13.5px;
-    line-height: 1.55;
-}
-
-.couture-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
-    padding: 12px 0;
-    border-top: 1px solid rgba(95, 50, 155, 0.14);
-    border-bottom: 1px solid rgba(95, 50, 155, 0.14);
-    animation: couture-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.couture-metric {
-    min-width: 0;
-}
-
-.couture-metric dt {
-    margin: 0 0 3px;
-    color: #7c56b5;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.couture-metric dd {
-    margin: 0;
-    color: #3f1c70;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-.savoir-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.savoir-card {
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
-    gap: 16px;
-    align-items: center;
-    padding: 13px 15px;
-    border: 1px solid rgba(95, 50, 155, 0.12);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.74);
-    box-shadow: 0 6px 20px rgba(68, 36, 114, 0.05);
-    cursor: pointer;
-    animation: couture-fade-up 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.savoir-card:nth-child(2) {
-    animation-delay: 0.06s;
-}
-
-.savoir-card:nth-child(3) {
-    animation-delay: 0.12s;
-}
-
-.savoir-card:hover,
-.savoir-card:focus-visible,
-.savoir-card.is-active {
-    border-color: #6843a2;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 10px 26px rgba(95, 50, 155, 0.12);
-    transform: translateX(4px);
-}
-
-.savoir-card:focus-visible {
-    outline: 2px solid #935bdb;
-    outline-offset: 2px;
-}
-
-.savoir-card-thumb-wrap {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    padding: 0;
-    border: 1px solid rgba(95, 50, 155, 0.22);
-    border-radius: 4px;
-    background: transparent;
-    overflow: hidden;
-    cursor: zoom-in;
-}
-
-.savoir-card-thumb-wrap::after {
-    position: absolute;
-    right: 4px;
-    bottom: 4px;
-    width: 18px;
-    height: 18px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(45, 22, 78, 0.72);
-    color: #fff;
-    font-size: 11px;
-    line-height: 1;
-    content: "+";
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.savoir-card-thumb-wrap:hover::after,
-.savoir-card-thumb-wrap:focus-visible::after {
-    opacity: 1;
-}
-
-.savoir-card-thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.savoir-card-body {
-    min-width: 0;
-}
-
-.savoir-card-heading {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0 0 5px;
-    color: #3f1c70;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.15;
-}
-
-.savoir-card-index {
-    display: inline-grid;
-    width: 20px;
-    height: 20px;
-    flex: 0 0 auto;
-    place-items: center;
-    border-radius: 50%;
-    background: #6843a2;
-    color: #fff;
-    font-family: "Montserrat", Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.savoir-card-copy {
-    margin: 0;
-    color: #55426b;
-    font-size: 12.5px;
-    line-height: 1.5;
-}
-
+/* ==================== LOOK SWITCHER ==================== */
 .couture-switcher {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 4px;
+    gap: 10px;
 }
 
 .couture-choice {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
-    border: 1px solid rgba(95, 50, 155, 0.14);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.65);
-    color: #4f2c84;
-    text-align: left;
+    padding: 7px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(107, 79, 187, 0.16);
+    background: rgba(255, 255, 255, 0.82);
     cursor: pointer;
-    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    text-align: left;
+    transition: border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
 }
 
 .couture-choice:hover {
-    border-color: rgba(95, 50, 155, 0.42);
-    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: rgba(107, 79, 187, 0.4);
+    transform: translateY(-1px);
 }
 
 .couture-choice[aria-pressed="true"] {
-    border-color: #6843a2;
-    background: #fff;
-    box-shadow: 0 8px 22px rgba(95, 50, 155, 0.13);
-}
-
-.couture-choice:focus-visible {
-    outline: 2px solid #935bdb;
-    outline-offset: 2px;
+    background: #ffffff;
+    border-color: #6B4FBB;
+    box-shadow: 0 10px 22px rgba(107, 79, 187, 0.16);
 }
 
 .couture-choice img {
-    width: 44px;
-    height: 58px;
-    flex: 0 0 auto;
-    border-radius: 3px;
-    object-fit: cover;
-    object-position: center top;
+    width: 34px;
+    height: 44px;
+    border-radius: 7px;
+    object-fit: contain;
+    object-position: center bottom;
+    background: #f3ecff;
+    padding: 2px;
+    flex-shrink: 0;
 }
 
 .couture-choice-meta {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    gap: 2px;
 }
 
 .couture-choice-num {
-    font-family: "Aboreto", Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: #845ec2;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #6B4FBB;
 }
 
 .couture-choice-name {
-    font-size: 11.5px;
+    font-size: 0.78rem;
     font-weight: 600;
-    line-height: 1.25;
-    color: #3f1c70;
-}
-
-/* --- Atelier Swatch Macro Modal --- */
-.couture-swatch-modal {
-    position: fixed;
-    z-index: 3000;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-}
-
-.couture-swatch-modal[hidden] {
-    display: none;
-}
-
-.couture-swatch-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(24, 14, 42, 0.62);
-    backdrop-filter: blur(8px);
-}
-
-.couture-swatch-dialog {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 460px);
+    color: #2f2347;
+    white-space: nowrap;
     overflow: hidden;
-    border: 1px solid rgba(95, 50, 155, 0.22);
-    border-radius: 8px;
-    background: #faf8ff;
-    box-shadow: 0 28px 70px rgba(18, 8, 34, 0.42);
-    animation: couture-fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    text-overflow: ellipsis;
 }
 
-.couture-swatch-close {
+/* ==================== PROGRESS BAR ==================== */
+.couture-progress {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(95, 50, 155, 0.24);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    color: #3f1c70;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(107, 79, 187, 0.14);
+    z-index: 20;
+    pointer-events: none;
 }
 
-.couture-swatch-image {
+.couture-progress-bar {
     display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #9d82e3, #6B4FBB);
 }
 
-.couture-swatch-body {
-    padding: 20px 22px 24px;
-}
-
-.couture-swatch-title {
-    margin: 0 0 8px;
-    color: #3f1c70;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.12;
-}
-
-.couture-swatch-copy {
-    margin: 0;
-    color: #55426b;
-    font-size: 13.5px;
-    line-height: 1.6;
-}
-
-@media (max-width: 960px) {
-    .couture-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+/* ==================== MOBILE (<= 900px) — ZERO-SCROLL 100dvh FIT ==================== */
+@media (max-width: 900px) {
+    .details-section {
+        height: 100dvh;
+        max-height: 100dvh;
+        min-height: 100dvh;
+        padding: 18px 14px 12px;
+        justify-content: space-between;
     }
 
-    .couture-stage-column {
-        max-width: 500px;
-        margin: 0 auto;
-    }
-}
-
-@media (max-width: 560px) {
-    .couture-control-btn {
-        padding: 5px 9px;
-        font-size: 9px;
+    .details-section::before,
+    .details-section::after {
+        width: clamp(28px, 8vw, 60px);
+        opacity: 0.45;
     }
 
-    .couture-metrics {
+    .details-main {
+        height: 100%;
         gap: 8px;
+        justify-content: space-between;
     }
 
-    .couture-metric dd {
-        font-size: 16px;
-    }
-
-    .savoir-card {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 12px;
-        padding: 11px 12px;
-    }
-
-    .savoir-card-thumb-wrap {
-        width: 64px;
-        height: 64px;
-    }
-
-    .savoir-card-heading {
-        font-size: 18px;
-    }
-
-    .couture-switcher {
-        gap: 8px;
-    }
-
-    .couture-choice {
+    .couture-topbar {
+        padding: 0;
         flex-direction: column;
         align-items: flex-start;
-        padding: 7px;
         gap: 6px;
+        flex-shrink: 0;
     }
 
-    .couture-choice img {
+    .couture-eyebrow {
+        font-size: 0.6rem;
+    }
+
+    .couture-look-title {
+        font-size: 1.3rem;
+    }
+
+    .couture-look-subtitle,
+    .couture-metrics {
+        display: none;
+    }
+
+    .couture-topbar-right {
         width: 100%;
-        height: 74px;
+        align-items: flex-start;
     }
-}
 
-@media (hover: none) {
+    .couture-stage-actions {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .couture-control-btn {
+        font-size: 0.6rem;
+        padding: 5px 9px;
+    }
+
+    .couture-callout-stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0 0 10px;
+    }
+
+    .couture-podium {
+        width: min(72vw, 270px);
+        height: 40px;
+        bottom: 0;
+    }
+
+    .couture-leader-svg,
+    .couture-editorial-flanks,
+    .couture-callouts {
+        display: none;
+    }
+
+    .couture-photo-frame {
+        height: 100%;
+        max-height: 100%;
+        width: min(74vw, 300px);
+        margin-bottom: 14px;
+    }
+
+    .couture-pin {
+        display: inline-flex;
+    }
+
+    .couture-stage-nav {
+        width: 32px;
+        height: 32px;
+        font-size: 1.15rem;
+    }
+
+    .couture-stage-nav--prev { left: 2px; }
+    .couture-stage-nav--next { right: 2px; }
+
+    .look-lens {
+        display: none;
+    }
+
     .couture-hint-desktop {
         display: none;
     }
@@ -1013,78 +1031,107 @@
         display: inline;
     }
 
-    .look-lens {
-        display: none;
-    }
-}
-
-@keyframes couture-pin-pulse {
-    0% {
-        opacity: 0.72;
-        transform: scale(0.75);
+    .couture-stage-hint {
+        bottom: 8px;
+        font-size: 0.58rem;
+        padding: 4px 10px;
     }
 
-    100% {
-        opacity: 0;
-        transform: scale(1.35);
+    .couture-mobile-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(107, 79, 187, 0.18);
+        box-shadow: 0 8px 20px rgba(59, 46, 90, 0.08);
+        flex-shrink: 0;
     }
-}
 
-@keyframes couture-flash {
-    0% { opacity: 0; }
-    30% { opacity: 0.42; }
-    100% { opacity: 0; }
-}
-
-@keyframes couture-curtain-shimmer {
-    0%, 55% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
-
-@keyframes couture-live-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.75); }
-}
-
-@keyframes couture-mote-float {
-    0% {
-        opacity: 0;
-        transform: translateY(0) translateX(0);
+    .couture-mobile-thumb-wrap {
+        flex-shrink: 0;
     }
-    20% {
-        opacity: 0.65;
-    }
-    80% {
-        opacity: 0.45;
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-420px) translateX(18px);
-    }
-}
 
-@keyframes couture-progress-fill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-}
-
-@keyframes couture-fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+    .couture-mobile-thumb {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .couture-mobile-text {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .couture-mobile-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #2e2246;
+    }
+
+    .couture-mobile-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #6B4FBB;
+        color: #ffffff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .couture-mobile-copy {
+        margin-top: 2px;
+        font-size: 0.74rem;
+        line-height: 1.32;
+        color: #5b4d76;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .couture-switcher {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .couture-choice {
+        padding: 5px 6px;
+        gap: 6px;
+        border-radius: 10px;
+    }
+
+    .couture-choice img {
+        width: 26px;
+        height: 34px;
+    }
+
+    .couture-choice-name {
+        font-size: 0.68rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .details-section *,
-    .details-section *::before,
-    .details-section *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    .couture-photo,
+    .couture-callout-card,
+    .couture-leader-svg,
+    .couture-leader-line {
+        transition: none;
+    }
+
+    .couture-mote,
+    .couture-live-badge i,
+    .couture-stage-flash {
+        animation: none !important;
     }
 }

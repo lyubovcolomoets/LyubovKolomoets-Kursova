@@ -540,109 +540,81 @@
             </div>
         </section>
 
-        <section class="details-section" id="details" aria-label="Couture details">
+        <section class="details-section" id="details" data-lighting="salon" aria-label="Couture details">
+            <div class="couture-stage-flash" data-stage-flash aria-hidden="true"></div>
+
             <div class="details-main">
-                <div class="couture-grid">
-                    <div class="couture-stage-column">
-                        <div class="couture-stage-frame" data-look-stage data-lighting="salon">
-                            <img class="couture-photo" data-look-image src="images/couture-look-1.jpg" alt="Black bias-cut silk velvet evening gown with a sculpted collar">
-                            <div class="couture-spotlight" aria-hidden="true"></div>
-                            <div class="couture-stage-flash" data-stage-flash aria-hidden="true"></div>
-                            <div class="couture-motes" aria-hidden="true">
-                                <span class="couture-mote"></span>
-                                <span class="couture-mote"></span>
-                                <span class="couture-mote"></span>
-                                <span class="couture-mote"></span>
-                                <span class="couture-mote"></span>
-                                <span class="couture-mote"></span>
-                            </div>
-                            <div class="couture-valance" aria-hidden="true"></div>
-                            <div class="couture-curtain couture-curtain--left" aria-hidden="true"></div>
-                            <div class="couture-curtain couture-curtain--right" aria-hidden="true"></div>
-                            <div class="couture-curtain-crest" aria-hidden="true">
-                                <span>CHRISTIAN DIOR</span>
-                                <small>HAUTE COUTURE · SS 1999</small>
-                                <em class="couture-curtain-cta">Click to reveal runway</em>
-                            </div>
-                            <div class="couture-stage-controls">
-                                <div class="couture-stage-status">
-                                    <button class="couture-control-btn couture-zoom-reset" type="button" data-zoom-reset hidden>← Full silhouette</button>
-                                    <span class="couture-live-badge" data-live-badge hidden><i aria-hidden="true"></i>Live Show · <strong data-live-counter>01 / 03</strong></span>
-                                </div>
-                                <div class="couture-stage-actions">
-                                    <button class="couture-control-btn" type="button" data-lighting-toggle aria-label="Switch runway lighting mood">✦ Salon</button>
-                                    <button class="couture-control-btn" type="button" data-runway-autoplay aria-pressed="false" aria-label="Toggle guided runway show">▶ Show</button>
-                                    <button class="couture-control-btn" type="button" data-curtain-toggle aria-pressed="false" aria-label="Close or open curtains">Curtains</button>
-                                </div>
-                            </div>
-                            <button class="couture-stage-nav couture-stage-nav--prev" type="button" data-look-prev aria-label="Previous couture look">‹</button>
-                            <button class="couture-stage-nav couture-stage-nav--next" type="button" data-look-next aria-label="Next couture look">›</button>
-                            <div class="couture-pin-tooltip" data-pin-tooltip aria-hidden="true"></div>
-                            <div class="couture-pins" data-couture-pins role="group" aria-label="Garment detail hotspots"></div>
-                            <div class="look-lens" data-look-lens aria-hidden="true"></div>
-                            <div class="couture-stage-hint" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" focusable="false">
-                                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
-                                    <path d="m15.5 15.5 5 5"></path>
-                                </svg>
-                                <span class="couture-hint-desktop">Hover to inspect · Click pin to zoom</span>
-                                <span class="couture-hint-touch">Tap a pin to zoom details</span>
-                            </div>
-                            <div class="couture-progress" aria-hidden="true">
-                                <span class="couture-progress-bar" data-progress-bar></span>
-                            </div>
-                        </div>
+                <div class="couture-topbar">
+                    <div class="couture-header" data-couture-header>
+                        <p class="couture-eyebrow">SPRING–SUMMER 1999 · SAVOIR-FAIRE</p>
+                        <h2 class="couture-look-title" data-look-title>Noir Sculpted Velvet Gown</h2>
+                        <p class="couture-look-subtitle" data-look-subtitle>Architectural collar shaping and Lesage jet-bead embroidery on fluid bias-cut silk velvet.</p>
                     </div>
 
-                    <div class="couture-info-panel">
-                        <div class="couture-header" data-couture-header>
-                            <p class="couture-eyebrow">SPRING–SUMMER 1999 · SAVOIR-FAIRE</p>
-                            <h2 class="couture-look-title" data-look-title>Noir Sculpted Velvet Gown</h2>
-                            <p class="couture-look-subtitle" data-look-subtitle>Architectural collar shaping and Lesage jet-bead embroidery on fluid bias-cut silk velvet.</p>
-                        </div>
-
+                    <div class="couture-topbar-right">
                         <dl class="couture-metrics" data-couture-metrics></dl>
-
-                        <div class="savoir-cards" data-savoir-cards role="list"></div>
-
-                        <div class="couture-switcher" role="group" aria-label="Choose a couture look">
-                            <button class="couture-choice" type="button" data-look-choice="0" aria-pressed="true">
-                                <img src="images/couture-look-1.jpg" alt="">
-                                <span class="couture-choice-meta">
-                                    <span class="couture-choice-num">01</span>
-                                    <span class="couture-choice-name">Noir Velvet</span>
-                                </span>
-                            </button>
-                            <button class="couture-choice" type="button" data-look-choice="1" aria-pressed="false">
-                                <img src="images/couture-look-2.jpg" alt="">
-                                <span class="couture-choice-meta">
-                                    <span class="couture-choice-num">02</span>
-                                    <span class="couture-choice-name">Jeweled Halter</span>
-                                </span>
-                            </button>
-                            <button class="couture-choice" type="button" data-look-choice="2" aria-pressed="false">
-                                <img src="images/couture-look-3.jpg" alt="">
-                                <span class="couture-choice-meta">
-                                    <span class="couture-choice-num">03</span>
-                                    <span class="couture-choice-name">Carmine Tailleur</span>
-                                </span>
-                            </button>
+                        <div class="couture-stage-actions">
+                            <span class="couture-live-badge" data-live-badge hidden><i aria-hidden="true"></i>Live · <strong data-live-counter>01 / 03</strong></span>
+                            <button class="couture-control-btn" type="button" data-lighting-toggle aria-label="Switch runway lighting mood">✦ Salon</button>
+                            <button class="couture-control-btn" type="button" data-runway-autoplay aria-pressed="false" aria-label="Toggle guided runway show">▶ Show</button>
                         </div>
                     </div>
+                </div>
+
+                <div class="couture-callout-stage" data-look-stage>
+                    <svg class="couture-leader-svg" data-leader-svg aria-hidden="true"></svg>
+                    <div class="couture-editorial-flanks" data-couture-flanks aria-label="Atelier dossier notes"></div>
+                    <div class="couture-callouts" data-couture-callouts role="list" aria-label="Couture construction callouts"></div>
+
+                    <div class="couture-podium" aria-hidden="true"></div>
+
+                    <div class="couture-photo-frame" data-photo-frame>
+                        <img class="couture-photo" data-look-image src="images/couture-look-1-cutout.png" alt="Black bias-cut silk velvet evening gown with a sculpted collar">
+                        <div class="couture-pins" data-couture-pins role="group" aria-label="Garment detail hotspots"></div>
+                        <div class="look-lens" data-look-lens aria-hidden="true"></div>
+                        <div class="couture-stage-hint" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                                <path d="m15.5 15.5 5 5"></path>
+                            </svg>
+                            <span class="couture-hint-desktop">Hover to inspect</span>
+                            <span class="couture-hint-touch">Tap a pin to inspect detail</span>
+                        </div>
+                    </div>
+
+                    <button class="couture-stage-nav couture-stage-nav--prev" type="button" data-look-prev aria-label="Previous couture look">‹</button>
+                    <button class="couture-stage-nav couture-stage-nav--next" type="button" data-look-next aria-label="Next couture look">›</button>
+                </div>
+
+                <div class="couture-mobile-detail" data-mobile-detail></div>
+
+                <div class="couture-switcher" role="group" aria-label="Choose a couture look">
+                    <button class="couture-choice" type="button" data-look-choice="0" aria-pressed="true">
+                        <img src="images/couture-look-1-cutout.png" alt="">
+                        <span class="couture-choice-meta">
+                            <span class="couture-choice-num">01</span>
+                            <span class="couture-choice-name">Noir Velvet</span>
+                        </span>
+                    </button>
+                    <button class="couture-choice" type="button" data-look-choice="1" aria-pressed="false">
+                        <img src="images/couture-look-2-cutout.png" alt="">
+                        <span class="couture-choice-meta">
+                            <span class="couture-choice-num">02</span>
+                            <span class="couture-choice-name">Jeweled Halter</span>
+                        </span>
+                    </button>
+                    <button class="couture-choice" type="button" data-look-choice="2" aria-pressed="false">
+                        <img src="images/couture-look-3-cutout.png" alt="">
+                        <span class="couture-choice-meta">
+                            <span class="couture-choice-num">03</span>
+                            <span class="couture-choice-name">Carmine Tailleur</span>
+                        </span>
+                    </button>
                 </div>
             </div>
 
-            <div class="couture-swatch-modal" data-swatch-modal hidden role="dialog" aria-modal="true" aria-labelledby="swatch-modal-title">
-                <div class="couture-swatch-backdrop" data-swatch-close></div>
-                <div class="couture-swatch-dialog">
-                    <button class="couture-swatch-close" type="button" data-swatch-close aria-label="Close detail preview">×</button>
-                    <img class="couture-swatch-image" data-swatch-image src="" alt="">
-                    <div class="couture-swatch-body">
-                        <p class="couture-eyebrow">ATELIER MACRO · SAVOIR-FAIRE</p>
-                        <h3 class="couture-swatch-title" id="swatch-modal-title" data-swatch-title></h3>
-                        <p class="couture-swatch-copy" data-swatch-copy></p>
-                    </div>
-                </div>
+            <div class="couture-progress" aria-hidden="true">
+                <span class="couture-progress-bar" data-progress-bar></span>
             </div>
         </section>
 
