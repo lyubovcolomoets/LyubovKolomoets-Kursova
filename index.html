@@ -6,27 +6,46 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fashion Site</title>
-    <link rel="preload" as="image" href="images/ModelsMobile.webp" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="images/MainModel1.png" media="(min-width: 769px)">
-    <link rel="preload" as="image" href="images/MainModel4.png" media="(min-width: 769px)">
-    <link rel="preload" as="image" href="images/MainModel7.png" media="(min-width: 769px)">
+    <meta name="description" content="Інтерактивний вебсайт-презентація кутюрної 
+    колекції Christian Dior Spring/Summer 1999 Джона Гальяно:
+    ескізи, деталі образів та архівні матеріали.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Christian Dior SS1999 — John Galliano">
+    <meta property="og:description" content="Відкрийте кутюрну колекцію 
+    весна-літо 1999: інтерактивні деталі, ескізи та атмосфера показу.">
+    <meta property="og:image" content="images/preview-og.png">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="preload" as="image" href="images/ModelsMobile.webp" 
+    media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/MainModel1.png" 
+    media="(min-width: 769px)">
+    <link rel="preload" as="image" href="images/MainModel4.png" 
+    media="(min-width: 769px)">
+    <link rel="preload" as="image" href="images/MainModel7.png" 
+    media="(min-width: 769px)">
+
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@500;600;700&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@500;600;700&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@500;600;700&family=Hina+Mincho&family=Montserrat:ital,wght@0,100..900;1,100..900&family=WindSong:wght@400;500&display=swap">
+    </noscript>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/hero.css">
-    <link rel="stylesheet" href="css/theatre.css">
-    <link rel="stylesheet" href="css/designer.css">
-    <link rel="stylesheet" href="css/scroll-page.css">
-    <link rel="stylesheet" href="css/runway.css">
-    <link rel="stylesheet" href="css/runway-swiper.css">
-    <link rel="stylesheet" href="css/surreal-decor.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/photo-shape.css">
     <link rel="stylesheet" href="css/phone.css">
-    <link rel="stylesheet" href="css/details.css">
     <link rel="stylesheet" href="css/dark-theme.css">
+    <link rel="stylesheet" href="css/theatre.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/designer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/scroll-page.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/runway.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/runway-swiper.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/surreal-decor.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/footer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/photo-shape.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/details.css" media="print" onload="this.media='all'">
     <script src="js/script.js" defer></script>
     <script src="js/runway-swiper.js" defer></script>
     <script src="js/details.js" defer></script>
@@ -140,7 +159,7 @@
             <span class="surreal-symbol page-symbol-8" aria-hidden="true">✦</span>
             <div class="main-layout">
                 <div class="left-column">
-                    <img src="images/picture.webp" alt="Картина">
+                    <img src="images/picture.webp" alt="Картина" loading="lazy">
                     <div class="quote-box reveal">
                         <div class="quote-line">
                             <span class="highlight">"IT WAS A TOTAL DREAM..."</span>
@@ -158,7 +177,7 @@
                 </div>
                 <div class="right-column">
                     <div class="article-content">
-                        <img src="images/spinmodel.webp" class="model-shape photo-shape-0" id="modelImage" alt="Модель">
+                        <img src="images/spinmodel.webp" class="model-shape photo-shape-0" id="modelImage" alt="Модель" loading="lazy">
                         <p>
                             John Galliano’s Spring/Summer 1999 Haute Couture collection
                             for Dior remains one of the most theatrical milestonesin modern
@@ -215,14 +234,14 @@
                     </svg>
 
                     <div class="sketches-buttons" aria-hidden="true">
-                        <img src="images/Button4.png" alt="" class="sketch-button" data-connects="look-37,look-25" style="left: 6.20%; top: 25.00%; width: 2.7%;">
-                        <img src="images/Button2.png" alt="" class="sketch-button" data-connects="look-25,look-37" style="left: 11.00%; top: 55.50%; width: 2.7%;">
-                        <img src="images/Button5.png" alt="" class="sketch-button" data-connects="look-37,look-pink" style="left: 28.20%; top: 19.00%; width: 2.6%;">
-                        <img src="images/Button6.png" alt="" class="sketch-button" data-connects="look-pink,look-crimson" style="left: 55.00%; top: 9.50%; width: 2.6%;">
-                        <img src="images/Button1.png" alt="" class="sketch-button" data-connects="look-crimson,look-pink" style="left: 75.00%; top: 39.00%; width: 2.5%;">
-                        <img src="images/Button3.png" alt="" class="sketch-button" data-connects="look-25,atelier-notes" style="left: 23.80%; top: 87.50%; width: 2.7%;">
-                        <img src="images/Button7.png" alt="" class="sketch-button" data-connects="atelier-notes,look-crimson" style="left: 59.50%; top: 78.50%; width: 2.5%;">
-                        <img src="images/Button8.png" alt="" class="sketch-button" data-connects="look-crimson,atelier-notes" style="left: 80.00%; top: 75.50%; width: 2.6%;">
+                        <img src="images/Button4.png" alt="" class="sketch-button" data-connects="look-37,look-25" style="left: 6.20%; top: 25.00%; width: 2.7%;" loading="lazy">
+                        <img src="images/Button2.png" alt="" class="sketch-button" data-connects="look-25,look-37" style="left: 11.00%; top: 55.50%; width: 2.7%;" loading="lazy">
+                        <img src="images/Button5.png" alt="" class="sketch-button" data-connects="look-37,look-pink" style="left: 28.20%; top: 19.00%; width: 2.6%;" loading="lazy">
+                        <img src="images/Button6.png" alt="" class="sketch-button" data-connects="look-pink,look-crimson" style="left: 55.00%; top: 9.50%; width: 2.6%;" loading="lazy">
+                        <img src="images/Button1.png" alt="" class="sketch-button" data-connects="look-crimson,look-pink" style="left: 75.00%; top: 39.00%; width: 2.5%;" loading="lazy">
+                        <img src="images/Button3.png" alt="" class="sketch-button" data-connects="look-25,atelier-notes" style="left: 23.80%; top: 87.50%; width: 2.7%;" loading="lazy">
+                        <img src="images/Button7.png" alt="" class="sketch-button" data-connects="atelier-notes,look-crimson" style="left: 59.50%; top: 78.50%; width: 2.5%;" loading="lazy">
+                        <img src="images/Button8.png" alt="" class="sketch-button" data-connects="look-crimson,atelier-notes" style="left: 80.00%; top: 75.50%; width: 2.6%;" loading="lazy">
                     </div>
 
                     <div class="petal-layer" aria-hidden="true"></div>
@@ -230,45 +249,45 @@
                     <button type="button" class="sketch-piece" data-sketch="look-37" data-side="right"
                         style="left: 4.00%; top: 4.00%; width: 25.00%; height: 47.00%;"
                         aria-label="Sketch 37 — Draped Evening Gown">
-                        <img src="images/Sketch3.png" alt="Sketch 37 — Draped Evening Gown">
+                        <img src="images/Sketch3.png" alt="Sketch 37 — Draped Evening Gown" loading="lazy">
                         <span class="sketch-pin" aria-hidden="true">✦ 37</span>
                     </button>
 
                     <button type="button" class="sketch-piece" data-sketch="look-pink" data-side="left"
                         style="left: 34.00%; top: 2.00%; width: 22.00%; height: 42.00%;"
                         aria-label="Sketch 21 — Fuchsia & Graphite Contrast">
-                        <img src="images/Sketch2.png" alt="Sketch 21 — Fuchsia & Graphite Contrast">
+                        <img src="images/Sketch2.png" alt="Sketch 21 — Fuchsia & Graphite Contrast" loading="lazy">
                         <span class="sketch-pin" aria-hidden="true">✦ 21</span>
                     </button>
 
                     <button type="button" class="sketch-piece" data-sketch="look-25" data-side="right"
                         style="left: 1.00%; top: 53.00%; width: 28.00%; height: 43.00%;"
                         aria-label="Sketch 25 — Strapless Deep Bordeaux">
-                        <img src="images/Sketch4.png" alt="Sketch 25 — Strapless Deep Bordeaux">
+                        <img src="images/Sketch4.png" alt="Sketch 25 — Strapless Deep Bordeaux" loading="lazy">
                         <span class="sketch-pin" aria-hidden="true">✦ 25</span>
                     </button>
 
                     <img src="images/Flower below.png" alt="" class="sketch-flower-below" aria-hidden="true"
-                        style="left: 1.00%; top: 73.00%; width: 23.50%; height: 24.00%;">
+                        style="left: 1.00%; top: 73.00%; width: 23.50%; height: 24.00%;" loading="lazy">
 
                     <button type="button" class="sketch-piece" data-sketch="atelier-notes" data-side="right"
                         style="left: 29.00%; top: 48.00%; width: 32.00%; height: 36.00%;"
                         aria-label="Atelier Working Sheet">
-                        <img src="images/Sketch5.png" alt="Atelier working sketches sheet">
+                        <img src="images/Sketch5.png" alt="Atelier working sketches sheet" loading="lazy">
                         <span class="sketch-pin" aria-hidden="true">✦ Atelier</span>
                     </button>
 
                     <button type="button" class="sketch-piece" data-sketch="look-crimson" data-side="left"
                         style="left: 63.00%; top: 37.00%; width: 29.00%; height: 41.00%;"
                         aria-label="Sketch 30 — Crimson Gown with Bolero">
-                        <img src="images/Sketch1.png" alt="Crimson gown with bolero sketch">
+                        <img src="images/Sketch1.png" alt="Crimson gown with bolero sketch" loading="lazy">
                         <span class="sketch-pin" aria-hidden="true">✦ 30</span>
                     </button>
 
                     <button type="button" class="sketch-piece sketch-piece--flower" data-sketch="botanical" data-side="left"
                         style="left: 59.00%; top: 0.00%; width: 40.00%; height: 40.00%;"
                         aria-label="Dried Tulip — hover for falling petals">
-                        <img src="images/Flower1.png" alt="Dried tulip">
+                        <img src="images/Flower1.png" alt="Dried tulip" loading="lazy">
                     </button>
                 </div>
 
@@ -299,19 +318,19 @@
                 </div>
             </div>
             <div class="torn-edge">
-                <img src="images/Paper.svg" alt="Рваний папір">
+                <img src="images/Paper.svg" data-light-src="images/Paper.svg" data-dark-src="images/Paper_NightTheme.png" alt="Рваний папір" loading="lazy">
             </div>
             <div class="right-side">
                 <div class="mobile-torn-paper">
-                    <img src="images/PaperMobile.png" alt="">
+                    <img src="images/PaperMobile.png" alt="" loading="lazy">
                 </div>
                 <!-- 3D Parallax Photo — Desktop -->
                 <div class="designer-3d designer-desktop">
                     <div class="parallax-layer layer-bg" data-depth="0.15">
-                        <img src="images/Designer_bg.jpg" alt="">
+                        <img src="images/Designer_bg.jpg" alt="" loading="lazy">
                     </div>
                     <div class="parallax-layer layer-subject" data-depth="0.4">
-                        <img src="images/Designer_subject.png" alt="Дизайнер">
+                        <img src="images/Designer_subject.png" alt="Дизайнер" loading="lazy">
                     </div>
 
                     <!-- Light Sweep -->
@@ -341,7 +360,7 @@
                     </div>
                 </div>
                 <!-- Mobile fallback -->
-                <img src="images/DesignerMobile.webp" alt="Дизайнер" class="designer-photo designer-mobile">
+                <img src="images/DesignerMobile.webp" alt="Дизайнер" class="designer-photo designer-mobile" loading="lazy">
             </div>
         </div>
 <div class="Scroll_Page" id="scroll-page">
@@ -352,10 +371,10 @@
         <circle cx="126" cy="124" r="2"/>
     </svg>
 
-    <img src="images/Back_dress.png" alt="ФоноваСукня" class="back-dress">
-    <img src="images/Back_Paper.png" alt="Фоновий папір" class="back-paper parallax" data-speed="0.06">
-    <img src="images/Photo_dress.png" alt="Колаж" class="photo-dress">
-    <img src="images/Model_scroll1.png" alt="СкролМодель" class="model-scroll-1 parallax" data-speed="0.14">
+    <img src="images/Back_dress.png" alt="ФоноваСукня" class="back-dress" loading="lazy">
+    <img src="images/Back_Paper.png" alt="Фоновий папір" class="back-paper parallax" data-speed="0.06" loading="lazy">
+    <img src="images/Photo_dress.png" alt="Колаж" class="photo-dress" loading="lazy">
+    <img src="images/Model_scroll1.png" data-light-src="images/Model_scroll1.png" data-dark-src="images/Model_scroll1_NightTheme.png" alt="СкролМодель" class="model-scroll-1 parallax" data-speed="0.14" loading="lazy">
     
     <div class="content-container">
       <h1 class="title reveal-text">Sculpted Light</h1>
@@ -380,10 +399,10 @@
     </div>
 
 
-    <img src="images/Back_goddes.png" alt="ФоноваБогиня" class="back-goddess parallax" data-speed="0.03">
-    <img src="images/Model_scroll2.png" alt="СкролМодель2" class="model-scroll-2 parallax" data-speed="0.15">
-    <img src="images/Model_rakurs.png" alt="ДодатковеФотоМоделі" class="model-rakurs reveal-on-scroll">
-    <img src="images/Back_Paper2.png" alt="Фоновий папір2" class="back-paper2 parallax" data-speed="0.05">
+    <img src="images/Back_goddes.png" alt="ФоноваБогиня" class="back-goddess parallax" data-speed="0.03" loading="lazy">
+    <img src="images/Model_scroll2.png" data-light-src="images/Model_scroll2.png" data-dark-src="images/Model_scroll2_NightTheme.png" alt="СкролМодель2" class="model-scroll-2 parallax" data-speed="0.15" loading="lazy">
+    <img src="images/Model_rakurs.png" alt="ДодатковеФотоМоделі" class="model-rakurs reveal-on-scroll" loading="lazy">
+    <img src="images/Back_Paper2.png" alt="Фоновий папір2" class="back-paper2 parallax" data-speed="0.05" loading="lazy">
     <svg class="surreal-ornament ornament-scroll-2" viewBox="0 0 180 130" aria-hidden="true">
         <path d="M8 104 C38 18, 66 22, 94 72 C112 104, 150 96, 172 34"/>
         <path d="M42 96 C68 124, 116 132, 142 82"/>
@@ -407,9 +426,9 @@
         GODDESSES, 1935
       </div>
     </div>
-    <img src="images/Back_Paris.png" alt="ФоновийПариж" class="back-paris parallax" data-speed="0.03">
-    <img src="images/Model_scroll3.png" alt="СкролМодель3" class="model-scroll-3 parallax" data-speed="0.15">
-    <img src="images/Back_Paper3.png" alt="Фоновий папір3" class="back-paper3 parallax" data-speed="0.08">
+    <img src="images/Back_Paris.png" alt="ФоновийПариж" class="back-paris parallax" data-speed="0.03" loading="lazy">
+    <img src="images/Model_scroll3.png" data-light-src="images/Model_scroll3.png" data-dark-src="images/Model_scroll3_NightTheme.png" alt="СкролМодель3" class="model-scroll-3 parallax" data-speed="0.15" loading="lazy">
+    <img src="images/Back_Paper3.png" alt="Фоновий папір3" class="back-paper3 parallax" data-speed="0.08" loading="lazy">
     <svg class="surreal-ornament ornament-scroll-3" viewBox="0 0 170 150" aria-hidden="true">
         <path d="M82 8 C44 28, 132 48, 78 72 C30 94, 66 132, 126 142"/>
         <path d="M18 122 C48 142, 24 64, 54 48"/>
@@ -445,16 +464,20 @@
              ================================================================= -->
         <section class="beyond-runway" id="the-show">
             <div class="runway-stage">
-                <img src="images/WhiteDressGirl.png" alt="Christian Dior Beyond The Runway" class="runway-bg-img">
+                <div class="runway-artwork-viewport">
+                    <div class="runway-artwork">
+                        <img src="images/WhiteDressGirl.png" alt="Christian Dior Beyond The Runway" class="runway-bg-img" loading="lazy">
 
-                <!-- Cutout Layer (Placed directly on background image, under darkening) -->
-                <img src="images/WhiteDressGirl_Hover.png" alt="Bride and Groom Cutout" class="runway-cutout-img">
+                        <!-- Cutout Layer (Placed directly on background image, under darkening) -->
+                        <img src="images/WhiteDressGirl_Hover.png" alt="Bride and Groom Cutout" class="runway-cutout-img" loading="lazy">
 
-                <!-- Luminous Lavender Tint Band (#D4C8FE) with bright glowing borders -->
-                <div class="runway-tint-band"></div>
+                        <!-- Luminous Lavender Tint Band (#D4C8FE) with bright glowing borders -->
+                        <div class="runway-tint-band"></div>
 
-                <!-- Dark Shading Overlay -->
-                <div class="runway-dark-overlay"></div>
+                        <!-- Dark Shading Overlay -->
+                        <div class="runway-dark-overlay"></div>
+                    </div>
+                </div>
 
                 <!-- Title Layer (Above Darkening Overlay) -->
                 <div class="runway-title-wrapper">
@@ -502,21 +525,21 @@
                  
                 <div class="runway-cards-container" aria-label="Couture looks carousel">
                     <div class="runway-card card-1" data-index="0" data-video="images/1girl_video.mp4">
-                        <img src="images/1girl.png" alt="Couture Model Through Torn Paper 1">
+                        <img src="images/1girl.png" alt="Couture Model Through Torn Paper 1" loading="lazy">
                         <video class="runway-card-video" muted loop playsinline preload="metadata" aria-hidden="true">
                             <source src="images/1girl_video.mp4" type="video/mp4">
                         </video>
                         <span class="runway-card-label">TAP TO PLAY</span>
                     </div>
                     <div class="runway-card card-2" data-index="1" data-video="images/2girl_video.mp4">
-                        <img src="images/2girl.png" alt="Couture Model Through Torn Paper 2">
+                        <img src="images/2girl.png" alt="Couture Model Through Torn Paper 2" loading="lazy">
                         <video class="runway-card-video" muted loop playsinline preload="metadata" aria-hidden="true">
                             <source src="images/2girl_video.mp4" type="video/mp4">
                         </video>
                         <span class="runway-card-label">TAP TO PLAY</span>
                     </div>
                     <div class="runway-card card-3" data-index="2" data-video="images/3girl_video.mp4">
-                        <img src="images/3girl.png" alt="Couture Model Through Torn Paper 3">
+                        <img src="images/3girl.png" alt="Couture Model Through Torn Paper 3" loading="lazy">
                         <video class="runway-card-video" muted loop playsinline preload="metadata" aria-hidden="true">
                             <source src="images/3girl_video.mp4" type="video/mp4">
                         </video>
@@ -541,14 +564,25 @@
         </section>
 
         <section class="details-section" id="details" data-lighting="salon" aria-label="Couture details">
+            <div class="couture-particles" aria-hidden="true">
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+                <span class="couture-mote"></span>
+            </div>
             <div class="couture-stage-flash" data-stage-flash aria-hidden="true"></div>
 
             <div class="details-main">
                 <div class="couture-topbar">
                     <div class="couture-header" data-couture-header>
-                        <p class="couture-eyebrow">SPRING–SUMMER 1999 · SAVOIR-FAIRE</p>
-                        <h2 class="couture-look-title" data-look-title>Noir Sculpted Velvet Gown</h2>
-                        <p class="couture-look-subtitle" data-look-subtitle>Architectural collar shaping and Lesage jet-bead embroidery on fluid bias-cut silk velvet.</p>
+                        <blockquote class="couture-header-quote">
+                            “There’s inspiration everywhere.”
+                            <cite>— John Galliano</cite>
+                        </blockquote>
                     </div>
 
                     <div class="couture-topbar-right">
@@ -569,7 +603,7 @@
                     <div class="couture-podium" aria-hidden="true"></div>
 
                     <div class="couture-photo-frame" data-photo-frame>
-                        <img class="couture-photo" data-look-image src="images/couture-look-1-cutout.png" alt="Black bias-cut silk velvet evening gown with a sculpted collar">
+                        <img class="couture-photo" data-look-image src="images/couture-look-1-cutout.png" alt="Black bias-cut silk velvet evening gown with a sculpted collar" loading="lazy">
                         <div class="couture-pins" data-couture-pins role="group" aria-label="Garment detail hotspots"></div>
                         <div class="look-lens" data-look-lens aria-hidden="true"></div>
                         <div class="couture-stage-hint" aria-hidden="true">
@@ -590,21 +624,21 @@
 
                 <div class="couture-switcher" role="group" aria-label="Choose a couture look">
                     <button class="couture-choice" type="button" data-look-choice="0" aria-pressed="true">
-                        <img src="images/couture-look-1-cutout.png" alt="">
+                        <img src="images/couture-look-1-cutout.png" alt="" loading="lazy">
                         <span class="couture-choice-meta">
                             <span class="couture-choice-num">01</span>
                             <span class="couture-choice-name">Noir Velvet</span>
                         </span>
                     </button>
                     <button class="couture-choice" type="button" data-look-choice="1" aria-pressed="false">
-                        <img src="images/couture-look-2-cutout.png" alt="">
+                        <img src="images/couture-look-2-cutout.png" alt="" loading="lazy">
                         <span class="couture-choice-meta">
                             <span class="couture-choice-num">02</span>
                             <span class="couture-choice-name">Jeweled Halter</span>
                         </span>
                     </button>
                     <button class="couture-choice" type="button" data-look-choice="2" aria-pressed="false">
-                        <img src="images/couture-look-3-cutout.png" alt="">
+                        <img src="images/couture-look-3-cutout.png" alt="" loading="lazy">
                         <span class="couture-choice-meta">
                             <span class="couture-choice-num">03</span>
                             <span class="couture-choice-name">Carmine Tailleur</span>

@@ -6,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const photoFrame = detailsSection.querySelector('[data-photo-frame]');
     const img = detailsSection.querySelector('[data-look-image]');
     const header = detailsSection.querySelector('[data-couture-header]');
-    const titleEl = detailsSection.querySelector('[data-look-title]');
-    const subtitleEl = detailsSection.querySelector('[data-look-subtitle]');
     const metricsEl = detailsSection.querySelector('[data-couture-metrics]');
     const flanksEl = detailsSection.querySelector('[data-couture-flanks]');
     const calloutsEl = detailsSection.querySelector('[data-couture-callouts]');
@@ -26,8 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const looks = [
         {
-            title: 'Noir Sculpted Velvet Gown',
-            subtitle: 'Architectural collar shaping and Lesage jet-bead embroidery on fluid bias-cut silk velvet.',
             image: 'images/couture-look-1-cutout.png',
             alt: 'Black bias-cut silk velvet evening gown with a sculpted collar',
             metrics: [
@@ -41,7 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 salon: 'Salon Flou · Paris',
                 quote: '“Draped directly on a wooden Stockman bust before a single seam was basted.”',
                 provenance: 'Spring–Summer 1999 · 30 Av. Montaigne',
-                materials: ['Silk Velvet', 'Jet Beads', '45° Bias Cut'],
+                materials: [
+                    { name: 'Silk Velvet', image: 'images/Bias-cut silk velvet.jpg' },
+                    { name: 'Jet Beads', image: 'images/lesage embroidery.jpg' },
+                    { name: '45° Bias Cut', image: 'images/Bias-cut silk velvet.jpg' }
+                ],
                 hours: 320,
                 hoursLabel: '320 hrs handwork',
                 palette: [
@@ -78,8 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         {
-            title: 'Jeweled Halter Column',
-            subtitle: 'A crystal-and-sequin collar clasp anchors a razor-clean matte crepe-satin evening silhouette.',
             image: 'images/couture-look-2-cutout.png',
             alt: 'Black crepe-satin halter gown with a crystal-embroidered collar',
             metrics: [
@@ -93,7 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 salon: 'Salon Flou · Evening',
                 quote: '“A razor-clean matte column suspended from a single hand-beaded crystal clasp.”',
                 provenance: 'Spring–Summer 1999 · Evening Capsule',
-                materials: ['Crepe-Satin', 'Silk Chiffon', 'Crystal Clasp'],
+                materials: [
+                    { name: 'Crepe-Satin', image: 'images/couture-look-2.jpg' },
+                    { name: 'Silk Chiffon', image: 'images/Bias-cut silk velvet.jpg' },
+                    { name: 'Crystal Clasp', image: 'images/jewelled collar.jpg' }
+                ],
                 hours: 240,
                 hoursLabel: '240 hrs handwork',
                 palette: [
@@ -130,8 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         {
-            title: 'Carmine Velvet Tailleur',
-            subtitle: 'Structured horsehair-canvas tailoring paired with Chantilly plumetis lace and Stephen Jones millinery.',
             image: 'images/couture-look-3-cutout.png',
             alt: 'Red beaded silk velvet skirt suit with Stephen Jones beret and veil',
             metrics: [
@@ -145,7 +145,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 salon: 'Salon Tailleur · Paris',
                 quote: '“Quilted horsehair canvas sculpts the Bar-inspired peplum with theatrical precision.”',
                 provenance: 'Spring–Summer 1999 · Millinery by S. Jones',
-                materials: ['Carmine Velvet', 'Chantilly Lace', 'Glass Beads'],
+                materials: [
+                    { name: 'Carmine Velvet', image: 'images/carmin velvet.jpg' },
+                    { name: 'Chantilly Lace', image: 'images/tailleur construction.jpg' },
+                    { name: 'Glass Beads', image: 'images/carmin velvet.jpg' }
+                ],
                 hours: 410,
                 hoursLabel: '410 hrs handwork',
                 palette: [
@@ -286,7 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="couture-flank-tag">${d.silhouette}</span>
                 </div>
                 <div class="couture-flank-chips" aria-label="Primary materials">
-                    ${d.materials.map((item) => `<span class="couture-flank-chip">${item}</span>`).join('')}
+                    ${d.materials.map((item) => `
+                        <span class="couture-flank-chip">
+                            <img src="${item.image}" alt="">
+                            <span>${item.name}</span>
+                        </span>
+                    `).join('')}
                 </div>
             </article>
 
@@ -427,12 +436,10 @@ document.addEventListener('DOMContentLoaded', () => {
             card.dataset.side = detail.side;
             card.dataset.slot = String(detail.slot);
             card.setAttribute('role', 'listitem');
+            card.setAttribute('aria-label', `${detail.title}. ${detail.copy}`);
             card.innerHTML = `
                 <img class="couture-callout-thumb" src="${detail.thumb}" alt="">
-                <span class="couture-callout-body">
-                    <span class="couture-callout-badge">${detail.title}</span>
-                    <span class="couture-callout-copy">${detail.copy}</span>
-                </span>
+                <span class="couture-callout-badge">${detail.title}</span>
             `;
 
             card.addEventListener('mouseenter', () => setActiveDetail(idx));
@@ -477,8 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         img.src = look.image;
         img.alt = look.alt;
-        titleEl.textContent = look.title;
-        subtitleEl.textContent = look.subtitle;
         if (liveCounter) {
             liveCounter.textContent = `0${index + 1} / 0${looks.length}`;
         }

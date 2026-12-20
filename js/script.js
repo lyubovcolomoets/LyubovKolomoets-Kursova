@@ -28,6 +28,15 @@ function saveThemePreference(theme) {
     }
 }
 
+function setThemeImageSources(isDark) {
+    document.querySelectorAll("img[data-light-src][data-dark-src]").forEach((image) => {
+        const source = isDark ? image.dataset.darkSrc : image.dataset.lightSrc;
+        if (source && image.getAttribute("src") !== source) {
+            image.setAttribute("src", source);
+        }
+    });
+}
+
 const savedThemePreference = readThemePreference();
 if (savedThemePreference === "dark") {
     document.documentElement.dataset.theme = "dark";
@@ -77,6 +86,7 @@ function init() {
                 delete document.documentElement.dataset.theme;
             }
 
+            setThemeImageSources(isDark);
             themeToggle.setAttribute("aria-pressed", String(isDark));
             themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
             themeToggle.title = isDark ? "Switch to light theme" : "Switch to dark theme";

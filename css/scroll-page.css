@@ -601,9 +601,13 @@
     .Scroll_Page {
         display: block;
         height: auto;
-        min-height: 1940px;
+        min-height: 0;
         padding: 0;
         overflow: hidden;
+    }
+
+    .Scroll_Page .parallax {
+        transform: none !important;
     }
 
     .Scroll_Page .back-dress,
@@ -612,9 +616,12 @@
     .Scroll_Page .back-paper2,
     .Scroll_Page .back-paris,
     .Scroll_Page .back-paper3 {
-        width: 100%;
-        height: 610px;
-        object-fit: cover;
+        left: 4%;
+        right: auto;
+        width: 92%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
     }
 
     .Scroll_Page .back-dress,
@@ -624,64 +631,64 @@
 
     .Scroll_Page .back-goddess,
     .Scroll_Page .back-paper2 {
-        top: 565px;
-        height: 550px;
+        top: 800px;
     }
 
     .Scroll_Page .back-paris,
     .Scroll_Page .back-paper3 {
-        top: 1100px;
-        height: 790px;
+        top: 1725px;
     }
 
     .Scroll_Page .back-paper,
     .Scroll_Page .back-paper2,
     .Scroll_Page .back-paper3 {
-        opacity: 0.55;
+        opacity: 0.4;
     }
 
     .Scroll_Page .photo-dress {
-        top: 100px;
+        top: 145px;
+        left: 4%;
         right: auto;
-        left: 7%;
-        width: 23vw;
-        max-width: 105px;
+        width: 24vw;
+        max-width: 100px;
     }
 
     .Scroll_Page .model-scroll-1 {
-        top: 18px;
-        left: 3%;
-        width: 67vw;
+        top: 112px;
+        left: 0;
+        right: 0;
+        width: 54vw;
         height: auto;
-        max-width: 300px;
-        margin: 0;
+        max-width: 220px;
+        margin: 0 auto;
     }
 
     .Scroll_Page .model-scroll-2 {
-        top: 520px;
-        right: auto;
-        left: 30%;
-        width: 70vw;
+        top: 910px;
+        right: 0;
+        left: 0;
+        width: 48vw;
         height: auto;
-        max-width: none;
-        margin: 0;
+        max-width: 190px;
+        margin: 0 auto;
     }
 
     .Scroll_Page .model-rakurs {
-        top: 520px;
-        right: 4%;
+        top: 930px;
+        right: max(24px, calc(50% - min(24vw, 95px) - 8px - min(22vw, 88px)));
         left: auto;
         width: 22vw;
-        max-width: 90px;
+        max-width: 88px;
     }
 
     .Scroll_Page .model-scroll-3 {
-        top: 1100px;
-        left: 30%;
-        width: 58vw;
+        top: 1825px;
+        left: 0;
+        right: 0;
+        width: 56vw;
         height: auto;
-        max-width: 350px;
-        margin: 0;
+        max-width: 235px;
+        margin: 0 auto;
     }
 
     .content-container,
@@ -694,161 +701,232 @@
         width: 100%;
         max-width: none;
         margin: 0;
-        padding: 0;
+        padding: 14px 4% 24px;
         box-sizing: border-box;
         z-index: 6;
     }
 
     .content-container {
-        height: 565px;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
     }
 
     .Scroll_Page .title {
-        position: absolute;
-        top: 4px;
-        right: 3%;
-        width: 50%;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
         margin: 0;
         padding: 0;
-        font-size: clamp(28px, 8.5vw, 36px);
-        line-height: 0.92;
-        text-align: right;
-        white-space: normal;
+        font-size: clamp(42px, 11vw, 54px);
+        line-height: 1;
+        text-align: center;
     }
 
     .description-card {
-        position: absolute;
-        top: 445px;
-        left: 2%;
-        width: 96%;
-        margin: 0;
-        padding: 12px 14px;
-        border-radius: 22px;
-        background: rgba(248, 246, 255, 0.88);
+        position: relative;
+        order: 3;
+        left: auto;
+        width: 100%;
+        margin: 8px 0 0;
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(248, 246, 255, 0.94);
     }
 
     .description-card p,
     .cocteau-card p {
-        font-size: clamp(8px, 2.2vw, 9.5px);
-        line-height: 1.35;
-        letter-spacing: 0.1px;
+        font-size: clamp(12px, 3.2vw, 14px);
+        line-height: 1.5;
+        letter-spacing: 0.15px;
         text-align: left;
     }
 
     .quote-block {
-        position: absolute;
-        top: 423px;
-        left: 2%;
-        width: 96%;
-        margin: 0;
-        padding: 0 8px;
+        position: relative;
+        order: 2;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 365px 0 0;
+        padding: 10px 12px;
+        border-radius: 16px;
         text-align: right;
-        background: transparent;
+        background: rgba(250, 240, 255, 0.82);
     }
 
     .quote {
-        margin: 0;
-        font-size: 8px;
-        line-height: 1.3;
+        margin: 0 0 4px;
+        font-size: 11px;
+        line-height: 1.4;
     }
 
     .author {
         padding: 0;
-        font-size: 8px;
+        font-size: 10px;
     }
 
     .goddess-content {
-        height: 510px;
+        min-height: 820px;
     }
 
     .title-muse {
-        position: absolute;
-        top: 0;
-        left: 4%;
-        width: 58%;
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
         margin: 0;
-        font-size: clamp(32px, 9vw, 40px);
-        line-height: 0.95;
-        text-align: left;
+        font-size: clamp(42px, 11vw, 54px);
+        line-height: 1;
+        text-align: center;
     }
 
     .goddess-description {
-        position: absolute;
-        top: 115px;
-        left: 4%;
-        width: 44%;
-        margin: 0;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        font-size: clamp(8px, 2.2vw, 9.5px);
-        line-height: 1.3;
-        letter-spacing: 0.1px;
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 340px 0 14px;
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(248, 246, 255, 0.94);
+        font-size: clamp(12px, 3.2vw, 14px);
+        line-height: 1.5;
+        letter-spacing: 0.15px;
     }
 
     .goddess-caption {
-        position: absolute;
-        top: 370px;
-        right: 4%;
-        width: 40%;
-        margin: 0;
-        font-size: 7px;
-        letter-spacing: 0.8px;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin: 0 0 14px;
+        font-size: 9px;
+        letter-spacing: 1px;
         text-align: right;
     }
 
     .subtext-block {
-        position: absolute;
-        top: 415px;
-        left: 2%;
-        width: 96%;
-        margin: 0;
-        padding: 10px 12px;
-        border-radius: 20px;
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 0 0 14px;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(250, 240, 255, 0.88);
     }
 
     .subtext-line {
-        font-size: 9px;
-        line-height: 1.4;
+        font-size: clamp(11px, 3vw, 13px);
+        line-height: 1.5;
     }
 
     .cocteau-content {
-        height: 790px;
+        min-height: 730px;
     }
 
     .title-cocteau {
-        position: absolute;
-        top: 8px;
-        left: 4%;
-        width: 76%;
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
         margin: 0;
-        font-size: clamp(38px, 11vw, 48px);
-        line-height: 0.92;
-        text-align: left;
+        font-size: clamp(42px, 11vw, 54px);
+        line-height: 0.95;
+        text-align: center;
     }
 
     .title-cocteau span {
-        font-size: clamp(42px, 12vw, 52px);
+        font-size: clamp(46px, 12vw, 58px);
     }
 
     .cocteau-card {
-        position: absolute;
-        top: 340px;
-        left: 2%;
-        width: 96%;
-        margin: 0;
-        padding: 14px;
-        border-radius: 22px;
-        background: rgba(248, 246, 255, 0.88);
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: clamp(375px, calc(65vw + 126px), 580px) 0 0;
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(248, 246, 255, 0.94);
     }
 
     .cocteau-caption {
-        position: absolute;
-        top: 650px;
-        right: 4%;
-        width: 92%;
-        margin: 0;
-        font-size: 8px;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin: 18px 0 0;
+        font-size: 9px;
         letter-spacing: 1px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .Scroll_Page .model-scroll-1 {
+        top: 140px;
+    }
+
+    .Scroll_Page .model-scroll-2 {
+        top: 1005px;
+    }
+
+    .Scroll_Page .model-scroll-3 {
+        top: 1995px;
+    }
+}
+
+@media (min-width: 430px) and (max-width: 649px) {
+    .Scroll_Page .model-scroll-2 {
+        top: 910px;
+    }
+
+    .goddess-description {
+        margin-top: 350px;
+    }
+}
+
+@media (min-width: 420px) and (max-width: 460px) {
+    .Scroll_Page .model-scroll-2 {
+        top: 930px;
+    }
+
+    .Scroll_Page .model-scroll-3 {
+        top: 1880px;
+    }
+}
+
+@media (min-width: 461px) and (max-width: 530px) {
+    .Scroll_Page .model-scroll-3 {
+        top: 1840px;
+    }
+}
+
+@media (min-width: 461px) and (max-width: 490px) {
+    .Scroll_Page .model-scroll-2 {
+        top: 930px;
+    }
+}
+
+@media (min-width: 530px) and (max-width: 649px) {
+    .Scroll_Page .model-scroll-2 {
+        top: 900px;
+    }
+
+    .goddess-description {
+        margin-top: 370px;
+    }
+}
+
+@media (min-width: 650px) and (max-width: 700px) {
+    .Scroll_Page .model-scroll-2 {
+        top: 850px;
+    }
+
+    .goddess-description {
+        margin-top: 375px;
     }
 }
