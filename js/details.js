@@ -510,6 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (switchTimer) clearTimeout(switchTimer);
         if (flashTimer) clearTimeout(flashTimer);
+        if (lens) lens.classList.remove('is-visible');
 
         img.classList.add('is-switching');
         header.classList.add('is-updating');
@@ -591,30 +592,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // Hover loupe on desktop model cutout
-    if (photoFrame && lens) {
-        photoFrame.addEventListener('pointermove', (event) => {
-            if (event.pointerType !== 'mouse') return;
-            const targetRect = (img || photoFrame).getBoundingClientRect();
-            const frameRect = photoFrame.getBoundingClientRect();
-            if (!targetRect.width || !targetRect.height) return;
+    // Compute actual rendered image box inside <img> with object-fit: contain; object-position: bottom center
+    function getRenderedImageRect(imgEl) {
+        const rect = imgEl.getBoundingClientRect();
+        const nw = imgEl.naturalWidth;
+        const nh = imgEl.naturalHeight;
+        if (!nw || !nh || !rect.width || !rect.height) {
+            return rect;
+        }
+        const naturalRatio = nw / nh;
+        const boxRatio = rect.width / rect.height;
 
-            const x = event.clientX - targetRect.left;
-            const y = event.clientY - targetRect.top;
-            if (x < 0 || y < 0 || x > targetRect.width || y > targetRect.height) {
+        let width;
+        let height;
+        if (naturalRatio > boxRatio) {
+            width = rect.width;
+            height = rect.width / naturalRatio;
+        } else {
+            height = rect.height;
+            width = rect.height * naturalRatio;
+        }
+
+        const left = rect.left + (rect.width - width) / 2;
+        const top = rect.top + (rect.height - height);
+        return { left, top, width, height };
+    }
+
+    // Hover loupe on desktop model cutout
+    if (photoFrame && lens && img) {
+        photoFrame.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse' || detailsSection.classList.contains('is-switching')) {
+                lens.classList.remove('is-visible');
+                return;
+            }
+            const renderRect = getRenderedImageRect(img);
+            const frameRect = photoFrame.getBoundingClientRect();
+            if (!renderRect.width || !renderRect.height) return;
+
+            const x = event.clientX - renderRect.left;
+            const y = event.clientY - renderRect.top;
+            if (x < 0 || y < 0 || x > renderRect.width || y > renderRect.height) {
                 lens.classList.remove('is-visible');
                 return;
             }
 
-            const px = (x / targetRect.width) * 100;
-            const py = (y / targetRect.height) * 100;
-            const radius = lens.offsetWidth / 2;
+            const lensW = lens.offsetWidth;
+            const lensH = lens.offsetHeight;
+            const bgW = renderRect.width * LOUPE_ZOOM;
+            const bgH = renderRect.height * LOUPE_ZOOM;
+            const bgX = lensW / 2 - x * LOUPE_ZOOM;
+            const bgY = lensH / 2 - y * LOUPE_ZOOM;
 
-            lens.style.backgroundImage = `url("${looks[currentIndex].image}")`;
-            lens.style.backgroundSize = `${targetRect.width * LOUPE_ZOOM}px ${targetRect.height * LOUPE_ZOOM}px`;
-            lens.style.backgroundPosition = `${px}% ${py}%`;
-            lens.style.left = `${event.clientX - frameRect.left - radius}px`;
-            lens.style.top = `${event.clientY - frameRect.top - radius}px`;
+            const currentSrc = `url("${looks[currentIndex].image}")`;
+            if (lens.style.backgroundImage !== currentSrc) {
+                lens.style.backgroundImage = currentSrc;
+            }
+            lens.style.backgroundSize = `${bgW}px ${bgH}px`;
+            lens.style.backgroundPosition = `${bgX}px ${bgY}px`;
+            lens.style.left = `${event.clientX - frameRect.left - lensW / 2}px`;
+            lens.style.top = `${event.clientY - frameRect.top - lensH / 2}px`;
             lens.classList.add('is-visible');
         });
 
