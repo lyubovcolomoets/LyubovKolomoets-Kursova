@@ -193,7 +193,8 @@
     opacity: 0;
     filter: drop-shadow(0 6px 10px rgba(68, 49, 92, 0.22));
     transform-style: preserve-3d;
-    animation: petalFall var(--petal-duration, 3.8s) cubic-bezier(0.32, 0.04, 0.56, 0.96) forwards;
+    animation: petalFall var(--petal-duration, 3.8s) 
+    cubic-bezier(0.32, 0.04, 0.56, 0.96) forwards;
 }
 
 .falling-petal svg {
@@ -206,21 +207,30 @@
 @keyframes petalFall {
     0% {
         opacity: 0;
-        transform: translate3d(0, 0, 0) rotateX(15deg) rotateY(0deg) rotateZ(0deg) scale(0.65);
+        transform: translate3d(0, 0, 0) rotateX(15deg) 
+        rotateY(0deg) rotateZ(0deg) scale(0.65);
     }
     14% {
         opacity: 0.92;
     }
     45% {
-        transform: translate3d(calc(var(--petal-drift, -40px) * 0.45 + 14px), calc(var(--petal-drop, 240px) * 0.42), 0) rotateX(45deg) rotateY(32deg) rotateZ(calc(var(--petal-spin, 140deg) * 0.45)) scale(0.95);
+        transform: translate3d(calc(var(--petal-drift, -40px)
+         * 0.45 + 14px), calc(var(--petal-drop, 240px) * 0.42), 0) 
+         rotateX(45deg) rotateY(32deg) rotateZ(calc(var(--petal-spin, 140deg) 
+         * 0.45)) scale(0.95);
     }
     75% {
         opacity: 0.78;
-        transform: translate3d(calc(var(--petal-drift, -40px) * 0.85 - 10px), calc(var(--petal-drop, 240px) * 0.76), 0) rotateX(20deg) rotateY(-24deg) rotateZ(calc(var(--petal-spin, 140deg) * 0.8)) scale(0.92);
+        transform: translate3d(calc(var(--petal-drift, -40px) 
+        * 0.85 - 10px), calc(var(--petal-drop, 240px) * 0.76), 0) 
+        rotateX(20deg) rotateY(-24deg) rotateZ(calc(var(--petal-spin, 140deg) 
+        * 0.8)) scale(0.92);
     }
     100% {
         opacity: 0;
-        transform: translate3d(var(--petal-drift, -40px), var(--petal-drop, 240px), 0) rotateX(60deg) rotateY(40deg) rotateZ(var(--petal-spin, 140deg)) scale(0.84);
+        transform: translate3d(var(--petal-drift, -40px),
+        var(--petal-drop, 240px), 0) rotateX(60deg) 
+        rotateY(40deg) rotateZ(var(--petal-spin, 140deg)) scale(0.84);
     }
 }
 
@@ -385,7 +395,6 @@
     opacity: 0;
 }
 
-/* === Sketch Editorial Info Card === */
 .sketch-info-card {
     position: absolute;
     top: 24px;
@@ -562,7 +571,7 @@
     position: relative;
 }
 
-/* === 3D Parallax Photo Container === */
+
 .designer-3d {
     position: relative;
     width: calc(100% - 30px);
@@ -722,7 +731,7 @@
     100% { opacity: 1;   transform: scale(1.15); }
 }
 
-/* === Floating Interactive Tags === */
+
 .floating-tags {
     position: absolute;
     top: 0;
@@ -794,7 +803,7 @@
     transform: translateX(0);
 }
 
-/* === Fallback / General Designer Image & Quote === */
+
 .designer-photo {
     width: 100%;
     height: 100%;
